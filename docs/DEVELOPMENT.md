@@ -12,7 +12,7 @@ python tools/check_source.py
 python -B tests/update_package_tests.py
 ```
 
-The first command runs the existing pricing, reference/fallback and policy tests with simulated HTTP data. The second checks catalogue completeness, matching embedded translations, Python syntax/grammar, JavaScript syntax, metadata and matching packaged native source. The third builds a disposable ZIP and checks its matching update sidecar, including rejected legacy packages and wrong asset names. GitHub Actions runs these checks; it does not run an EVE client or native purchase stack.
+The first command runs pricing, reference/fallback and policy tests with simulated HTTP data, plus interrupted-history recovery tests using Node's built-in SQLite. Set `NMB_BETTER_SQLITE3` to a host dependency path to repeat recovery checks with the production SQLite driver. The second checks catalogue completeness, matching embedded translations, Python syntax/grammar, JavaScript syntax, metadata and matching packaged native source. The third builds a disposable ZIP and checks its matching update sidecar, including rejected legacy packages and wrong asset names. GitHub Actions runs these checks; it does not run an EVE client or native purchase stack.
 
 ## Native integration checks
 
