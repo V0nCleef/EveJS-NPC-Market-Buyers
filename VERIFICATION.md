@@ -1,4 +1,24 @@
-# Private NPC Market Buyers 0.1.29 compatibility candidate
+# NPC Market Buyers 0.1.30 recovery candidate
+
+Implements PR #1 with additional recovery guards. The focused history suite
+covers character and corporation divisions, stale projections, failed durable
+reads, owner/party/account mismatches, the acknowledged/outbox restart window,
+lost replies after commit, failed local writes, duplicate-looking fills, and
+unchanged ISK receipt-eviction refusal. It runs with Node SQLite in portable CI
+and with the host's better-sqlite3 during local qualification.
+
+An isolated engine contract confirms the interrupted history leg completes
+once and offline checks advance until catch-up finishes. Native source, wallet,
+installer, enabled-update and statistics contracts use retained stock host
+references; they do not run the player's server. Exact 0.1.29 financial sources
+are retained for guarded enabled updates. Linux executables and compiler inputs
+are unchanged; the missing modern ELF is restored with its frozen digest.
+
+This is an unreleased source/package candidate. Live gameplay, a real process
+shutdown during history append, and Linux/Docker runtime acceptance of this
+recovery change remain untested. Ambiguous history stays blocked for inspection.
+
+## Prior 0.1.29 compatibility evidence
 
 Targets EveJS 261126.2 and 261125.3, retaining prior 261115.2 support. This
 candidate derives from public base 4502e0841d27ed4e58d4498aad52cf64a809dcad and

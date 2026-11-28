@@ -51,6 +51,29 @@ test('scheduler and Limited allowance lookup preserve actual station and quantit
  assert.ok(seen.every(x=>x.typeID===34&&x.context.stationID===60003760&&x.context.quantity===100));
  await engine.stop();
 });
+test('interrupted history with saturated receipts recovers before offline checks and advances the backlog',async t=>{
+  const f=fixture(t),env=engineEnv(f),history=[],appends=[];
+  env.config.offlinePurchases=true;
+  const native={marketDaemonClient:{call:async()=>({capabilities:['conditional-fill-v1']})},
+    authority:{isWalletAuthorityProcessEnabled:()=>true},
+    walletReceipts:{findOwnerReceipt:()=>null,isOwnerReceiptListSaturated:()=>true},
+    database:{readPersisted:()=>({success:true,data:history})},
+    wallet:{appendCharacterMarketTransactionAsync:async(id,entry)=>{history.push(entry);appends.push(entry);return {success:true};}}};
+  const bridge=createNativeBridge(native);bridge.attach(f.store);env.adapter.recover=bridge.recover;
+  const engine=createEngine(env.options);await engine.runCycle();
+  const entry={transactionDate:(BigInt(Date.now()-3600000)*10000n+116444736000000000n).toString(),
+    typeID:34,quantity:10,price:10,stationID:60003760,buyerID:140000003,sellerID:140000002,clientID:140000003};
+  const key='npc-market:interrupted:history:seller',owner={id:140000002,isCorp:false};
+  f.store.db.prepare('INSERT INTO nm_native_outbox(operation_key,payload) VALUES (?,?)').run(key,JSON.stringify({owner,entry}));
+  f.store.db.prepare('INSERT INTO nm_wallet_intents VALUES (?,?,?,?)').run(key,owner.id,0,'pending');
+  env.setTime(2700000);await engine.runCycle();
+  assert.equal(appends.length,1);assert.equal(env.buys.length,1);assert.equal(engine.status().nextDueAt,1800000);
+  await engine.runCycle();assert.equal(appends.length,1);assert.equal(env.buys.length,2);assert.equal(engine.status().nextDueAt,2700000);
+  await engine.runCycle();assert.equal(appends.length,1);assert.equal(engine.status().nextDueAt,3600000);
+  assert.equal(engine.status().catchingUp,false);assert.equal(engine.status().lastError,null);
+  await engine.stop();
+});
+
 test('schedule persists; splitting/restarting/duplicate cycle cannot reroll or exceed one shared batch',async t=>{
   const f=fixture(t),env=engineEnv(f);env.adapter.listOrders=async()=>[order(1,50),order(2,50)];
   let engine=createEngine(env.options);await engine.runCycle();assert.equal(env.draws,0);
