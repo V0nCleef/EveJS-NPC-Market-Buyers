@@ -1,14 +1,19 @@
 {
   "version": "0.1.30",
-  "status": "unreleased-interrupted-history-recovery-candidate",
+  "status": "release",
+  "date": "2026-11-28",
+  "tag": "v0.1.30",
+  "url": "https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/tag/v0.1.30",
   "asset": "NPC-Market-Buyers-0.1.30.zip",
-  "sha256": "b364b4aee107d417c091b014171afdcd867d13a6a7113eec995d4c51a8e6857b",
-  "bytes": 9685734,
+  "sha256": "62b52b755ea067a792f4f57acb605fa6f5d04ee5ecf1d533b23cf51db80ed511",
+  "bytes": 9685845,
   "updateMetadata": "NPC-Market-Buyers-0.1.30.update.json",
   "updateMetadataSHA256": "65f85039cf90cf36a1de7e7000591803b377eea53b706dd4cec1a0043bf3f048",
   "publicBaseRevision": "19e8ec8b75c18b9bb88619dab605b6114c612b26",
   "pullRequest": "https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/pull/1",
   "pullRequestRevision": "a24d2bf1001c53862ae13afaecc27cd3d291a2f4",
+  "integrationPullRequest": "https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/pull/2",
+  "implementationRevision": "8fc7244478ced237a50189a948ada2b37e981e14",
   "sourceMemberMapping": {
     "build-locales.py": {
       "source": "build-locales.py",
@@ -316,7 +321,7 @@
     },
     "README.md": {
       "source": "README.md",
-      "sha256": "484ef83d7ff89b321c4387c0e198acd5b91f6202615ac42864c0d60e7ee21fb7"
+      "sha256": "df590f207e128be7cb93cdfbf5f79055dd910bff2073b32839c68d8d15a7a277"
     },
     "tools/build_linux_payload.py": {
       "source": "tools/build_linux_payload.py",
@@ -324,7 +329,7 @@
     },
     "VERIFICATION.md": {
       "source": "VERIFICATION.md",
-      "sha256": "6e4a9dd25f7f7c0c4032aed89ed6ace47b69e7a56a67106782db9cd67a9b3d77"
+      "sha256": "374381a3f1ac5769a7993e6607338010b856ceefa5d93f05e8b68e4f68a6a69d"
     },
     "package.json": {
       "source": "package.json",
@@ -338,6 +343,6 @@
   "limits": [
     "No live server or client test",
     "No new Linux/Docker process-runtime qualification",
-    "Not published or installed"
+    "No player installation modified"
   ]
 }

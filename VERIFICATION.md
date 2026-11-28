@@ -1,4 +1,4 @@
-# NPC Market Buyers 0.1.30 recovery candidate
+# NPC Market Buyers 0.1.30 recovery validation
 
 Implements PR #1 with additional recovery guards. The focused history suite
 covers character and corporation divisions, stale projections, failed durable
@@ -14,9 +14,14 @@ references; they do not run the player's server. Exact 0.1.29 financial sources
 are retained for guarded enabled updates. Linux executables and compiler inputs
 are unchanged; the missing modern ELF is restored with its frozen digest.
 
-This is an unreleased source/package candidate. Live gameplay, a real process
-shutdown during history append, and Linux/Docker runtime acceptance of this
-recovery change remain untested. Ambiguous history stays blocked for inspection.
+Local qualification passed 149 checks on retained stock EveJS 261126.2, 85
+focused checks on 261125.3 and 86 on 261115.2. The portable suite passed 54
+checks, including 31 recovery cases; all six package/update-metadata checks
+passed. GitHub Linux CI passed on the reviewed implementation commit.
+
+Live gameplay, a real process shutdown during history append, and Linux/Docker
+runtime acceptance of this recovery change remain untested. Ambiguous history
+stays blocked for inspection. No player installation or save was changed.
 
 ## Prior 0.1.29 compatibility evidence
 

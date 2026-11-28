@@ -1,11 +1,12 @@
 # Changelog
 
-## 0.1.30 - Interrupted history recovery (unreleased)
+## 0.1.30 - Interrupted history recovery (2026-11-28)
 
 - Recover interrupted purchase-history writes when the owner's bounded wallet receipt list is full. Use durable character or corporation-division history to acknowledge an existing entry or retry a recent, untrimmed missing entry.
 - Preserve successful acknowledgements across the outbox crash window, validate the original owner, and keep ambiguous, expired, capped or unavailable evidence blocked. ISK settlement legs retain their existing eviction guard.
 - Include the command and owner in receipt-eviction errors. Run recovery regression checks in the portable test suite.
 - Preserve the exact 0.1.29 financial predecessor for enabled updates. Restore its declared modern Linux executable to the repository with the original reviewed hash.
+- Thanks to InlandEmpire for the diagnosis, evidence and original recovery fix in PR #1.
 
 ## 0.1.26 - Native Linux support (2026-11-17)
 
