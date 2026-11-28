@@ -1,6 +1,6 @@
 # NPC Market Buyers
 
-**Private 0.1.29 compatibility candidate for EveJS 261126.2 and 261125.3; unpublished.** Preserves older support and reuses the exact reviewed native binaries. See [verification](VERIFICATION.md) and the private qualification receipt for scope and remaining acceptance.
+**Unreleased 0.1.30 candidate: interrupted purchase-history recovery.** Targets EveJS 261126.2 and 261125.3, preserves older support and reuses the exact reviewed native binaries. See [verification](VERIFICATION.md) for checks and remaining acceptance.
 
 **Give your single-player EveJS market someone to sell to.**
 

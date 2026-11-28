@@ -1,6 +1,6 @@
 {
   "name": "evejs-npc-market-buyers",
-  "version": "0.1.29",
+  "version": "0.1.30",
   "license": "AGPL-3.0-only",
   "private": true,
   "type": "commonjs",
@@ -13,7 +13,7 @@
     "url": "https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/issues"
   },
   "scripts": {
-    "test": "node --test tests/pricing.test.cjs tests/local-pricing.test.cjs",
+    "test": "node --test tests/pricing.test.cjs tests/local-pricing.test.cjs tests/historyRecovery.test.js",
     "test:native": "node --test tests/*.test.cjs tests/*.test.js",
     "check": "python tools/check_source.py"
   },
