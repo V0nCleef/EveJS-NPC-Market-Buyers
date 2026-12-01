@@ -1,69 +1,79 @@
-# NPC Market Buyers 0.1.30 recovery validation
+# NPC Market Buyers 0.1.32 verification
 
-Implements PR #1 with additional recovery guards. The focused history suite
-covers character and corporation divisions, stale projections, failed durable
-reads, owner/party/account mismatches, the acknowledged/outbox restart window,
-lost replies after commit, failed local writes, duplicate-looking fills, and
-unchanged ISK receipt-eviction refusal. It runs with Node SQLite in portable CI
-and with the host's better-sqlite3 during local qualification.
+## EveJS 261130.2 compatibility
 
-An isolated engine contract confirms the interrupted history leg completes
-once and offline checks advance until catch-up finishes. Native source, wallet,
-installer, enabled-update and statistics contracts use retained stock host
-references; they do not run the player's server. Exact 0.1.29 financial sources
-are retained for guarded enabled updates. Linux executables and compiler inputs
-are unchanged; the missing modern ELF is restored with its frozen digest.
+The market module no longer exposes its old local GameStore binding. The
+bridge resolves the owning stock store explicitly. World transitions await
+the supported grouped-save API. Wallet replies can precede their durable
+save, so a grouped host's intent is acknowledged only after the exact owner,
+command ID, type, fingerprint and success receipt appear in typed SQLite.
+Missing, changed, duplicate or unreviewed receipt schemas remain blocked.
+Stock leases and source/receipt guards are unchanged.
 
-Local qualification passed 149 checks on retained stock EveJS 261126.2, 85
-focused checks on 261125.3 and 86 on 261115.2. The portable suite passed 54
-checks, including 31 recovery cases; all six package/update-metadata checks
-passed. GitHub Linux CI passed on the reviewed implementation commit.
+The durable history reconciliation shipped in 0.1.30 is retained: saturated
+or evicted command receipts are resolved only through authoritative persisted
+history with matching parties, wallet accounts and transaction identity.
+Absent history is usable only inside conservative retention/capacity bounds;
+ambiguous or unavailable evidence remains blocked. Money legs retain their
+eviction safeguard. After a successful append, the grouped receipt barrier is
+awaited outside SQLite, then intent acknowledgement and outbox completion are
+committed together. An outbox failure rolls both bookkeeping changes back.
 
-Live gameplay, a real process shutdown during history append, and Linux/Docker
-runtime acceptance of this recovery change remain untested. Ambiguous history
-stays blocked for inspection. No player installation or save was changed.
+## Evidence and limits
 
-## Prior 0.1.29 compatibility evidence
+All 31 existing public history-recovery regressions pass with Node SQLite
+and the production better-sqlite3 driver. Focused grouped-save checks cover
+uncommitted owner receipts, changed/duplicate proofs, unsupported schemas,
+atomic outbox failure/retry and corporation ownership.
 
-Targets EveJS 261126.2 and 261125.3, retaining prior 261115.2 support. This
-candidate derives from public base 4502e0841d27ed4e58d4498aad52cf64a809dcad and
-the preceding private 0.1.28 stock candidate. No publication or user-save change.
+Windows Native synthetic runs exercise real personal/corporation placement,
+inventory custody, funding, wallets, escrow/tax, corporation history accounts,
+lost history and money/daemon acknowledgements, cold restart and idempotent
+replay. Enabled update commit/rollback preserves copied database/WAL bytes,
+settings, budgets, figures, command keys, history and pending journals. See
+the release notes for the final counts and exact public artifact digests.
 
-A real 0.1.28 sale on 261126.2 settled money but recorded corporation history
-using the corporation as the issuing pilot and legacy wallet account fields.
-0.1.29 uses the new stock wallet-account helper for newly created corporation
-history, after validating its exact reviewed source seam. Existing durable
-outbox payloads retain their bytes, command keys and owner fingerprints. Prior
-history is not rewritten. The exact 0.1.28 financial predecessor is retained for
-enabled updates. Unknown sources and pending-settlement disable remain blocked.
+Windows Native 261130.2 is the tested new target. Older reviewed stock routes
+remain; the focused legacy controls are reported with the release. A user
+also confirmed ordinary Windows Native play. This is not a full scale soak,
+an exhaustive abrupt-power-loss test, or a claim that every client UI path
+was exercised.
 
-Windows Native proofs cover personal/corporation placement, custody, money,
-escrow/tax and exactly-once cold replay at buyer-debit, seller-credit, tax-debit
-and daemon-fill lost acknowledgements. Persisted corporation rows identify the
-issuing pilot and both wallet accounts. Five real synthetic runs cover the new
-target and preserved .3/261115.2 controls. Focused suites pass 117 checks on each
-of .2 and .3, including exact predecessor/pending-payload preservation.
+Linux x86_64 Native and Linux amd64 Docker retain their reviewed source,
+payload and lifecycle routes. Linux/Docker purchase/restart and image/peer
+runtime qualification remain incomplete because the isolated QA environment
+exhibited clock discontinuities and stock owner-lease failures. No leases,
+clocks or financial guards were relaxed. Proton and Steam Deck gameplay are
+not verified. Do not treat metadata support as completed runtime coverage.
 
-All 18 pristine stock Market compiler files are byte-identical between .3 and
-.2; dependencies are also unchanged. The Windows EXE, modern Linux ELF and
-legacy Linux ELF are reused byte-for-byte. The modern ELF metadata now binds
-both exact reviewed versions. All compiler, source, executable, permission,
-image and archive guards remain. Linux lifecycle checks cover both selectors,
-unknown-input refusal, interruption, restoration and pending enabled updates.
-The prior locked Rust tests apply to the unchanged compiler inputs and binary;
-no rebuild was necessary. Shared-source folder names retain 2611253 provenance.
+## Updates and saved state
 
-The accompanying immutable private receipt records final Linux Native/Docker
-runtime results, owner-lease failures and enabled-update adoption status. The
-approved isolated QA environment still exhibits >102-second wall-clock jumps
-and reversals within approximately 250 ms monotonic intervals. Owner leases
-remain at their stock values; no clock or financial guard is bypassed. Passing
-focused runs do not establish a soak or prove environment-wide stability.
+0.1.32 is newer than the locally used 0.1.31 compatibility package. Exact
+reviewed public 0.1.30 and 0.1.31 financial identities are retained; edited
+or unknown same-version sources cannot pass by their version number alone.
+Enabled updates preserve in-flight records for normal recovery with identical
+keys and payloads. Updating does not itself execute wallet recovery.
 
-World schema is 35 on .2/.3 and 0 on the older control. Market manifest schema
-is 1, with unchanged reviewed Market table definitions. Fixtures use invented
-actors and small selected references. No retail client/GUI/GPU, personal world,
-Docker Desktop, public repository, release or Discord changes occur here.
-Retail 3724492 gameplay, Proton/Steam Deck, full scale and production GUI/Compose
-adoption still require separate acceptance. Historical orphan recovery on the
-new hosts is deliberately excluded from its exact-hash allowlist.
+For a distinct source identity requiring a staged offline replacement,
+require exact source review, coherent backups and no pending operation,
+saga, wallet intent, funding, history outbox, orphan recovery, unfinished
+wallet batch, world fill/hold, active owner or unapplied save/event backlog.
+Use the Launcher's guarded disable/quarantine/import/enable and fingerprint-
+checked rollback paths. Never erase rows, edit identity hashes or rename
+loader files manually to bypass a refusal. Existing terminal history and
+open orders must remain intact.
+
+World schema 35 requires the stock offline paired-save migration to 36 before
+starting 261130.2. The mod does not migrate worlds. Preserve GameStore, Market
+and Buyers state plus required WAL/SHM together. Starting an enabled mod may
+recover pending operations even when buying is paused; saved enabled buying
+can also enqueue purchases on the next server start.
+
+## Native source provenance
+
+All 18 pristine Market compiler inputs match between reviewed 261126.2 and
+261130.2. Windows, modern Linux and legacy Linux binaries are reused exactly;
+no Rust rebuild is claimed. Corresponding open source is included. Shared
+source-directory names retain their 2611253 provenance. No private worlds,
+financial databases, client archives, credentials or runtime reports are
+distributed with the release.

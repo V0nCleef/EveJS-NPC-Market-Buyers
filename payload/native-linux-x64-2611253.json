@@ -27,7 +27,8 @@
     "architecture": "x64",
     "evejsVersions": [
       "261125.3",
-      "261126.2"
+      "261126.2",
+      "261130.2"
     ],
     "binarySHA256": "b9d5238282cb3381647c5ea642f152505e0131e022c56aec892afe534f5d0c4c",
     "compilerInputs": {

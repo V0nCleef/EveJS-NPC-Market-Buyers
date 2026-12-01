@@ -60,7 +60,7 @@ async function execute(request,{modRoot=path.resolve(__dirname,"..")}={}){
   const ctx=h.context(request,modRoot,ACTIONS),identity=sourceIdentity(modRoot);
   financial.identity(modRoot,{currentPackage:true});
   const version=h.readJSON(path.join(ctx.root,"server/package.json"))?.version;
-  if(!["261108.1","261115.2","261125.3","261126.2"].includes(version))throw Error("This Docker port requires reviewed EveJS 261108.1, 261115.2, 261125.3 or 261126.2 source");
+  if(!["261108.1","261115.2","261125.3","261126.2","261130.2"].includes(version))throw Error("This Docker port requires reviewed EveJS 261108.1, 261115.2, 261125.3, 261126.2 or 261130.2 source");
   // Fail before writing receipts if an upstream wallet/market seam changed.
   new (require("node:vm").Script)(require("../lib/marketAdapter").prepareMarketSource(fs.readFileSync(path.join(ctx.root,"server/src/services/market/marketProxyService.js"),"utf8")));
   for(const [file,isCorp] of [["account/walletState.js",false],["corporation/corpWalletState.js",true]])

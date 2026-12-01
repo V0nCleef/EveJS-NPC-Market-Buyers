@@ -60,8 +60,8 @@ test("native Linux installation selects ELF and binds the exact runtime; disable
   assert.equal(fs.statSync(path.join(f.root, f.targets[0])).mode & 0o777, 0o750);
 });
 
-test('261125.3 and 261126.2 select the shared exact-input Linux binary and never fall back to the old payload',linux,async t=>{
- for(const version of ['261125.3','261126.2']){
+test('all reviewed modern targets select the shared exact-input Linux binary and never fall back to the old payload',linux,async t=>{
+ for(const version of ['261125.3','261126.2','261130.2']){
   const f=fixture(t,{version});
   const legacy=path.join(f.mod,'payload/native/linux-x64/0.bin');fs.mkdirSync(path.dirname(legacy),{recursive:true});fs.writeFileSync(legacy,'legacy-binary-must-not-be-selected');
   await f.run('install');await f.run('verify');

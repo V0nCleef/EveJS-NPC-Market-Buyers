@@ -1,6 +1,6 @@
 # NPC Market Buyers
 
-**Version 0.1.30: interrupted purchase-history recovery.** Targets EveJS 261126.2 and 261125.3, preserves older support and reuses the exact reviewed native binaries. See [verification](VERIFICATION.md) for checks and remaining acceptance.
+**Version 0.1.32 adds EveJS 261130.2 compatibility while preserving interrupted-history recovery.** Windows Native settlement and guarded updates are verified; see [verification](VERIFICATION.md) for platform scope and upgrade requirements.
 
 **Give your single-player EveJS market someone to sell to.**
 
@@ -12,7 +12,7 @@ NPC institutions buy your sell orders in sensible, randomised batches. Prices ar
 
 [Releases](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases) Â· [Feature guide](docs/FEATURES.md) Â· [Changelog](CHANGELOG.md) Â· [Report an issue](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/issues)
 
-**Version 0.1.30 fixes buying stuck on Processing offline purchases after an interrupted history write.** Recovery checks durable character or corporation-division history before retrying. Ambiguous evidence stays blocked, with the command and owner included in the error. Normal startup resumes recovery; buying settings, sales history and pending settlement identities are preserved. Thanks to InlandEmpire for diagnosing the issue and contributing the original fix.
+**Version 0.1.32 preserves receipted purchases, settings and sales history across the reviewed 0.1.30 and 0.1.31 updates.** Unknown financial sources remain blocked. Keep the game and Market stopped during updates; do not clear pending receipts or relabel packages to force an upgrade.
 
 ![Statistics in the EVE client](docs/media/statistics-0.1.16.png)
 

@@ -1,18 +1,16 @@
-# Private 0.1.29 Docker compatibility
+# Docker compatibility
 
-The Docker helper admits reviewed 261126.2 alongside 261125.3 and older targets,
-validating market/wallet seams before receipt mutation. New corporation history
-uses the reviewed stock wallet-account helper; pending outbox entries remain
-byte-identical. Exact 0.1.28 financial identity is retained for enabled updates.
+0.1.32 retains the reviewed Linux amd64 captured-image contribution and exact
+source/image/peer/physical-database guards for 261130.2 and older reviewed
+targets. The Market source is unchanged; the Node service retains durable
+history reconciliation and grouped wallet/world receipt fences.
 
-The captured-image contribution still uses native/market-server-2611253 with
-locked Cargo and rust:1.95-bookworm. Pristine .2/.3 compiler files match, so the
-same reviewed ELF is reused. Source inventory, executable/image attestation,
-endpoint/peer and physical database guards remain. Pending work blocks disable;
-image decisions and Compose application remain the Launcher's responsibility.
+The contribution uses native/market-server-2611253 with locked Cargo and
+rust:1.95-bookworm. Exact reviewed compiler files match and the existing ELF
+is reused. Pending settlement blocks removal; settings/history and immutable
+commands are retained. The Launcher owns image selection and Compose changes.
 
-The private qualification receipt records actual bounded separate-container
-settlement/restart results and any unresolved stock owner-lease failures in the
-QA environment. No Docker Desktop, published ports, user databases, production
-Compose project or retail client is used. Stock owner leases and financial guards
-are never relaxed for qualification. No publication.
+Linux/Docker purchase/restart and live image/peer runtime coverage remain
+incomplete because of QA clock/owner-lease/engine faults. No production Docker
+or full-platform acceptance is claimed. Stock leases and money/source guards
+were not bypassed. See VERIFICATION.md and release notes for supported scope.

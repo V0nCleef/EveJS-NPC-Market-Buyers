@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "npc-market-buyers",
   "displayName": "NPC Market Buyers",
-  "version": "0.1.30",
+  "version": "0.1.32",
   "description": "Unlimited NPC buying with fair price references, automatic EVE average / local NPC offer fallback, and native Sell Items advice. In-game dashboard and configuration via Mods.",
   "kind": "loader",
   "supportedBackends": [
@@ -45,7 +45,9 @@
         "0.1.25",
         "0.1.26",
         "0.1.28",
-        "0.1.29"
+        "0.1.29",
+        "0.1.30",
+        "0.1.31"
       ]
     }
   },

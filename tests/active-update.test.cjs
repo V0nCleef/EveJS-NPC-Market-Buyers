@@ -24,7 +24,7 @@ function fixture(t,{seedPending=true,fromVersion='0.1.20'}={}){
     for(const name of ['i18n.py','sell_advisor.py','hud.py','companion.py','wallet_summary.py'])write(path.join(mod,'client',name),'# fixture');
     for(const name of FINANCIAL){
       const reviewed=mod===old&&['0.1.23','0.1.24'].includes(fromVersion);
-      const file=mod===old&&['0.1.28','0.1.29'].includes(fromVersion)?path.join('fixtures/financial-v'+fromVersion.replaceAll('.','').slice(1),name):mod===old&&['0.1.25','0.1.26'].includes(fromVersion)?path.join('fixtures/financial-v125',name):reviewed&&name==='marketAdapter.js'?'fixtures/financial-v123/marketAdapter.js':
+      const file=mod===old&&fromVersion==='0.1.31'?path.join('fixtures/financial-v131',name):mod===old&&fromVersion==='0.1.30'?path.join('fixtures/financial-v130',name):mod===old&&fromVersion==='0.1.29'?path.join('fixtures/financial-v129',name):mod===old&&fromVersion==='0.1.28'?path.join('fixtures/financial-v128',name):mod===old&&['0.1.25','0.1.26'].includes(fromVersion)?path.join('fixtures/financial-v125',name):reviewed&&name==='marketAdapter.js'?'fixtures/financial-v123/marketAdapter.js':
         path.join(mod===old?(reviewed?'fixtures/financial-v125':'fixtures/financial-v1'):'../lib',name);
       write(path.join(mod,'lib',name),fs.readFileSync(path.resolve(__dirname,file)));
     }
@@ -286,10 +286,19 @@ test('an edited 0.1.23 financial predecessor is refused before snapshotting pend
 });
 
 
-test('exact 0.1.25, 0.1.26, 0.1.28 and 0.1.29 financial ABIs update without changing pending settlement rows',async t=>{
-  for(const fromVersion of ['0.1.25','0.1.26','0.1.28','0.1.29']){
+test('all reviewed financial predecessors update without changing pending settlement rows',async t=>{
+  for(const fromVersion of ['0.1.25','0.1.26','0.1.28','0.1.29','0.1.30','0.1.31']){
   const f=fixture(t,{fromVersion});await f.installOld();const before=f.financial();
   await f.run('prepare_update');await f.run('apply_update');await f.run('commit_update');
   assert.equal(f.financial(),before);assert.deepEqual(f.native(),f.newBytes);
   }
+});
+
+test('an edited exact public 0.1.30 financial implementation stays refused with pending rows unchanged',async t=>{
+  const f=fixture(t,{fromVersion:'0.1.30'});await f.installOld();
+  const before=f.financial(),receipt=fs.readFileSync(f.receipt),native=f.native();
+  fs.appendFileSync(path.join(f.old,'lib/settlement.js'),'\n// unreviewed mutation\n');
+  await assert.rejects(f.run('prepare_update'),/unrecognized predecessor source/);
+  assert.equal(f.financial(),before);assert.deepEqual(fs.readFileSync(f.receipt),receipt);assert.deepEqual(f.native(),native);
+  assert.equal(fs.existsSync(path.join(path.dirname(f.receipt),'active-update.json')),false);
 });

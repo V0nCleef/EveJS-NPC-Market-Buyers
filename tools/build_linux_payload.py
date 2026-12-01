@@ -26,8 +26,8 @@ def main():
     args = parser.parse_args()
     if platform.system() != "Linux" or platform.machine() not in ("x86_64", "amd64"):
         raise RuntimeError("Build this payload on native x86_64 Linux")
-    if args.target_2611253 and args.evejs_version != ['261125.3', '261126.2']:
-        raise ValueError('Shared payload must bind exactly the reviewed 261125.3 and 261126.2 compiler inputs')
+    if args.target_2611253 and args.evejs_version != ['261125.3', '261126.2', '261130.2']:
+        raise ValueError('Shared payload must bind exactly the reviewed 261125.3, 261126.2 and 261130.2 compiler inputs')
     if not args.target_2611253 and args.evejs_version != ['261115.2']:
         raise ValueError('Legacy payload must retain its reviewed 261115.2 binding')
     source = ROOT / ('native/market-server-2611253' if args.target_2611253 else 'native/market-server')

@@ -2,18 +2,18 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=process.env.EVEJS_TEST_ROOT;
 const version=root&&JSON.parse(fs.readFileSync(path.join(root,'server/package.json'))).version;
-const selected=['261125.3','261126.2'].includes(version);
+const selected=['261125.3','261126.2','261130.2'].includes(version);
 const modRoot=path.resolve(__dirname,'..');
 test(`${version} market and wallet transforms retain guarded seams on typed shared-store host`,{skip:!selected},()=>{
  const raw=fs.readFileSync(path.join(root,'server/src/services/market/marketProxyService.js'),'utf8');
  const prepare=require('../lib/marketAdapter').prepareMarketSource;
  new vm.Script(prepare(raw));
  assert.throws(()=>prepare(raw.replace('async function executePlayerSellFillSagaUnlocked(','async function unknown(')),/seam missing/);
- if(version==='261126.2')assert.throws(()=>prepare(raw.replace('return walletOwner.id * 16 + division;','return walletOwner.id * 8 + division;')),/corporation history wallet account IDs/);
+ if(['261126.2','261130.2'].includes(version))assert.throws(()=>prepare(raw.replace('return walletOwner.id * 16 + division;','return walletOwner.id * 8 + division;')),/corporation history wallet account IDs/);
  for(const [file,isCorp] of [['account/walletState.js',false],['corporation/corpWalletState.js',true]])
   new vm.Script(require('../lib/walletBatching').prepareWalletSource(fs.readFileSync(path.join(root,'server/src/services',file),'utf8'),isCorp));
  const schema=require(path.join(root,'server/src/gameStore/shared-schema/version'));
- assert.equal(schema.SCHEMA_VERSION,35);
+ assert.equal(schema.SCHEMA_VERSION,version==='261130.2'?36:35);
  for(const table of ['characters','items','marketEscrow','walletAuthorityState'])assert.ok(schema.TYPED_TABLES.has(table));
 });
 test(`${version} Docker lifecycle accepts reviewed host and refuses unknown host or seam before receipt writes`,{skip:!selected},async t=>{

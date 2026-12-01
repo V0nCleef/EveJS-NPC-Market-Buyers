@@ -47,9 +47,9 @@ async function runChild(phase,directory,rpcPort){return new Promise((resolve,rej
   const child=spawn(process.execPath,[__filename,phase,directory],{cwd:directory,windowsHide:true,
     env:{...process.env,EVEJS_DATA_ROOT:path.join(directory,'runtime'),EVEJS_GAMESTORE_DATA_DIR:path.join(directory,'store/data'),
       EVEJS_GAMESTORE_OWNER_ROLE:'world',EVEJS_MARKET_DAEMON_HOST:'127.0.0.1',EVEJS_MARKET_DAEMON_PORT:String(rpcPort),
-      EVEJS_GAMESTORE_PERSISTENCE_WORKER:'0',NPC_MARKET_INTEGRATION_FIXTURE:directory},stdio:['ignore','pipe','pipe']});
+      EVEJS_GAMESTORE_PERSISTENCE_WORKER:require(path.join(root,'server/package.json')).version==='261130.2'?'1':'0',NPC_MARKET_INTEGRATION_FIXTURE:directory},stdio:['ignore','pipe','pipe']});
   child.stdout.pipe(output);child.stderr.pipe(output);
-  const timer=setTimeout(()=>{child.kill();reject(Error('Isolated integration phase timeout'));},60000);
+  const timer=setTimeout(()=>{child.kill();reject(Error('Isolated integration phase timeout'));},require(path.join(root,'server/package.json')).version==='261130.2'?300000:60000);
   child.once('error',error=>{clearTimeout(timer);output.end();reject(error);});
   child.once('exit',code=>{clearTimeout(timer);output.end();if(code===0)resolve();else reject(Error(`Integration ${phase} exited ${code}; see ${phase}.log`));});
 });}
@@ -109,6 +109,12 @@ async function phase(name,directory){
     if(lostWalletKey&&args[2]?.idempotencyKey===lostWalletKey&&!walletInjected){walletInjected=true;
       const error=Error('Injected lost wallet acknowledgement after real commit');error.code='ORDERED_PROCESS_REQUEST_TIMEOUT';throw error;}
     return result;};
+  let lostHistoryKey=null,historyInjected=false;
+  const originalHistoryAppend=wallet.appendCharacterMarketTransactionAsync;
+  wallet.appendCharacterMarketTransactionAsync=async function(...args){const result=await originalHistoryAppend(...args);
+    if(lostHistoryKey&&args[2]?.commandID===lostHistoryKey&&!historyInjected){historyInjected=true;
+      const error=Error('Injected lost history acknowledgement after owner reply');error.code='ORDERED_PROCESS_REQUEST_TIMEOUT';throw error;}
+    return result;};
   const corpWallet=require(path.join(root,'server/src/services/corporation/corpWalletState'));
   const authority=require(path.join(root,'server/src/services/account/walletCommandAuthority'));
   const items=require(path.join(root,'server/src/services/inventory/itemStore'));
@@ -135,7 +141,8 @@ async function phase(name,directory){
         stationID,homeStationID:stationID,cloneStationID:stationID,solarSystemID:30000142,constellationID:20000020,regionID:10000002,
         balance:1000000000,aurBalance:0,plexBalance:0,walletJournal:[],marketTransactions:[],suppressSkillBootstrap:true,
         createDateTime:now,startDateTime:now,shipID:0,gender:1,schoolID:11,standingData:{char:[],corp:[],npc:[]}};
-      assert.equal(db.write('characters',`/${sellerID}`,character).success,true);assert.equal(db.flushTableSync('characters').success,true);
+      assert.equal(db.write('characters',`/${sellerID}`,character).success,true);
+      if(db.flushDurable)assert.equal((await db.flushDurable()).success,true);else assert.equal(db.flushTableSync('characters').success,true);
       await authority.enableWalletAuthorityProcess();await adapter.ready();
       const grant=items.grantItemToCharacterStationHangar(sellerID,stationID,34,100);
       assert.equal(grant.success,true);const item=grant.data.items?grant.data.items[0]:grant.data;
@@ -145,6 +152,14 @@ async function phase(name,directory){
       assert.equal(await service.Handle_PlaceMultiSellOrder([[{itemID:item.itemID,typeID:34,stationID,quantity:100,price:10}],false,30],session),true);
       const listed=await adapter.listOrders();assert.equal(listed.length,1);assert.equal(listed[0].quantity,100);
       const before=wallet.getCharacterWallet(sellerID).balance,key=`npc-market:integration:${listed[0].orderID}`;
+      if(process.env.NPC_MARKET_TEST_HISTORY_LOST_ACK==='1'){
+        lostHistoryKey=key+':history:seller';
+        await assert.rejects(adapter.buy(listed[0],10,key),/Injected lost history acknowledgement/);
+        assert.ok(historyInjected);
+        assert.equal(store.db.prepare('SELECT state FROM nm_native_outbox WHERE operation_key=?').get(lostHistoryKey).state,'pending');
+        assert.equal(store.db.prepare('SELECT state FROM nm_wallet_intents WHERE operation_key=?').get(lostHistoryKey).state,'pending');
+        await adapter.recover();
+      }
       const result=await adapter.buy(listed[0],10,key);
       assert.equal(result.state,'settled');assert.equal(result.quantity,10);
       const after=wallet.getCharacterWallet(sellerID).balance;assert.equal(Math.round((after-before)*100),Math.round((100-result.taxISK)*100));
@@ -160,7 +175,7 @@ async function phase(name,directory){
       const replay=await adapter.buy(listed[0],10,key);assert.equal(replay.quantity,10);assert.equal(wallet.getCharacterWallet(sellerID).balance,after);
       assert.equal(escrow.getEscrowRecord(listed[0].orderID).remainingQuantity,90);
       const report={order:listed[0],operationKey:key,result,before,after,historyCount:history.length,
-        actualGameStore:db._sqliteDbPath,goodsQuantity:10,nativePurchase:true};
+        actualGameStore:db._sqliteDbPath,goodsQuantity:10,nativePurchase:true,historyLostAckRecovered:historyInjected};
       // Real corporation-wallet order using the seller's personal goods; the
       // daemon order owner is the corporation, escrow actor stays the player.
       const corporationID=98000101,corporations=require(path.join(root,'server/src/services/corporation/corporationState')),
@@ -171,7 +186,7 @@ async function phase(name,directory){
       // Native permissions require a persisted affiliation/index transition,
       // rather than just a Trader role asserted by the fixture session.
       assert.equal(corporations.setCharacterAffiliation(sellerID,corporationID).success,true);
-      db.flushTableSync('corporations');db.flushTableSync('corporationRuntime');
+      if(db.flushDurable)assert.equal((await db.flushDurable()).success,true);else{db.flushTableSync('corporations');db.flushTableSync('corporationRuntime');}
       assert.equal((await corpWallet.setCorporationWalletDivisionBalanceAsync(corporationID,1000,10000000,
         {description:'Isolated test fixture funding'},{commandID:'integration:corp:initial'})).success,true);
       const corpGrant=items.grantItemToCharacterStationHangar(sellerID,stationID,34,100);
@@ -188,7 +203,7 @@ async function phase(name,directory){
       const corpResult=await adapter.buy(corpOrder,10,corpKey),corpAfter=corpWallet.getCorporationWalletBalance(corporationID,1000);
       assert.equal(Math.round((corpAfter-corpBefore)*100),Math.round((100-corpResult.taxISK)*100));
       assert.equal(corpWallet.getCorporationMarketTransactions(corporationID,1000).length,1);
-      if(require(path.join(root,'server/package.json')).version==='261126.2'){
+      if(['261126.2','261130.2'].includes(require(path.join(root,'server/package.json')).version)){
         const history=corpWallet.getCorporationMarketTransactions(corporationID,1000)[0];
         assert.equal(history.buyerID,corpResult.buyerID,'corporate history buyer is the pilot');
         assert.equal(history.sellerID,sellerID,'corporate history seller is the issuing pilot');
@@ -351,7 +366,7 @@ async function phase(name,directory){
     }
   }finally{
     await authority.shutdownWalletAuthorityProcess();Service.__testHooks.stopMarketExpiryPollerForTests();
-    if(marketDaemonClient._socket)marketDaemonClient._socket.destroy();store.close();db.flushAllSync();await db.shutdown();
+    if(marketDaemonClient._socket)marketDaemonClient._socket.destroy();store.close();if(db.flushDurable)await db.flushDurable();else db.flushAllSync();await db.shutdown();
   }
 }
 if(require.main===module)(process.argv[2]==='purchase'||process.argv[2]==='restart'?phase(process.argv[2],process.argv[3]):parent()).then(()=>process.exit(0),error=>{console.error(error.stack||error);process.exit(1);});

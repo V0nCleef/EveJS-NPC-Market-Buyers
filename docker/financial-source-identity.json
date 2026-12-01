@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "protocol": "npc-market-buyers-native-settlement-v1",
-  "baselineVersion": "0.1.30",
+  "baselineVersion": "0.1.32",
   "files": {
     "engine.js": "4c56edbb4d909dc7d2658d1a7f5bd6546d00c8f8a13223faa7d520aa311990c2",
-    "settlement.js": "ff01c557dd03b5f04db83253d6ed422021fda2aefdba1cfe4caf0ac10251ddd1",
-    "marketAdapter.js": "79e45f69ba195c48c107caa491a718f4cc7a38a2b970abaec137c213c531c34a",
+    "settlement.js": "009b84cad9f2e8a82a8f3cffb39468610ca9a7c455125beb7fc353d16bc08c58",
+    "marketAdapter.js": "b8a41489092b461c4d779214d95134415b3222539daa79e064d6b4089c02caf5",
     "statistics.js": "bf783b69807aaa58e1e60f543b39897704bc79a12d6de590730e056527d2bf89",
     "store.js": "af0b564da23beede1e549d0603a9941a6a9620ac06b384f7d8c3a866418b20ea",
     "walletBatching.js": "f097062c3e730b82d064e20ba18d9bfe35fbe6879b134988ca818c1764f9c2c8"

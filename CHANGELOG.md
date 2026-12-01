@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.32 — EveJS 261130.2 durability compatibility
+
+- Resolve the changed stock GameStore binding and await supported grouped saves.
+- Preserve 0.1.30 durable history recovery, receipt/retention guards and atomic
+  history outbox acknowledgement alongside the new wallet durability fence.
+- Keep exact reviewed public 0.1.30 and local 0.1.31 update identities, including
+  pending-journal preservation and rollback; reject unknown source edits.
+- Reuse unchanged Windows/Linux native payloads with reviewed target metadata.
+- Windows Native is the qualified new purchase target. Linux/Docker purchase
+  runtime and Proton/Steam Deck remain unverified; see VERIFICATION.md.
+
+
 ## 0.1.30 - Interrupted history recovery (2026-11-28)
 
 - Recover interrupted purchase-history writes when the owner's bounded wallet receipt list is full. Use durable character or corporation-division history to acknowledge an existing entry or retry a recent, untrimmed missing entry.
