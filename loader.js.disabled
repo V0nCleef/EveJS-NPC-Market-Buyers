@@ -7,6 +7,9 @@ const canonical=p=>{const resolved=path.resolve(p).replace(/\\/g,"/");return pro
 function resolveRoot(start=__dirname){let dir=path.resolve(start);for(let i=0;i<10;i++){if(fs.existsSync(path.join(dir,"server/package.json")))return dir;const next=path.dirname(dir);if(next===dir)break;dir=next;}throw Error("EveJS root was not found");}
 function install(root=resolveRoot()){
   if(!isMainThread)return {active:false,reason:"worker_thread"};
+  // Child wallet owners inherit this preload. Install proof protection before
+  // the normal UI/market loader deliberately skips native owner processes.
+  require('./lib/walletRecovery').install(root);
   if(process.env.EVEJS_WALLET_AUTHORITY_OWNER==='1'||/[\\/]server[\\/]src[\\/].*\.worker\.js$/i.test(process.argv[1]||''))return {active:false,reason:"native_owner_worker"};
   if(globalThis[symbol])return globalThis[symbol];
   const state={active:true,root,delivery:delivery.createDelivery(__dirname),runtime:null};
@@ -25,10 +28,11 @@ function install(root=resolveRoot()){
   const oldCompile=Module.prototype._compile;
   Module.prototype._compile=function(source,filename){
     const file=canonical(filename);
+    if(state.fatal&&(file===marketFile||walletFiles.has(file)))throw state.fatal;
     try{
       if(state.active&&file===marketFile)source=prepareMarketSource(source);
       if(state.active&&walletFiles.has(file))source=prepareWalletSource(source,walletFiles.get(file));
-    }catch(error){state.active=false;state.runtime?.engine.stop();console.error(`[NPC Market Buyers] Required seam unavailable; mod inactive: ${error.message}`);}
+    }catch(error){state.active=false;state.fatal=error;state.runtime?.engine.stop();console.error(`[NPC Market Buyers] Required financial seam unavailable; startup refused: ${error.message}`);throw error;}
     const result=oldCompile.call(this,source,filename);
     if(state.active&&(walletFiles.has(file)||file===accountFile)){
       try{
@@ -60,5 +64,8 @@ function install(root=resolveRoot()){
   };
   return state;
 }
-if(require.main!==module){try{install();}catch(error){console.error(`[NPC Market Buyers] Mod inactive: ${error.message}`);}}
+if(require.main!==module){try{install();}catch(error){
+  console.error(`[NPC Market Buyers] Startup refused: ${error.message}`);
+  throw error;
+}}
 module.exports={install,resolveRoot};

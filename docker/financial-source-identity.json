@@ -1,13 +1,15 @@
 {
   "schemaVersion": 1,
   "protocol": "npc-market-buyers-native-settlement-v1",
-  "baselineVersion": "0.1.32",
+  "baselineVersion": "0.1.34",
   "files": {
-    "engine.js": "4c56edbb4d909dc7d2658d1a7f5bd6546d00c8f8a13223faa7d520aa311990c2",
-    "settlement.js": "009b84cad9f2e8a82a8f3cffb39468610ca9a7c455125beb7fc353d16bc08c58",
-    "marketAdapter.js": "b8a41489092b461c4d779214d95134415b3222539daa79e064d6b4089c02caf5",
+    "engine.js": "01f6cf33a19b96e1eb7717e9bf4ac40ea4dc38722bae85adfd88e96ce48304f9",
+    "settlement.js": "efb2c8aab4970b33720a5f3248e1563d71d8ecbfb74d12a1cbffa471770bf1ea",
+    "marketAdapter.js": "688f6ffc4c9b7c271a1906488c88d35495abed414841431393bfaa0212ec33bc",
     "statistics.js": "bf783b69807aaa58e1e60f543b39897704bc79a12d6de590730e056527d2bf89",
     "store.js": "af0b564da23beede1e549d0603a9941a6a9620ac06b384f7d8c3a866418b20ea",
-    "walletBatching.js": "f097062c3e730b82d064e20ba18d9bfe35fbe6879b134988ca818c1764f9c2c8"
+    "walletBatching.js": "f097062c3e730b82d064e20ba18d9bfe35fbe6879b134988ca818c1764f9c2c8",
+    "walletRecovery.js": "295e9b704f2e50575b89c8e2c892ad15d43cd88c1a80b60b696d5bf1b02e1778",
+    "walletRecoveryIdentities.json": "d70dbbdc9d2617273a9eff1de6fb04d7304fa9e26daeda62420a4ee7b5691ce4"
   }
 }

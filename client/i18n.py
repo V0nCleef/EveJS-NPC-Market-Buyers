@@ -278,6 +278,9 @@ _NMB_TRANSLATIONS = {
         'settling': u'Settling purchase',
         'settling_notice': u'Settlements in progress: {count}.',
         'cancel_unconfirmed': u'Cancellation could not be confirmed. Refreshing orders; pending settlement may delay goods return.',
+        'check_recovery': u'Check recovery',
+        'checking_recovery': u'Checking saved settlement receipts…',
+        'recovery_checked': u'Recovery check complete. No new purchases were started.',
     },
     'de': {
         'order_count': u'{count} aktiv',
@@ -553,6 +556,9 @@ _NMB_TRANSLATIONS = {
         'settling': u'Kauf wird abgerechnet',
         'settling_notice': u'Laufende Abrechnungen: {count}.',
         'cancel_unconfirmed': u'Stornierung konnte nicht bestätigt werden. Aufträge werden aktualisiert; offene Abrechnungen können die Warenrückgabe verzögern.',
+        'check_recovery': u'Wiederherstellung prüfen',
+        'checking_recovery': u'Gespeicherte Abrechnungsbelege werden geprüft…',
+        'recovery_checked': u'Prüfung abgeschlossen. Es wurden keine neuen Käufe gestartet.',
     },
     'fr': {
         'order_count': u'{count} actifs',
@@ -828,6 +834,9 @@ _NMB_TRANSLATIONS = {
         'settling': u'Règlement de l’achat',
         'settling_notice': u'Règlements en cours : {count}.',
         'cancel_unconfirmed': u'Annulation non confirmée. Actualisation des ordres ; un règlement en cours peut retarder le retour des biens.',
+        'check_recovery': u'Vérifier la récupération',
+        'checking_recovery': u'Vérification des justificatifs de règlement…',
+        'recovery_checked': u'Vérification terminée. Aucun nouvel achat lancé.',
     },
     'es': {
         'order_count': u'{count} activas',
@@ -1103,6 +1112,9 @@ _NMB_TRANSLATIONS = {
         'settling': u'Liquidando compra',
         'settling_notice': u'Liquidaciones en curso: {count}.',
         'cancel_unconfirmed': u'No se pudo confirmar la cancelación. Actualizando órdenes; una liquidación pendiente puede retrasar la devolución.',
+        'check_recovery': u'Comprobar recuperación',
+        'checking_recovery': u'Comprobando recibos de liquidación guardados…',
+        'recovery_checked': u'Comprobación terminada. No se iniciaron compras nuevas.',
     },
     'ru': {
         'order_count': u'{count} активно',
@@ -1378,6 +1390,9 @@ _NMB_TRANSLATIONS = {
         'settling': u'Расчёт покупки',
         'settling_notice': u'Выполняется расчётов: {count}.',
         'cancel_unconfirmed': u'Отмена не подтверждена. Ордера обновляются; незавершённый расчёт может задержать возврат товаров.',
+        'check_recovery': u'Проверить восстановление',
+        'checking_recovery': u'Проверка сохранённых квитанций расчётов…',
+        'recovery_checked': u'Проверка завершена. Новые покупки не запускались.',
     },
     'zh': {
         'order_count': u'{count} 笔有效',
@@ -1653,6 +1668,9 @@ _NMB_TRANSLATIONS = {
         'settling': u'正在结算购买',
         'settling_notice': u'正在结算：{count}。',
         'cancel_unconfirmed': u'无法确认取消结果。正在刷新订单；待结算可能延迟物品退还。',
+        'check_recovery': u'检查恢复',
+        'checking_recovery': u'正在检查已保存的结算凭据…',
+        'recovery_checked': u'恢复检查完成。未发起新购买。',
     },
     'ja': {
         'order_count': u'{count} 件有効',
@@ -1928,6 +1946,9 @@ _NMB_TRANSLATIONS = {
         'settling': u'購入を決済中',
         'settling_notice': u'処理中の決済：{count}。',
         'cancel_unconfirmed': u'キャンセルを確認できませんでした。注文を更新します。未完了の決済により品物の返却が遅れる場合があります。',
+        'check_recovery': u'復旧を確認',
+        'checking_recovery': u'保存された決済記録を確認中…',
+        'recovery_checked': u'復旧確認完了。新規購入は開始していません。',
     },
     'ko': {
         'order_count': u'{count}개 활성',
@@ -2203,6 +2224,9 @@ _NMB_TRANSLATIONS = {
         'settling': u'구매 정산 중',
         'settling_notice': u'진행 중인 정산: {count}.',
         'cancel_unconfirmed': u'취소를 확인하지 못했습니다. 주문을 갱신합니다. 미완료 정산으로 물품 반환이 지연될 수 있습니다.',
+        'check_recovery': u'복구 확인',
+        'checking_recovery': u'저장된 정산 영수증 확인 중…',
+        'recovery_checked': u'복구 확인 완료. 새 구매를 시작하지 않았습니다.',
     },
 }
 # END GENERATED CATALOGUE

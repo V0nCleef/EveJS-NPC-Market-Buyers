@@ -4,6 +4,21 @@ const root=process.env.EVEJS_TEST_ROOT;
 const version=root&&JSON.parse(fs.readFileSync(path.join(root,'server/package.json'))).version;
 const selected=['261125.3','261126.2','261130.2'].includes(version);
 const modRoot=path.resolve(__dirname,'..');
+test(`${version} NPC retries keep the original numeric wallet description on named recovery and compensation`,{skip:!selected},async()=>{
+ const raw=fs.readFileSync(path.join(root,'server/src/services/market/marketProxyService.js'),'utf8');
+ const source=require('../lib/marketAdapter').prepareMarketSource(raw),start=source.indexOf('async function executePlayerSellFillSagaUnlocked('),end=source.indexOf('async function executePlayerSellFillSaga(',start+1);
+ const calls=[],context={__npcMarketBuyerBridge:{prepareSaga(saga){if(saga.npc)saga.npcMarketExpected={};}},
+  compensatePlayerSellFillSaga:async(anchor,saga,label)=>calls.push(label)};
+ vm.createContext(context);vm.runInContext(source.slice(start,end),context);
+ for(const label of ['34','Tritanium','a translated name'])await context.executePlayerSellFillSagaUnlocked({}, {npc:true,typeID:34,status:'compensating'},label);
+ await context.executePlayerSellFillSagaUnlocked({}, {npc:false,typeID:34,status:'compensating'},'Ordinary market item');
+ assert.deepEqual(calls,['34','34','34','Ordinary market item']);
+ const baseline=require('./fixtures/financial-v133/marketAdapter').prepareMarketSource(raw),oldStart=baseline.indexOf('async function executePlayerSellFillSagaUnlocked('),oldEnd=baseline.indexOf('async function executePlayerSellFillSaga(',oldStart+1);
+ const oldCalls=[],oldContext={__npcMarketBuyerBridge:{prepareSaga(saga){saga.npcMarketExpected={};}},compensatePlayerSellFillSaga:async(a,s,label)=>oldCalls.push(label)};
+ vm.createContext(oldContext);vm.runInContext(baseline.slice(oldStart,oldEnd),oldContext);
+ await oldContext.executePlayerSellFillSagaUnlocked({}, {npc:true,typeID:34,status:'compensating'},'Tritanium');
+ assert.deepEqual(oldCalls,['Tritanium'],'0.1.33 reproduces the changed-description replay; candidate keeps the original numeric label');
+});
 test(`${version} market and wallet transforms retain guarded seams on typed shared-store host`,{skip:!selected},()=>{
  const raw=fs.readFileSync(path.join(root,'server/src/services/market/marketProxyService.js'),'utf8');
  const prepare=require('../lib/marketAdapter').prepareMarketSource;

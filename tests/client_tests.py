@@ -695,6 +695,31 @@ class ClientLifecycle(unittest.TestCase):
 
 
 class ClientHud(unittest.TestCase):
+    def test_owner_recovery_check_is_coalesced_and_keeps_settings_and_blocked_notice(self):
+        before = dict(self.hud._config)
+        self.owner.response = {'success': True, 'status': {'phase':'recovery_blocked',
+            'pending':1, 'lastError':'No exact receipt', 'ready':True}}
+        self.hud._config['offlinePurchases'] = True
+        before = dict(self.hud._config)
+        self.hud.RenderSummary()
+        self.assertTrue(self.hud.recoveryButton.display)
+        self.hud.CheckRecovery(); self.hud.CheckRecovery()
+        self.assertEqual(len(self.owner.jobs),1)
+        self.owner.run()
+        self.assertEqual(self.owner.requests,[('NpcMarketCheckRecovery',())])
+        self.assertIn('No exact receipt',self.hud.notice.text)
+        self.assertIn(NS['_nmb_tr']('paused'),self.hud.offlineLabel.text)
+        self.assertEqual(self.hud._config,before)
+        self.hud._state['canConfigure']=False; self.hud.RenderSummary()
+        self.assertFalse(self.hud.recoveryButton.display)
+
+    def test_recovery_check_preserves_unsaved_policy_and_does_not_send_a_request(self):
+        self.hud._dirty=True
+        self.hud.CheckRecovery()
+        self.assertEqual(self.owner.jobs,[])
+        self.assertEqual(self.owner.requests,[])
+        self.assertTrue(self.hud._dirty)
+
     def test_recovery_state_and_error_are_visible_and_escaped(self):
         self.hud._state['status'] = {'running':True, 'ready':True, 'phase':'recovery_blocked',
             'pending':1, 'lastError':'Receipt <unknown>', 'lastCompletedAt':1000000, 'nextDueAt':1900000}

@@ -50,3 +50,14 @@ test('blocked recovery is visible even with a healthy worker or buying paused; p
  assert.equal(enginePhase(DEFAULTS,{...base,pending:0,lastError:''}),'active');
  assert.equal(base.pending,1);assert.equal(base.lastError,'unacknowledged receipt');
 });
+test('only staff can request a recovery check, checks are rate limited, and settings are not written',async()=>{
+ let checks=0,now=1000000,writes=0;
+ class Service{};installService(Service,{store:{getConfig:()=>DEFAULTS,saveConfig:()=>writes++},quotes:{},
+  engine:{checkRecovery:async()=>{checks++;return {status:{pending:1,lastError:'No exact receipt',busy:false}};}},
+  adapter:{ready:async()=>{}},hasStaffAccountRole:s=>s.staff===true,clock:()=>now});
+ const s=new Service(),ask=async session=>JSON.parse(await s.Handle_NpcMarketCheckRecovery([],session));
+ assert.equal((await ask({charid:42})).success,false);assert.equal(checks,0);
+ const result=await ask({charid:42,staff:true});assert.equal(result.success,true);assert.equal(result.status.phase,'recovery_blocked');
+ assert.equal((await ask({charid:42,staff:true})).success,false);assert.equal(checks,1);now+=15000;
+ await ask({charid:42,staff:true});assert.equal(checks,2);assert.equal(writes,0);
+});

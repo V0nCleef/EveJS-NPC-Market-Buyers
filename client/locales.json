@@ -2739,6 +2739,36 @@
       "无法确认取消结果。正在刷新订单；待结算可能延迟物品退还。",
       "キャンセルを確認できませんでした。注文を更新します。未完了の決済により品物の返却が遅れる場合があります。",
       "취소를 확인하지 못했습니다. 주문을 갱신합니다. 미완료 정산으로 물품 반환이 지연될 수 있습니다."
+    ],
+    "check_recovery": [
+      "Check recovery",
+      "Wiederherstellung prüfen",
+      "Vérifier la récupération",
+      "Comprobar recuperación",
+      "Проверить восстановление",
+      "检查恢复",
+      "復旧を確認",
+      "복구 확인"
+    ],
+    "checking_recovery": [
+      "Checking saved settlement receipts…",
+      "Gespeicherte Abrechnungsbelege werden geprüft…",
+      "Vérification des justificatifs de règlement…",
+      "Comprobando recibos de liquidación guardados…",
+      "Проверка сохранённых квитанций расчётов…",
+      "正在检查已保存的结算凭据…",
+      "保存された決済記録を確認中…",
+      "저장된 정산 영수증 확인 중…"
+    ],
+    "recovery_checked": [
+      "Recovery check complete. No new purchases were started.",
+      "Prüfung abgeschlossen. Es wurden keine neuen Käufe gestartet.",
+      "Vérification terminée. Aucun nouvel achat lancé.",
+      "Comprobación terminada. No se iniciaron compras nuevas.",
+      "Проверка завершена. Новые покупки не запускались.",
+      "恢复检查完成。未发起新购买。",
+      "復旧確認完了。新規購入は開始していません。",
+      "복구 확인 완료. 새 구매를 시작하지 않았습니다."
     ]
   }
 }

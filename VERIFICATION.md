@@ -1,4 +1,106 @@
-# NPC Market Buyers 0.1.33 verification
+# NPC Market Buyers 0.1.34 private qualification
+
+This candidate is unpublished. The played installation and physical client are
+not modified. Financial formats and original operation keys remain unchanged.
+
+## Recovery rules
+
+- Every existing money intent on the protected host route reaches the actual
+  wallet owner, regardless of an empty, stale or positive game-process mirror.
+- The owner verifies the original command type and payload fingerprint. A
+  retained authority receipt returns its recorded success/failure, never a new
+  payment. A personal legacy ISK receipt must match the exact command, wallet,
+  amount, reference, parties, description, result and balance arithmetic before
+  its authority receipt is restored. Capped, failed, conflicting or duplicate
+  legacy evidence cannot authorize that restoration.
+- A pending intent can retry an unissued command only when the owner's actual
+  record exists, its authority ledger has never reached the eviction cap, and
+  no contradictory legacy proof exists. An acknowledged bookkeeping row alone
+  cannot authorize this path. Saturated absence stays blocked unless the exact
+  original zero-to-full funding is still newest in BOTH owner ledgers, predates
+  the untouched purchase saga, and matches the entire unspent owner balance.
+  This narrow personal-buyer proof also verifies the immutable engine/native
+  purchase, original debit payload, funding fingerprint, result and journal
+  identity. Restored/replayed funding cannot use it. It permits the ORIGINAL
+  debit through ordinary settlement, never a fabricated receipt or forced ACK.
+- Receipts remain in the SAME wallet owner record as the balance. Existing
+  GameStore persistence/durability barriers still apply; a second bookkeeping
+  database does not assert that money committed. Keep the latest ordinary 1024
+  receipts plus unfinished Buyers receipts. A bounded unfinished-receipt limit
+  refuses new NPC commands before money execution. Unavailable or unknown
+  bookkeeping cannot authorize eviction.
+- A receipt can leave protection only after matching engine and native terminal
+  states, a cleared native saga, acknowledged wallet intents, committed funding
+  and sent history outbox rows. Unknown operation namespaces remain protected.
+- The in-game owner/GM action shares the existing single flight, rate limits
+  repeated requests, and performs only recovery. It does not change policy,
+  advance due times, relist goods or create new purchase draws.
+
+## Disposable GridCheck evidence
+
+Windows Native, EveJS 261130.2, Node 26.13.1, real stock wallet child and Native
+market daemon. Dedicated loopback slot 762; no GUI, GPU, Docker daemon or played
+save. Static inputs/dependencies are shared read-only. Deterministic captured
+average prices, a Buyers-only test clock and fixed chance samples make fixtures
+repeatable. Native financial, custody, persistence and lease logic stay real.
+
+1. A real NPC debit committed, then its reply was deliberately dropped before
+   the Native saga acknowledged it. Its authority receipt survived 1100 later
+   wallet commands and a full server restart. Removing the transport fault let
+   ordinary recovery settle the original order once, with no second buyer debit.
+2. With the authority receipt deliberately absent at capacity but the exact
+   personal legacy receipt retained, restart recovery restored the original
+   authority fingerprint and finished once. Seller net, tax, fill count and the
+   original transferred item matched. The owner recovery action then made no
+   new purchases/draws and preserved configuration.
+3. With BOTH exact receipts absent at capacity, automatic retries and the owner
+   recovery action retained the pending operation without changing balances,
+   inventory, original order state or fills. This is intentionally not an
+   automatic repair of an unknowable historical outcome.
+4. With both ledgers full (1024 authority / 512 legacy), a fault BEFORE debit
+   dispatch left the original full funding newest in both. After restart the
+   real owner verified that proof, issued the original debit once and settled
+   the original order: 395 cents gross, 382 cents seller net, 13 cents tax.
+5. The same never-dispatched fault followed by stock order cancellation rejected
+   and compensated the purchase. Both wallets had zero net change; the original
+   item returned through the stock terminal-event path at its original station.
+   Financial recovery and terminal goods return are separate stock steps;
+   ordinary market refresh/startup retries the deferred terminal event. Repeated
+   owner recovery checks changed neither money nor goods.
+
+The source regression also reproduces 0.1.33's named-item recovery description
+and verifies the candidate retains the original numeric label. The public
+history recovery contract remains covered with both SQLite drivers. Focused
+tests cover wrong amount/owner/party/reference/fingerprint, failed or capped
+proof, stale mirrors, capacity limits, schema refusal, completion gating,
+permissions, concurrency, settings and due-time preservation.
+
+Final source checks: portable Node SQLite 116/116; Native suite 239 passed,
+9 platform skips and no failures (including all 31 public history regressions);
+older 261115.2 focused checks 3/3; native UI contracts 87/87. The Python 2 grammar,
+276 strings in eight languages, JavaScript and native payload integrity checks
+also pass. Package rebuild checks bind every archive member to its frozen hash.
+
+## Platform and adoption limits
+
+Protected hooks bind exact matching receipt/worker/transport/personal-wallet
+source tuples for 261115.2, 261125.3, 261126.2 and 261130.2; individual known files
+cannot be mixed across releases. New end-to-end purchase evidence is Windows
+Native / 261130.2. Linux Native and Docker source/lifecycle checks do not claim
+a new container or Linux purchase test. Native binaries and Rust inputs are
+unchanged from 0.1.33. The reviewed 261028.1/261108.1 route retains its original
+receipt guard; the new owner-process protection is not enabled there.
+
+The native client button and blocked/paused caption have native UI-contract and
+Python 2 grammar coverage. No physical EVE client was launched. The earlier
+lost-market-ack upgrade proof retained wallet receipts; it is distinct from a
+missing money-command receipt. A candidate update preserves existing orders and
+journals but cannot safely clear an outcome for which exact evidence is gone.
+No forced acknowledgement, balance guess, database reset or receipt deletion
+is a product recovery action. Synthetic receipt removal is test fault injection
+only and is never applied to a player's supplied backup.
+
+# Retained 0.1.33 verification
 
 ## Dashboard and cancellation pass (2026-12-08)
 

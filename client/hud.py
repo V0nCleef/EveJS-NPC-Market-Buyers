@@ -306,6 +306,8 @@ def _nmb_make_window(owner):
                                        label='reload', func=self.ReloadPolicy, padLeft=10, state=C.UI_HIDDEN)
             self.refreshButton = button(parent=self.buttonRow, align=C.TORIGHT,
                                         label='refresh', func=self.Refresh, padLeft=10)
+            self.recoveryButton = button(parent=meta, align=C.TOPRIGHT,
+                                         label='check_recovery', func=self.CheckRecovery, state=C.UI_HIDDEN)
             self.notice = label(self.content, '', align=C.TOBOTTOM, height=54, padding=(24, 6, 24, 6), color=muted, fontsize=13, maxLines=2)
             self.body = Container(parent=self.content, align=C.TOALL, padding=(24, 0, 24, 0))
             self._loading = False
@@ -410,8 +412,11 @@ def _nmb_make_window(owner):
             self.statusLabel.text = _nmb_tr(state)
             offline = bool(config.get('offlinePurchases'))
             offlineState = ('catching_up' if status.get('catchingUp') else 'on') if offline else 'off'
-            if offline and (not config.get('enabled') or status.get('ready') is False):
+            if offline and (not config.get('enabled') or status.get('ready') is False or
+                            state in ('recovery_blocked', 'recovery_pending', 'buying_error')):
                 offlineState = 'paused'
+            self.recoveryButton.display = bool(self._state.get('canConfigure'))
+            self.recoveryButton.state = C.UI_NORMAL if self._state.get('canConfigure') else C.UI_HIDDEN
             self.offlineLabel.text = _nmb_text(_nmb_tr('offline_status', state=_nmb_tr(offlineState)))
             self.offlineLabel.color = red if offlineState == 'off' else (amber if offlineState in ('paused','catching_up') else white)
             caution = state in ('paused', 'recovery_pending', 'recovering', 'settling', 'retrying')
@@ -434,6 +439,29 @@ def _nmb_make_window(owner):
                 self.SetNotice('settlement_unavailable', True)
             else:
                 self.SetNotice('dashboard_notice', owner.advisor is None)
+
+        def CheckRecovery(self, *args):
+            if not self.Valid() or getattr(self, '_checkingRecovery', False):
+                return
+            if self._dirty:
+                self.SetNotice('draft_kept', True)
+                return
+            self._checkingRecovery = True
+            self.SetNotice('checking_recovery')
+            owner.spawn(self.CheckRecoveryWork)
+
+        def CheckRecoveryWork(self):
+            try:
+                result = owner.request('NpcMarketCheckRecovery')
+                if self.Valid():
+                    self._state['status'] = result.get('status') or {}
+                    self.RenderSummary()
+                    if not self._state['status'].get('lastError'):
+                        self.SetNotice('recovery_checked')
+            except Exception as error:
+                self.SetNotice(_nmb_error_text(error), True)
+            finally:
+                self._checkingRecovery = False
 
         def StatusTime(self, value):
             try:

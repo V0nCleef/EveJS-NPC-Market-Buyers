@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.34 — private safe recovery candidate (unreleased)
+
+- Preserve unfinished NPC wallet receipts through history rollover and restarts.
+- Verify money replays in the actual wallet owner; safely restore exact personal
+  legacy proof, or retry only a provably unissued command. Keep ambiguous cases
+  blocked and preserve the original command/owner in diagnostic errors.
+- Keep numeric item labels stable across NPC fill and compensation retries.
+- Permit an untouched original debit only when exact newest funding in both
+  owner ledgers proves it never started, including at the receipt capacity.
+- Add an owner/GM in-game recovery check and show offline buying as paused when
+  recovery is blocked. Preserve policy, schedules, existing orders and journals.
+- Retain exact predecessor/source guards, public history recovery and platform
+  limits. No release or live-install change is authorized by this candidate.
+
+
 ## 0.1.33 — previews, recovery status and native cancellation (2026-12-08)
 
 - Queue every displayed order for price previews, with bounded concurrent lookups.
