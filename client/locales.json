@@ -2579,6 +2579,166 @@
       "部分旧凭证缺少税额，净收入可能偏高。",
       "古い記録の一部に税額がなく、純利益が多く表示される場合があります。",
       "일부 이전 영수증에 세액이 없어 순수익이 실제보다 높을 수 있습니다."
+    ],
+    "quote_pending": [
+      "Price lookup queued or running. This preview will refresh automatically.",
+      "Preisabfrage wartet oder läuft. Die Vorschau wird automatisch aktualisiert.",
+      "Recherche de prix en attente ou en cours. Cet aperçu sera actualisé automatiquement.",
+      "Consulta de precio en cola o en curso. La vista se actualizará automáticamente.",
+      "Запрос цены ожидает или выполняется. Предпросмотр обновится автоматически.",
+      "价格查询排队中或正在进行，预览将自动刷新。",
+      "価格照会は待機中または実行中です。プレビューは自動更新されます。",
+      "가격 조회가 대기 중이거나 진행 중입니다. 미리보기가 자동 갱신됩니다."
+    ],
+    "quote_error": [
+      "Price lookup failed; retry scheduled. No reliable reference is available yet.",
+      "Preisabfrage fehlgeschlagen; erneuter Versuch vorgesehen. Noch kein zuverlässiger Referenzpreis.",
+      "Échec de la recherche de prix ; nouvel essai prévu. Aucune référence fiable pour le moment.",
+      "Falló la consulta de precio; se reintentará. Aún no hay una referencia fiable.",
+      "Ошибка запроса цены; запланирована повторная попытка. Надёжной цены пока нет.",
+      "价格查询失败，已安排重试。暂无可靠参考价格。",
+      "価格照会に失敗しました。再試行を予定しています。信頼できる基準価格はまだありません。",
+      "가격 조회에 실패하여 재시도합니다. 아직 신뢰할 수 있는 기준 가격이 없습니다."
+    ],
+    "recovery_blocked": [
+      "Settlement recovery blocked",
+      "Abrechnungswiederherstellung blockiert",
+      "Récupération du règlement bloquée",
+      "Recuperación de liquidación bloqueada",
+      "Восстановление расчёта заблокировано",
+      "结算恢复受阻",
+      "決済の復旧が停止中",
+      "정산 복구가 막힘"
+    ],
+    "recovery_pending": [
+      "Settlement recovery pending",
+      "Abrechnungswiederherstellung ausstehend",
+      "Récupération du règlement en attente",
+      "Recuperación de liquidación pendiente",
+      "Ожидается восстановление расчёта",
+      "等待结算恢复",
+      "決済の復旧待ち",
+      "정산 복구 대기 중"
+    ],
+    "recovering": [
+      "Recovering settlement",
+      "Abrechnung wird wiederhergestellt",
+      "Récupération du règlement en cours",
+      "Recuperando liquidación",
+      "Восстановление расчёта",
+      "正在恢复结算",
+      "決済を復旧中",
+      "정산 복구 중"
+    ],
+    "retrying": [
+      "Retrying buying check",
+      "Kaufprüfung wird wiederholt",
+      "Nouvelle tentative de vérification",
+      "Reintentando comprobación de compras",
+      "Повторная проверка покупок",
+      "正在重试购买检查",
+      "購入チェックを再試行中",
+      "구매 확인 재시도 중"
+    ],
+    "buying_error": [
+      "Buying check failed",
+      "Kaufprüfung fehlgeschlagen",
+      "Échec de la vérification des achats",
+      "Falló la comprobación de compras",
+      "Ошибка проверки покупок",
+      "购买检查失败",
+      "購入チェック失敗",
+      "구매 확인 실패"
+    ],
+    "recovery_notice": [
+      "Pending settlements: {count}. Last error: {error}. New purchases wait while recovery is blocked.",
+      "Offene Abrechnungen: {count}. Letzter Fehler: {error}. Neue Käufe warten, solange die Wiederherstellung blockiert ist.",
+      "Règlements en attente : {count}. Dernière erreur : {error}. Les nouveaux achats attendent tant que la récupération est bloquée.",
+      "Liquidaciones pendientes: {count}. Último error: {error}. Las nuevas compras esperan mientras la recuperación esté bloqueada.",
+      "Незавершённых расчётов: {count}. Последняя ошибка: {error}. Новые покупки ожидают, пока восстановление заблокировано.",
+      "待结算：{count}。上次错误：{error}。恢复受阻期间暂停新购买。",
+      "未完了の決済：{count}。最後のエラー：{error}。復旧が停止中は新規購入を待機します。",
+      "미완료 정산: {count}. 마지막 오류: {error}. 복구가 막힌 동안 새 구매는 대기합니다."
+    ],
+    "engine_error_notice": [
+      "Last buying error: {error}. Automatic retry is scheduled while the server is running.",
+      "Letzter Kauffehler: {error}. Bei laufendem Server ist eine automatische Wiederholung vorgesehen.",
+      "Dernière erreur d’achat : {error}. Une nouvelle tentative automatique est prévue lorsque le serveur fonctionne.",
+      "Último error de compra: {error}. Se reintentará automáticamente mientras el servidor esté en marcha.",
+      "Последняя ошибка покупки: {error}. Пока сервер работает, запланирован автоматический повтор.",
+      "上次购买错误：{error}。服务器运行期间将自动重试。",
+      "最後の購入エラー：{error}。サーバー稼働中に自動再試行を予定しています。",
+      "마지막 구매 오류: {error}. 서버 실행 중 자동 재시도가 예정되어 있습니다."
+    ],
+    "engine_timing": [
+      "Last completed check: {last}\nNext scheduled check: {next}",
+      "Letzte abgeschlossene Prüfung: {last}\nNächste geplante Prüfung: {next}",
+      "Dernière vérification terminée : {last}\nProchaine vérification prévue : {next}",
+      "Última comprobación completada: {last}\nPróxima comprobación programada: {next}",
+      "Последняя завершённая проверка: {last}\nСледующая плановая проверка: {next}",
+      "上次完成检查：{last}\n下次计划检查：{next}",
+      "最後に完了したチェック：{last}\n次の予定チェック：{next}",
+      "마지막 완료 확인: {last}\n다음 예정 확인: {next}"
+    ],
+    "cancel_order": [
+      "Cancel order",
+      "Auftrag stornieren",
+      "Annuler l’ordre",
+      "Cancelar orden",
+      "Отменить ордер",
+      "取消订单",
+      "注文をキャンセル",
+      "주문 취소"
+    ],
+    "cancel_order_question": [
+      "Cancel sell order {order} for {item}? Unsold items return to the original station after any pending settlement clears. Broker fees are not refunded.",
+      "Verkaufsauftrag {order} für {item} stornieren? Unverkaufte Waren kehren nach Abschluss offener Abrechnungen zur ursprünglichen Station zurück. Maklergebühren werden nicht erstattet.",
+      "Annuler l’ordre de vente {order} pour {item} ? Les invendus reviennent à la station d’origine après tout règlement en attente. Les frais de courtage ne sont pas remboursés.",
+      "¿Cancelar la orden de venta {order} de {item}? Los artículos sin vender vuelven a la estación original al finalizar las liquidaciones pendientes. No se devuelven las comisiones del bróker.",
+      "Отменить ордер на продажу {order}: {item}? Непроданные товары вернутся на исходную станцию после завершения незаконченных расчётов. Комиссия брокера не возвращается.",
+      "取消 {item} 的卖单 {order}？待结算完成后，未售物品将退回原空间站。经纪人费用不予退还。",
+      "{item} の売り注文 {order} をキャンセルしますか？未売却品は未完了の決済が終了した後、元のステーションに戻ります。ブローカー手数料は返金されません。",
+      "{item} 판매 주문 {order}을(를) 취소할까요? 미판매 물품은 미완료 정산이 끝난 뒤 원래 정거장으로 돌아옵니다. 중개 수수료는 환불되지 않습니다."
+    ],
+    "cancel_requested": [
+      "Cancellation submitted. Orders will refresh; held goods wait for any pending settlement.",
+      "Stornierung übermittelt. Aufträge werden aktualisiert; zurückgehaltene Waren warten auf offene Abrechnungen.",
+      "Annulation envoyée. Les ordres seront actualisés ; les biens retenus attendent tout règlement en cours.",
+      "Cancelación enviada. Se actualizarán las órdenes; los bienes retenidos esperan a la liquidación pendiente.",
+      "Запрос отмены отправлен. Ордера обновятся; удержанные товары ожидают завершения расчёта.",
+      "已提交取消请求。订单将刷新；冻结物品需等待待结算完成。",
+      "キャンセルを送信しました。注文を更新します。保留中の品物は決済完了を待ちます。",
+      "취소를 요청했습니다. 주문이 갱신됩니다. 보류된 물품은 미완료 정산을 기다립니다."
+    ],
+    "settling": [
+      "Settling purchase",
+      "Kauf wird abgerechnet",
+      "Règlement de l’achat",
+      "Liquidando compra",
+      "Расчёт покупки",
+      "正在结算购买",
+      "購入を決済中",
+      "구매 정산 중"
+    ],
+    "settling_notice": [
+      "Settlements in progress: {count}.",
+      "Laufende Abrechnungen: {count}.",
+      "Règlements en cours : {count}.",
+      "Liquidaciones en curso: {count}.",
+      "Выполняется расчётов: {count}.",
+      "正在结算：{count}。",
+      "処理中の決済：{count}。",
+      "진행 중인 정산: {count}."
+    ],
+    "cancel_unconfirmed": [
+      "Cancellation could not be confirmed. Refreshing orders; pending settlement may delay goods return.",
+      "Stornierung konnte nicht bestätigt werden. Aufträge werden aktualisiert; offene Abrechnungen können die Warenrückgabe verzögern.",
+      "Annulation non confirmée. Actualisation des ordres ; un règlement en cours peut retarder le retour des biens.",
+      "No se pudo confirmar la cancelación. Actualizando órdenes; una liquidación pendiente puede retrasar la devolución.",
+      "Отмена не подтверждена. Ордера обновляются; незавершённый расчёт может задержать возврат товаров.",
+      "无法确认取消结果。正在刷新订单；待结算可能延迟物品退还。",
+      "キャンセルを確認できませんでした。注文を更新します。未完了の決済により品物の返却が遅れる場合があります。",
+      "취소를 확인하지 못했습니다. 주문을 갱신합니다. 미완료 정산으로 물품 반환이 지연될 수 있습니다."
     ]
   }
 }

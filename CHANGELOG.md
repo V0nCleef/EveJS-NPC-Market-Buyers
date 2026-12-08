@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.33 — previews, recovery status and native cancellation (2026-12-08)
+
+- Queue every displayed order for price previews, with bounded concurrent lookups.
+  Show waiting and failed lookups separately from genuinely unavailable prices.
+- Display blocked/pending settlement recovery, pending count and last error.
+  Keep the financial engine, durable receipts and recovery decisions unchanged.
+- Add confirmed cancellation through the stock `CancelCharOrder` mechanic in
+  every order view. Stock ownership/access checks and pending-settlement holds
+  still apply. Unsold goods return at the original station; broker fees remain spent.
+- Add the exact reviewed public 0.1.32 financial identity for guarded updates.
+  Existing orders and pending journals are preserved; update with the game and Market stopped.
+- Verify the real 0.1.32 upgrade with 300 open orders and a blocked purchase.
+  After restoring the simulated transport, all original orders filled without
+  relisting, item loss or duplicate payment. Recovery still refuses unknown outcomes.
+
 ## 0.1.32 — EveJS 261130.2 durability compatibility
 
 - Resolve the changed stock GameStore binding and await supported grouped saves.

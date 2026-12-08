@@ -306,7 +306,7 @@ def _nmb_make_window(owner):
                                        label='reload', func=self.ReloadPolicy, padLeft=10, state=C.UI_HIDDEN)
             self.refreshButton = button(parent=self.buttonRow, align=C.TORIGHT,
                                         label='refresh', func=self.Refresh, padLeft=10)
-            self.notice = label(self.content, '', align=C.TOBOTTOM, height=36, padding=(24, 6, 24, 6), color=muted, fontsize=13)
+            self.notice = label(self.content, '', align=C.TOBOTTOM, height=54, padding=(24, 6, 24, 6), color=muted, fontsize=13, maxLines=2)
             self.body = Container(parent=self.content, align=C.TOALL, padding=(24, 0, 24, 0))
             self._loading = False
             self.Refresh()
@@ -322,6 +322,7 @@ def _nmb_make_window(owner):
         def SetNotice(self, text, error=False):
             if self.Valid():
                 self.notice.text = _nmb_text(_nmb_tr(text) if text in _NMB_TRANSLATIONS['en'] else text)
+                self.notice.hint = self.notice.text
                 self.notice.color = amber if error else muted
 
         def SelectPage(self, key):
@@ -400,9 +401,12 @@ def _nmb_make_window(owner):
             self.modeLabel.text = _nmb_tr('iron_mode_badge' if config.get('ironMode') else 'limited_mode_badge')
             self.modeBadge.left = self.referenceLabel.textwidth + 24
             self.modeBadge.width = self.modeLabel.textwidth + 28
-            state = ('active' if status.get('running') else 'stopped') if config.get('enabled') else 'paused'
-            if status.get('ready') is False:
-                state = 'unavailable'
+            state = status.get('phase')
+            if state not in ('active', 'stopped', 'paused', 'unavailable', 'recovery_blocked',
+                             'recovery_pending', 'recovering', 'settling', 'retrying', 'buying_error'):
+                state = ('active' if status.get('running') else 'stopped') if config.get('enabled') else 'paused'
+                if status.get('ready') is False:
+                    state = 'unavailable'
             self.statusLabel.text = _nmb_tr(state)
             offline = bool(config.get('offlinePurchases'))
             offlineState = ('catching_up' if status.get('catchingUp') else 'on') if offline else 'off'
@@ -410,15 +414,68 @@ def _nmb_make_window(owner):
                 offlineState = 'paused'
             self.offlineLabel.text = _nmb_text(_nmb_tr('offline_status', state=_nmb_tr(offlineState)))
             self.offlineLabel.color = red if offlineState == 'off' else (amber if offlineState in ('paused','catching_up') else white)
-            self.statusLabel.color = white if state == 'active' else (amber if state == 'paused' else red)
+            caution = state in ('paused', 'recovery_pending', 'recovering', 'settling', 'retrying')
+            self.statusLabel.color = white if state == 'active' else (amber if caution else red)
             if (state, offlineState) != self._statusKey:
-                self.PaintIndicator(self.engineDot, green if state == 'active' else (amber if state == 'paused' else red), state == 'active')
+                self.PaintIndicator(self.engineDot, green if state == 'active' else (amber if caution else red), state in ('active', 'recovering', 'settling', 'retrying'))
                 self.PaintIndicator(self.offlineDot, green if offlineState == 'on' else (red if offlineState == 'off' else amber), offlineState in ('on','catching_up'))
                 self._statusKey = (state, offlineState)
-            if status.get('ready') is False:
+            lastError = unicode(status.get('lastError') or status.get('reason') or '-')[:500]
+            timing = _nmb_tr('engine_timing', last=self.StatusTime(status.get('lastCompletedAt')),
+                next=self.StatusTime(status.get('nextDueAt')))
+            self.statusLabel.hint = timing
+            if state in ('recovery_blocked', 'recovery_pending', 'recovering'):
+                self.SetNotice(_nmb_tr('recovery_notice', count=status.get('pending', 0), error=lastError), True)
+            elif state == 'settling':
+                self.SetNotice(_nmb_tr('settling_notice', count=status.get('pending', 0)))
+            elif state in ('retrying', 'buying_error'):
+                self.SetNotice(_nmb_tr('engine_error_notice', error=lastError), True)
+            elif status.get('ready') is False:
                 self.SetNotice('settlement_unavailable', True)
             else:
                 self.SetNotice('dashboard_notice', owner.advisor is None)
+
+        def StatusTime(self, value):
+            try:
+                return time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(float(value) / 1000.0)) if value else '-'
+            except (ValueError, TypeError, OverflowError):
+                return '-'
+
+        def CancelOrder(self, orderID, itemName, *args):
+            if not self.Valid():
+                return
+            cancelling = getattr(self, '_cancellingOrders', set())
+            self._cancellingOrders = cancelling
+            if orderID in cancelling:
+                return
+            cancelling.add(orderID)
+            owner.spawn(self.CancelOrderWork, orderID, itemName)
+
+        def CancelOrderWork(self, orderID, itemName):
+            refresh = False
+            try:
+                if owner.cancel_order(orderID, itemName) and self.Valid():
+                    refresh = True
+                    self.SetNotice('cancel_requested')
+            except Exception as error:
+                refresh = True
+                self.SetNotice('cancel_unconfirmed', True)
+                # Native UserError remains visible through the game's normal UI.
+                raise
+            finally:
+                self._cancellingOrders.discard(orderID)
+                # The stock RPC can stop the order before a guarded goods return
+                # defers. Always refresh after an uncertain result as well.
+                if refresh and self.Valid():
+                    self._renderSignature = None
+                    if self._busy:
+                        self._refreshQueued = True
+                    else:
+                        self.Refresh()
+
+        def CancelButton(self, parent, orderID, itemName, **kwargs):
+            return Button(parent=parent, label=_nmb_tr('cancel_order'),
+                func=functools.partial(self.CancelOrder, orderID, itemName), **kwargs)
 
         def PaintIndicator(self, dot, color, pulse):
             dot.Flush()
@@ -582,7 +639,8 @@ def _nmb_make_window(owner):
                         if index == 4 and preview.get('referencePrice') and preview.get('referenceKind') in ('eve_average', 'local_buy_order'):
                             label(cell, 'local_buy_offer' if preview.get('referenceKind') == 'local_buy_order' else 'eve_average', padding=(8, 3, 6, 0), fontsize=13, color=amber)
                 progress = Container(parent=panel, align=C.TOTOP, height=48)
-                Container(parent=progress, align=C.TOLEFT_PROP, width=columns[0][1])
+                actions = Container(parent=progress, align=C.TOLEFT_PROP, width=columns[0][1])
+                self.CancelButton(actions, orderID, type_name(order.get('typeID')), align=C.TOPLEFT, left=8, top=2)
                 trackGroup = Container(parent=progress, align=C.TOLEFT_PROP, width=.275)
                 explanation = _nmb_tr('help_sold', original=units(original), sold=units(sold), remaining=units(remaining)) if validOriginal else _nmb_tr('help_original_unknown')
                 self.Help(trackGroup, 'help_sold_title', explanation, left=6, top=1)
@@ -644,10 +702,12 @@ def _nmb_make_window(owner):
                 info = self.OrderPresentation(order)
                 self._orderQuantities[unicode(info['orderID'])] = info['remaining']
                 panel = Container(parent=grid if grid is not None else scroll, align=C.TOPLEFT if grid is not None else C.TOTOP,
-                    width=252 if grid is not None else 0, height=278 if grid is not None else 80,
+                    width=252 if grid is not None else 0, height=316 if grid is not None else 112,
                     padBottom=0 if grid is not None else 4)
                 Fill(bgParent=panel, color=(0.045, 0.073, 0.089, .85))
                 Frame(bgParent=panel, color=border)
+                self.CancelButton(panel, info['orderID'], type_name(order.get('typeID')),
+                    align=C.TOPLEFT, left=12, top=278 if grid is not None else 80)
                 if unicode(info['orderID']) in previous and previous[unicode(info['orderID'])] != info['remaining']:
                     motion(Fill(bgParent=panel, color=(.32, .88, .86, .16)), 1.0, 0.0)
                 if grid is not None:

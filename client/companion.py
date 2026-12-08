@@ -58,6 +58,29 @@ class _NmbCompanion(object):
             raise _NmbUiError(_nmb_response_error(response) if isinstance(response, dict) else _nmb_tr('invalid_response'))
         return response
 
+    def cancel_order(self, orderID, itemName):
+        # The normal market RPC owns permission checks, escrow and goods return.
+        # Do not recreate any cancellation/settlement logic in the mod.
+        from carbonui import uiconst as C
+        if not self.usable():
+            raise _NmbUiError(_nmb_tr('session_not_ready'))
+        if not unicode(orderID).isdigit() or not 0 < long(orderID) <= 9007199254740991:
+            raise _NmbUiError(_nmb_tr('request_invalid'))
+        generation = self.generation
+        eve = (globals().get('_nmb_context') or {}).get('eve') or getattr(_nmb_builtins, 'eve', None)
+        if eve is None:
+            raise _NmbUiError(_nmb_tr('request_failed'))
+        answer = eve.Message('CustomQuestion', {'header': _nmb_tr('cancel_order'),
+            'question': _nmb_text(_nmb_tr('cancel_order_question', item=itemName, order=orderID))}, C.YESNO)
+        if answer != C.ID_YES:
+            return False
+        if not self.usable() or generation != self.generation:
+            raise _NmbUiError(_nmb_tr('stale_session'))
+        self.sm.RemoteSvc('marketProxy').CancelCharOrder(long(orderID))
+        if not self.usable() or generation != self.generation:
+            raise _NmbUiError(_nmb_tr('stale_session'))
+        return True
+
     def register_menu(self):
         try:
             import evejs_mod_menu as mods

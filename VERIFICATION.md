@@ -1,4 +1,74 @@
-# NPC Market Buyers 0.1.32 verification
+# NPC Market Buyers 0.1.33 verification
+
+## Dashboard and cancellation pass (2026-12-08)
+
+Windows Native, EveJS 261130.2, Node 26.13.1 and the unchanged released market
+payload were tested in a separate headless GridCheck world. No physical client,
+played installation was used.
+
+- 400 synthetic active sell orders across two characters; all 200 displayed
+  contexts for the 300-order character resolved in both price modes, including
+  all 180 contexts beyond the old preview limit. Waiting/failed lookups remain
+  separate from genuinely unavailable prices. HTTP work stays bounded.
+- An injected conditional-fill transport failure kept the exact pending key,
+  custody and balances through a three-day simulated retry. A healthy market
+  worker no longer hides the blocked recovery state. Normal recovery settled or
+  compensated the original operation without a new draw or journal clearing.
+- Native cancellation from Amarr returned unsold Jita goods to Jita. Another
+  character was refused. Repeating cancellation duplicated neither goods nor
+  ISK. A partial fill sold 2 units and returned 98 of 100 units on cancellation.
+- Cancellation during an unknown fill stopped the order but retained escrow
+  behind the existing terminal-return guard. The native RPC can report a
+  deferred return; the dashboard refreshes even after that uncertain response.
+- Remaining scale orders were cancelled through the same stock RPC. This pass
+  tests 400-order previews and cancellation/conservation; it does not claim a
+  second complete 400-order purchasing soak. The prior full purchasing evidence
+  applies to the byte-identical financial engine and payload.
+- 85 client contract tests, 14 dashboard/local-pricing tests and all 31 public
+  history-recovery regressions with both SQLite paths passed. Eight-language
+  catalogue, Python 2 grammar and payload/source checks passed.
+
+The engine, settlement, adapter, statistics, store, batching, policy and quote
+provider retain their 0.1.32 bytes. There is no force-clear, fallback payment or
+custom cancellation refund path. The guarded updater adds only the exact
+reviewed public 0.1.32 financial identity. Linux/Docker purchase coverage and
+visible in-client acceptance are not extended by this headless Windows pass.
+
+## Upgrade with 300 existing open orders and a blocked purchase
+
+The real launcher enabled-update path upgraded public 0.1.32 to 0.1.33 on a
+stopped synthetic Windows Native / EveJS 261130.2 installation. The setup had
+300 open orders (301 units) and one pending partial fill whose Native market
+commit succeeded but acknowledgement was deliberately lost. Three simulated
+days of retries kept the same key, custody and balances.
+
+All three paired databases and existing WAL/SHM files were byte-identical across
+the offline update. Restarting with the transport fault still present retained
+the 300 order IDs, prices, issued times, buy settings, balances and original
+draw. The dashboard state correctly reported blocked recovery despite a healthy
+worker. The update does not clear an unresolved settlement or manufacture proof.
+
+Removing only the simulated transport fault let the ordinary scheduler recover
+and resume buying automatically. All 300 original orders filled in 24.7 real
+minutes without relisting, manual recovery, reset draws or settings changes.
+The original Native fill receipt remained unchanged and settled once. Native
+fill units, settled units and acquired goods all matched the 301 entered units;
+the seller retained all pre-existing assets, and wallet growth equalled gross
+minus tax to the cent. No pending financial work, escrow or institutional cash
+remained. SQLite integrity passed for all three databases.
+
+Only one initial chance sample was fixed to select the partial-fill setup; it
+was persisted and not repeated after restart. Subsequent buying used ordinary
+randomness. Only the Buyers clock and marked QA grouped-save scheduling delay
+were accelerated; native wallet/inventory/receipt and lease semantics remained
+intact, including the stock heartbeat/retry constant. The release keeps the
+qualified runtime and native payload bytes; release documentation is updated.
+
+This is headless Windows Native evidence. It does not extend physical-client,
+Linux/Docker purchase or live TQ API coverage. Prices use a deterministic
+captured public average feed. No played installation was changed.
+
+## Retained 0.1.32 verification
 
 ## EveJS 261130.2 compatibility
 

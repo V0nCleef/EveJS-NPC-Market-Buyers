@@ -113,7 +113,7 @@ class Window(Widget):
 C = types.SimpleNamespace(**{key: key for key in (
     'TOTOP', 'TOBOTTOM', 'TOPLEFT', 'TOPRIGHT', 'BOTTOMLEFT', 'BOTTOMRIGHT', 'TOBOTTOM_NOPUSH', 'TOALL',
     'TOLEFT_PROP', 'TOLEFT', 'TORIGHT', 'CENTER', 'UI_HIDDEN', 'ANIM_REPEAT',
-    'ANIM_WAVE', 'UI_DISABLED', 'UI_NORMAL', 'SCOPE_INGAME')})
+    'ANIM_WAVE', 'UI_DISABLED', 'UI_NORMAL', 'SCOPE_INGAME', 'YESNO', 'ID_YES')})
 C.ALIGNMENTS_WITH_INCLUDED_HORIZONTAL_PADDING = (C.TOLEFT, C.TORIGHT)
 C.ALIGNMENTS_WITH_INCLUDED_VERTICAL_PADDING = (C.TOTOP, C.TOBOTTOM)
 
@@ -554,6 +554,27 @@ class ClientRows(unittest.TestCase):
 
 
 class ClientLifecycle(unittest.TestCase):
+    def test_native_cancel_confirmation_session_fence_and_errors(self):
+        owner = self.owner(); owner.ready = True; owner.characterID = 42
+        calls = []
+        self.sm.RemoteSvc = lambda name: types.SimpleNamespace(CancelCharOrder=lambda order: calls.append((name, order)))
+        NS['_nmb_context']['eve'] = types.SimpleNamespace(Message=lambda *args: 'NO')
+        self.assertFalse(owner.cancel_order('123', 'Loot'))
+        self.assertEqual(calls, [])
+        NS['_nmb_context']['eve'].Message = lambda *args: C.ID_YES
+        self.assertTrue(owner.cancel_order('123', 'Loot'))
+        self.assertEqual(calls, [('marketProxy', 123)])
+        def changed(*args):
+            owner.generation += 1
+            return C.ID_YES
+        NS['_nmb_context']['eve'].Message = changed
+        with self.assertRaises(NS['_NmbUiError']): owner.cancel_order(124, 'Loot')
+        self.assertEqual(len(calls), 1)
+        NS['_nmb_context']['eve'].Message = lambda *args: C.ID_YES
+        def denied(order): raise RuntimeError('stock ownership denial')
+        self.sm.RemoteSvc = lambda name: types.SimpleNamespace(CancelCharOrder=denied)
+        with self.assertRaisesRegex(RuntimeError, 'stock ownership denial'): owner.cancel_order(125, 'Loot')
+
     def setUp(self):
         self.session = types.SimpleNamespace(charid=42)
         self.notifications = []
@@ -674,6 +695,44 @@ class ClientLifecycle(unittest.TestCase):
 
 
 class ClientHud(unittest.TestCase):
+    def test_recovery_state_and_error_are_visible_and_escaped(self):
+        self.hud._state['status'] = {'running':True, 'ready':True, 'phase':'recovery_blocked',
+            'pending':1, 'lastError':'Receipt <unknown>', 'lastCompletedAt':1000000, 'nextDueAt':1900000}
+        self.hud.RenderSummary()
+        self.assertEqual(self.hud.statusLabel.text, NS['_nmb_tr']('recovery_blocked'))
+        self.assertIn('Receipt &lt;unknown&gt;', self.hud.notice.text)
+        self.assertIn('1', self.hud.notice.text)
+        self.assertIn('1970', self.hud.statusLabel.hint)
+        self.hud._state['status'].update(phase='active',pending=0,lastError='')
+        self.hud.RenderSummary()
+        self.assertEqual(self.hud.statusLabel.text, NS['_nmb_tr']('active'))
+
+    def test_cancel_is_available_in_all_views_and_double_click_is_coalesced(self):
+        def descendants(widget):
+            return [child for direct in widget.children for child in [direct]+descendants(direct)]
+        rows=[{'orderID':'123','typeID':34,'price':10,'quantity':2,'originalQuantity':3,'preview':{'reason':'quote_pending'}}]
+        for mode in ('details','list','icons'):
+            self.hud._orderView=mode
+            self.hud._renderSignature=None
+            self.hud.RenderOrders(rows)
+            buttons=[x for x in descendants(self.hud.body) if getattr(x,'label',None)==NS['_nmb_tr']('cancel_order')]
+            self.assertEqual(len(buttons),1,mode)
+            before=len(self.owner.jobs)
+            buttons[0].func();buttons[0].func()
+            self.assertEqual(len(self.owner.jobs),before+1)
+            called=[];self.owner.cancel_order=lambda order,name: called.append(order) or False
+            self.owner.run();self.assertEqual(called,['123'])
+
+    def test_native_cancellation_error_is_rethrown_and_refreshes_uncertain_order_state(self):
+        def deferred(order, name): raise RuntimeError('stock terminal escrow return deferred')
+        self.owner.cancel_order=deferred
+        self.hud.CancelOrder('123','Loot')
+        with self.assertRaisesRegex(RuntimeError,'deferred'): self.owner.run()
+        self.assertIn(NS['_nmb_tr']('cancel_unconfirmed'),self.hud.notice.text)
+        self.assertEqual(len(self.owner.jobs),1)
+        self.assertEqual(self.owner.jobs[0][0].__name__,'RefreshWork')
+        self.assertNotIn('123',self.hud._cancellingOrders)
+
     def setUp(self):
         VIEW_PREFS.values.clear(); VIEW_PREFS.character = 42
         self.owner = Owner()
@@ -916,7 +975,7 @@ class ClientHud(unittest.TestCase):
     def test_native_icon_flow_wraps_on_resize_at_minimum_default_width_and_client_scaling(self):
         global NATIVE_FLOW_DPI
         try:
-            for page,cardWidth,cardHeight in (('orders',252,278),('activity',304,340)):
+            for page,cardWidth,cardHeight in (('orders',252,316),('activity',304,340)):
                 self.hud._viewSettings[page].set('icons')
                 if page == 'orders':
                     self.hud.RenderOrders([dict(self.sample_orders()[0],orderID=index) for index in range(15)])
