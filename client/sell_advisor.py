@@ -189,11 +189,15 @@ class _NmbSellAdvisor(object):
         if parent is None or getattr(window, 'destroyed', False):
             return
         C = self.constants
+        # Native dropCont is UI_NORMAL. A late appended sibling is visible but
+        # cannot receive clicks or hints beneath that drop target.
         self.buttons[window] = self.buttonFactory(parent=parent, name='npcMarketFillPrices',
-            align=C.TOPLEFT, pos=(40, 0, 32, 32), iconSize=22,
+            align=C.TOPLEFT, pos=(40, 0, 32, 32), iconSize=22, idx=0, state=C.UI_NORMAL,
             texturePath='res:/UI/Texture/WindowIcons/market.png',
             hint=_nmb_tr('fill_prices_hint'), func=lambda *args: self.fill_window(window))
-        strip = self.containerFactory(parent=parent, name='npcPriceFillStatus', align=C.TOTOP, height=0, idx=2)
+        drop = getattr(window, 'dropCont', None)
+        statusIndex = drop.GetOrder() + 1 if drop is not None and getattr(drop, 'parent', None) is parent else 2
+        strip = self.containerFactory(parent=parent, name='npcPriceFillStatus', align=C.TOTOP, height=0, idx=statusIndex)
         text = self.labelFactory(parent=strip, align=C.TOALL, padding=(8, 3, 8, 3), fontsize=13,
                                  text='', state=C.UI_DISABLED, maxLines=3)
         self.feedback[window] = (strip, text)

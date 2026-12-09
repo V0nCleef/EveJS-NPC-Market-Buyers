@@ -1,4 +1,27 @@
-# NPC Market Buyers 0.1.36 private candidate
+# NPC Market Buyers 0.1.37 private candidate
+
+The paired build 3724492 toolbar, child-insertion and ButtonIcon.OnClick methods
+were selectively extracted into private reference evidence. Three new checks
+failed on .36: the native UI_NORMAL drop area intercepted the icon's mouse
+target and hint, and the result strip pushed the drop header down over the icon.
+All five pointer/layout checks pass after the correction; the 103 existing
+client checks also pass. No proprietary client code is included in this repository
+or the package.
+
+The isolated GridCheck proof used those native methods with a CPU rectangular
+pointer model and real authenticated quote RPCs. The picked icon's native OnClick
+filled one price, a second click reported a match, and a manual edit stayed
+protected. Six quote RPCs and zero order/payment writes were issued. Wallet,
+inventory, orders, receipts and financial journal snapshots were identical before
+and after. All owned QA processes were stopped. This is not a physical Trinity
+mouse or tooltip rendering test; current-client user acceptance remains pending.
+
+The exact .36 financial predecessor is byte-identical to the reviewed .35
+financial profile. Focused enabled-update/rollback checks preserve pending
+settlements and wallet anchors. No new Linux/Docker purchase proof is claimed.
+The candidate remains private.
+
+## Preserved 0.1.36 private qualification
 
 The caption regression reproduced the three generic request-error captions and
 now passes with the three intended translated labels. The client suite passes

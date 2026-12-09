@@ -1,5 +1,14 @@
 # NPC Market Buyers
 
+**0.1.37 private candidate — price-fill mouse target fix.**
+
+The price-fill icon is placed ahead of the native Sell Items drop area so clicks
+and hover hints can reach it. Its progress/result strip sits below the drop
+header rather than moving that header over the icon. Native import, export and
+drag/drop controls retain their targets. The action only fills prices; placing
+orders still requires the player's normal Sell click. Payment code and native
+payloads are unchanged from 0.1.36, whose exact enabled-update identity is retained.
+
 **0.1.36 private candidate — clearer price filling and native initialization fix.**
 
 The Sell Items price-fill action uses a neutral native icon control rather than
