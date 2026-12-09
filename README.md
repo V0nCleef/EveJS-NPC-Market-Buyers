@@ -1,5 +1,7 @@
 # NPC Market Buyers
 
+> **Installing the mod?** Get the [latest public release](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/latest). This README also documents the 0.1.38 work in progress on `main`; those changes are not in public 0.1.34.
+
 **0.1.38 — wallet-mod compatibility and easier sell pricing.**
 
 The wallet source guard now recognizes compatible additive helpers and exports,
@@ -97,7 +99,7 @@ NPC institutions buy your sell orders in sensible, randomised batches. Prices ar
 
 ![Statistics in the EVE client](docs/media/statistics-0.1.16.png)
 
-*Actual in-game screenshot using invented test history. Your own sales appear after updating.*
+*Archived in-game screenshot from 0.1.16 using synthetic test history.*
 
 [![Watch the NPC Market Buyers showcase](docs/media/showcase-thumbnail.jpg)](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/download/v0.1.15/NPC-Market-Buyers-Showcase-0.1.15.mp4)
 
