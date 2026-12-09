@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.34 — private safe recovery candidate (unreleased)
+## 0.1.34 — automatic safe settlement recovery (2026-12-09)
 
 - Preserve unfinished NPC wallet receipts through history rollover and restarts.
 - Verify money replays in the actual wallet owner; safely restore exact personal
@@ -17,8 +17,10 @@
   retain existing bot purchases, figures and recovery work.
 - Add an owner/GM in-game recovery check and show offline buying as paused when
   recovery is blocked. Preserve policy, schedules, existing orders and journals.
+- Verify normal automatic startup recovery without a manual check, and retain
+  all 300 pre-existing sell order IDs through an interrupted payment and restart.
 - Retain exact predecessor/source guards, public history recovery and platform
-  limits. No release or live-install change is authorized by this candidate.
+  limits. Ordinary player checkout still waits for stock durability barriers.
 
 
 ## 0.1.33 — previews, recovery status and native cancellation (2026-12-08)

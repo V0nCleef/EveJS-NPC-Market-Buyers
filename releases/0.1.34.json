@@ -1,11 +1,10 @@
 {
   "version": "0.1.34",
-  "status": "private-candidate",
-  "published": false,
+  "status": "qualified-release",
   "date": "2026-12-09",
   "asset": "NPC-Market-Buyers-0.1.34.zip",
-  "sha256": "89634d892f281085f009b46fa24363a8ac045da73fd5f07daa3169ee1a75d264",
-  "bytes": 9711044,
+  "sha256": "da845492d21dbe76fcd8712e075aba3e4a0de10838300aad6c2dc0444efbe1fc",
+  "bytes": 9715475,
   "updateMetadata": "NPC-Market-Buyers-0.1.34.update.json",
   "updateMetadataSHA256": "f8caff24516a7cd5a338d307f04bb75af099494ea61be3322db0d24f82a0009b",
   "publicBaseRevision": "556179bc52145df0e16f3bd98a6859ec6100d3ff",
@@ -52,7 +51,7 @@
     },
     "docker/financial-source-identity.json": {
       "source": "docker/financial-source-identity.json",
-      "sha256": "7b880f47154b406f541a2357f951fde1c7694cffe61466dbdd93694cb607f84c"
+      "sha256": "31c329160b57f793e7d8c07e08bc1f1aa36a5736776b54c3d7f95649b0838542"
     },
     "docker/helper-v1.cjs": {
       "source": "docker/helper-v1.cjs",
@@ -92,7 +91,11 @@
     },
     "lib/activeUpdate.js": {
       "source": "lib/activeUpdate.js",
-      "sha256": "42cd8defa68f1dccfdfe674590fceb5503fee1a8bb0cc2a581c6fd432120e79a"
+      "sha256": "c76d873472647f4a5d8b63a4184b6fc15c6dbcd3ce4a1ba420d92a15a5adb5f2"
+    },
+    "lib/botSeller.js": {
+      "source": "lib/botSeller.js",
+      "sha256": "73d4035b9c0f2a7205a8b9e1e570255c4575126cc31aa40c963a14e4e9dac2d4"
     },
     "lib/config.js": {
       "source": "lib/config.js",
@@ -124,7 +127,7 @@
     },
     "lib/marketAdapter.js": {
       "source": "lib/marketAdapter.js",
-      "sha256": "688f6ffc4c9b7c271a1906488c88d35495abed414841431393bfaa0212ec33bc"
+      "sha256": "9c6eacee18e2d82d93163198ac38d7343e6b4fb10a7c8b7addb2f1f95ea04dbb"
     },
     "lib/nativeIdentities.json": {
       "source": "lib/nativeIdentities.json",
@@ -164,7 +167,7 @@
     },
     "lib/settlement.js": {
       "source": "lib/settlement.js",
-      "sha256": "efb2c8aab4970b33720a5f3248e1563d71d8ecbfb74d12a1cbffa471770bf1ea"
+      "sha256": "555b69f8788e3f719806e618b1504ccda4f86e5fcaeed35f6bbb96ab06b1c2e3"
     },
     "lib/statePaths.js": {
       "source": "lib/statePaths.js",
@@ -192,7 +195,7 @@
     },
     "lib/walletRecovery.js": {
       "source": "lib/walletRecovery.js",
-      "sha256": "295e9b704f2e50575b89c8e2c892ad15d43cd88c1a80b60b696d5bf1b02e1778"
+      "sha256": "e298119f8f53a8a41818fcec97427d36522bc60cbf50d026840952bc4d800ef0"
     },
     "lib/walletRecoveryIdentities.json": {
       "source": "lib/walletRecoveryIdentities.json",
@@ -332,7 +335,7 @@
     },
     "README.md": {
       "source": "README.md",
-      "sha256": "ca93807035693a3c657f6e75225a2449757f045c781bd1786bfa4c5eb753d793"
+      "sha256": "ba65d4c4c15da5870ada25b9a12b01fb6b55281b904ba057355e199aabe54e13"
     },
     "tools/build_linux_payload.py": {
       "source": "tools/build_linux_payload.py",
@@ -340,7 +343,7 @@
     },
     "VERIFICATION.md": {
       "source": "VERIFICATION.md",
-      "sha256": "d6940f93bf1f7d57baa396b11dec9504ebc467638fa98c63d5a40d8f31e103a4"
+      "sha256": "ab34f93cb7f1bb77d37ef06149e26eb3d2486f8ce3609c04e39f512eabcf3ace"
     },
     "package.json": {
       "source": "package.json",

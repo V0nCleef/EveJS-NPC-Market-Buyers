@@ -1,8 +1,8 @@
 # NPC Market Buyers
 
-**Private 0.1.34 recovery candidate — unpublished.**
+**0.1.34 — automatic settlement recovery and protected payment receipts.**
 
-On the reviewed 261115.2+ wallet hosts, unfinished Buyers payment receipts are
+On the reviewed 261115.2, 261125.3, 261126.2 and 261130.2 wallet hosts, unfinished Buyers payment receipts are
 retained in the wallet owner's existing saved receipt ledger until settlement
 and history bookkeeping finish. Replays are checked by the actual wallet owner,
 including after restart when the game-process mirror is incomplete. Exact saved
@@ -18,7 +18,8 @@ predates its saga and is wholly unspent. Conflicting or ambiguous evidence and
 unknown schemas stay blocked. A bookkeeping acknowledgement or current balance
 alone is not payment proof.
 
-Owners and GMs can use **Check recovery** in the Buyers window. It retries
+The normal buying scheduler recovers pending work automatically after startup
+and before new purchases. Owners and GMs can also use **Check recovery** in the Buyers window. It retries
 existing settlement work, keeps settings and the buying schedule, and creates
 no new purchase draws. Ordinary players cannot invoke the global recovery action.
 The offline caption now says **Paused** while recovery is blocked.
@@ -33,8 +34,8 @@ existing bot purchase journals still finish through the same recovery guards.
 
 Existing orders and journals are retained. The reviewed 0.1.33 enabled-update
 path is included; an update cannot invent proof for an already unprovable debit.
-See [private qualification and limits](VERIFICATION.md). No live installation or
-public release is part of this candidate.
+See [qualification and limits](VERIFICATION.md). The played installation and
+original supplied data were not modified during qualification.
 
 
 **Version 0.1.33 fixes previews beyond the first 20 orders, exposes blocked settlement recovery and adds native sell-order cancellation.**

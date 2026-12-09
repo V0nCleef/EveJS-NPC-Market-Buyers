@@ -1,6 +1,6 @@
-# NPC Market Buyers 0.1.34 private qualification
+# NPC Market Buyers 0.1.34 qualification
 
-This candidate is unpublished. The played installation and physical client are
+The played installation, original supplied data and physical client were
 not modified. Existing financial rows and original operation keys are preserved;
 fresh intents gain an additive immutable owner-fingerprint table.
 
@@ -43,6 +43,8 @@ fresh intents gain an additive immutable owner-fingerprint table.
 - The in-game owner/GM action shares the existing single flight, rate limits
   repeated requests, and performs only recovery. It does not change policy,
   advance due times, relist goods or create new purchase draws.
+  It is optional: the normal scheduler automatically recovers pending work
+  after startup and before fresh purchases.
 
 ## Disposable GridCheck evidence
 
@@ -88,6 +90,27 @@ repeatable. Native financial, custody, persistence and lease logic stay real.
    including a copied generic identity table whose owning mod is absent. The
    selected database is read-only, strict schema/identity checks fail closed,
    and already-started bot journals remain recoverable.
+8. A 300-order positive-control run accepted three native batches of 100 in
+   39.667 seconds. A full server stop landed after a durable buyer debit while
+   its purchase was still pending. Restart recovered the same operation, then
+   all 300 ORIGINAL order IDs filled without relisting. Exactly 300 units moved;
+   seller net equalled gross less tax and listing fees, and the institutional
+   wallet equalled committed funding less purchases. All 813 earlier completed
+   journals remained unchanged. A final clean restart repeated no items, fills,
+   sales or money. All pending settlements and wallet intents were clear.
+   The full run took 80 minutes 58 seconds, including a controlled 60-second
+   restart gap; 79 minutes 58 seconds excluding that gap. Fresh checkouts had a
+   15.998-second median. Captured prices and winning chance samples were
+   controlled; wallet and World save timers were real. Bot exclusion reduces
+   unrelated work, not the serial durability cost of normal player checkout.
+9. After that run, one extra synthetic funding intent was saved and its request
+   deliberately dropped BEFORE reaching the wallet owner. Both owner ledgers
+   were saturated, neither held the command, and the immutable pre-dispatch
+   snapshot matched. A full reboot with ordinary engine.start recovered and
+   settled the ORIGINAL operation automatically, before client login and
+   without a recovery action. The subsequent authenticated in-game action
+   changed no money, items, fills or history. The old unanchored historical
+   funding negative fixture still refuses recovery; no proof is backfilled.
 
 The source regression also reproduces 0.1.33's named-item recovery description
 and verifies the candidate retains the original numeric label. The public
@@ -101,6 +124,10 @@ Final source checks: portable Node SQLite 141/141; Native suite 264 passed,
 older 261115.2 focused checks 3/3; native UI contracts 87/87. The Python 2 grammar,
 276 strings in eight languages, JavaScript and native payload integrity checks
 also pass. Package rebuild checks bind every archive member to its frozen hash.
+Postflight verified all nine protected input database/WAL/SHM files and both
+original archives unchanged. Both QA runtimes matched the final financial/UI
+source and all five Native payload files; all six working databases passed
+quick_check, and the owned services were stopped.
 
 ## Platform and adoption limits
 
