@@ -9,7 +9,10 @@ including after restart when the game-process mirror is incomplete. Exact saved
 authority receipts deduplicate; a strictly matching personal legacy ISK receipt
 can restore a missing authority receipt without moving money again. A pending
 command can execute when the owner's unsaturated ledger proves it was never
-issued. At capacity, one stricter proof is supported: the original zero-to-full
+issued. Fresh payment intents also retain an immutable pre-dispatch fingerprint
+of the durable wallet owner. After a stop before dispatch, an exact unchanged
+owner fingerprint permits the original request; old intents are never given a
+retroactive fingerprint. At capacity, an additional strict proof is supported: the original zero-to-full
 funding for that exact untouched purchase remains newest in BOTH owner ledgers,
 predates its saga and is wholly unspent. Conflicting or ambiguous evidence and
 unknown schemas stay blocked. A bookkeeping acknowledgement or current balance
@@ -23,6 +26,10 @@ The offline caption now says **Paused** while recovery is blocked.
 NPC fill and compensation retries retain their original numeric item label in
 wallet descriptions. A stock recovery job must not change the payment payload
 from a type ID to a display name and collide with its own receipt fingerprint.
+Completed stock compensation is handed back to Buyers before its last escrow
+anchor is cleared, so fully returned goods do not leave buying stuck behind an
+unfinished journal. New purchases exclude registered player-bot sell offers;
+existing bot purchase journals still finish through the same recovery guards.
 
 Existing orders and journals are retained. The reviewed 0.1.33 enabled-update
 path is included; an update cannot invent proof for an already unprovable debit.

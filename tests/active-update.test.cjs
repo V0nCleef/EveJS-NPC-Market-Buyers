@@ -189,7 +189,7 @@ test('the unchanged real settlement bridge/saga replays an interrupted tax ackno
   };
   vm.createContext(context);vm.runInContext(['isDefinitiveMarketDaemonRejection','canCompensateRejectedPrimaryFill','compensatePlayerSellFillSaga','executePlayerSellFillSagaUnlocked'].map(extract).join('\n'),context);
   const native={
-    database:{read:()=>({success:true,data:Object.fromEntries(characters)}),write:(_table,key,value)=>{characters.set(Number(key.slice(1)),value);balances.set(Number(key.slice(1)),value.balance);return {success:true};},flushTableSync:()=>({success:true})},
+    database:{read:table=>table==='playerBots'?{success:false,errorMsg:'TABLE_NOT_FOUND'}:({success:true,data:Object.fromEntries(characters)}),write:(_table,key,value)=>{characters.set(Number(key.slice(1)),value);balances.set(Number(key.slice(1)),value.balance);return {success:true};},flushTableSync:()=>({success:true})},
     marketDaemonClient:{call:async()=>({capabilities:['conditional-fill-v1']})},authority:{isWalletAuthorityProcessEnabled:()=>true},
     characters:{peekCharacterRecord:id=>characters.get(id)},allocator:{reserveCharacterID:()=>3},
     getStationRecord:()=>({regionID:10000002}),getStationSolarSystemID:()=>30000142,getStationConstellationID:()=>20000020,

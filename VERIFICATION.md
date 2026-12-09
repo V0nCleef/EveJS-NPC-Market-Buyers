@@ -1,7 +1,8 @@
 # NPC Market Buyers 0.1.34 private qualification
 
 This candidate is unpublished. The played installation and physical client are
-not modified. Financial formats and original operation keys remain unchanged.
+not modified. Existing financial rows and original operation keys are preserved;
+fresh intents gain an additive immutable owner-fingerprint table.
 
 ## Recovery rules
 
@@ -23,6 +24,13 @@ not modified. Financial formats and original operation keys remain unchanged.
   purchase, original debit payload, funding fingerprint, result and journal
   identity. Restored/replayed funding cannot use it. It permits the ORIGINAL
   debit through ordinary settlement, never a fabricated receipt or forced ACK.
+- Fresh protected payment intents atomically save a fingerprint of their
+  durable pre-dispatch owner record. If a stop happens before the request, an
+  exact unchanged owner fingerprint can authorize the original command even
+  at capacity. Changed balance, rolled or conflicting ledgers, a different
+  owner, acknowledged intent, or malformed fingerprint refuses that path.
+  An old intent is never given a retroactive snapshot. A preserved historical
+  unanchored funding failure remains blocked in the negative regression.
 - Receipts remain in the SAME wallet owner record as the balance. Existing
   GameStore persistence/durability barriers still apply; a second bookkeeping
   database does not assert that money committed. Keep the latest ordinary 1024
@@ -67,6 +75,19 @@ repeatable. Native financial, custody, persistence and lease logic stay real.
    Financial recovery and terminal goods return are separate stock steps;
    ordinary market refresh/startup retries the deferred terminal event. Repeated
    owner recovery checks changed neither money nor goods.
+6. A separate copy of a supplied paired World, Buyers and Market checkpoint
+   recovered its original blocked purchase through ordinary stock compensation.
+   Every original unit returned, including a legitimate split stack; both
+   wallets had zero net change. The original completed journals and saved
+   policy remained unchanged. A new sale used an existing returned item with
+   genuine network price data, without item or wallet grants. Buying resumed
+   and a second boot repeated neither money nor goods. Its first boot used
+   labelled QA-only scheduler backpressure to isolate a separate stock startup
+   queue-overload problem; its final restart used the stock scheduler queue.
+7. New order scanning excludes registered player-bots before daemon/quote work,
+   including a copied generic identity table whose owning mod is absent. The
+   selected database is read-only, strict schema/identity checks fail closed,
+   and already-started bot journals remain recoverable.
 
 The source regression also reproduces 0.1.33's named-item recovery description
 and verifies the candidate retains the original numeric label. The public
@@ -75,7 +96,7 @@ tests cover wrong amount/owner/party/reference/fingerprint, failed or capped
 proof, stale mirrors, capacity limits, schema refusal, completion gating,
 permissions, concurrency, settings and due-time preservation.
 
-Final source checks: portable Node SQLite 116/116; Native suite 239 passed,
+Final source checks: portable Node SQLite 141/141; Native suite 264 passed,
 9 platform skips and no failures (including all 31 public history regressions);
 older 261115.2 focused checks 3/3; native UI contracts 87/87. The Python 2 grammar,
 276 strings in eight languages, JavaScript and native payload integrity checks

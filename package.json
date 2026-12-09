@@ -16,7 +16,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test tests/pricing.test.cjs tests/local-pricing.test.cjs tests/dashboard.test.cjs tests/historyRecovery.test.js tests/walletRecovery.test.cjs tests/recoveryCheck.test.cjs",
+    "test": "node --test tests/pricing.test.cjs tests/local-pricing.test.cjs tests/dashboard.test.cjs tests/historyRecovery.test.js tests/walletRecovery.test.cjs tests/recoveryCheck.test.cjs tests/compensationCompletion.test.cjs tests/playerBotEligibility.test.cjs tests/dispatchAnchor.test.cjs",
     "test:native": "node --test tests/*.test.cjs tests/*.test.js",
     "check": "python tools/check_source.py"
   }

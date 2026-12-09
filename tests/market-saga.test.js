@@ -6,7 +6,7 @@ function extract(name){const marker=new RegExp(`^(?:async )?function ${name}\\(`
   assert.ok(match,`missing ${name}`);const tail=source.slice(match.index),next=/\n(?:async )?function [A-Za-z]/.exec(tail);
   return next?tail.slice(0,next.index):tail;}
 function fixture(mode){
-  const balances={1:1000,2:0},receipt=new Map(),moves=new Map();let owner=2,daemonCalls=0,tradeCalls=0,completionCalls=0,queued=0,committed=false;
+  const balances={1:1000,2:0},receipt=new Map(),moves=new Map();let owner=2,daemonCalls=0,tradeCalls=0,completionCalls=0,compensationCalls=0,queued=0,committed=false;
   let escrow={orderId:'42',remainingQuantity:100};
   const saga={operationKey:'npc-market:saga:42',status:'forward',orderID:'42',buyerCharacterID:1,buyerWalletID:1,
     sellerCharacterID:2,sellerWalletID:2,buyerIsCorp:false,sellerIsCorp:false,destinationStationID:60003760,typeID:34,
@@ -32,7 +32,7 @@ function fixture(mode){
     requireDurableMarketSagaWrite:result=>{assert.equal(result.success,true);},
     recordCompletedMarketFillAchievements:()=>({success:true}),
     recordCompletedMarketFillTrade:async s=>{if(!s.tradeRecorded){tradeCalls++;s.tradeRecorded=true;}},
-    __npcMarketBuyerBridge:{prepareSaga(){},durableWorld:async()=>{},completed:async()=>{completionCalls++;},hasUnacknowledgedWallet:()=>false},
+    __npcMarketBuyerBridge:{prepareSaga(){},durableWorld:async()=>{},completed:async()=>{completionCalls++;},compensated:async()=>{compensationCalls++;},hasUnacknowledgedWallet:()=>false},
     removeEscrowRecordDurable:()=>({success:true}),
     putEscrowRecordDurable:value=>{escrow=value;return {success:true};},
     getEscrowRecord:()=>null,computeOrderValue:(price,q)=>price*q,
@@ -42,12 +42,12 @@ function fixture(mode){
   vm.runInContext(['isDefinitiveMarketDaemonRejection','canCompensateRejectedPrimaryFill',
     'compensatePlayerSellFillSaga','executePlayerSellFillSagaUnlocked'].map(extract).join('\n'),context);
   return {saga,balances,receipt,moves,run:()=>context.executePlayerSellFillSagaUnlocked(escrow,saga,'Tritanium'),
-    stats:()=>({owner,daemonCalls,tradeCalls,completionCalls,queued,escrow})};
+    stats:()=>({owner,daemonCalls,tradeCalls,completionCalls,compensationCalls,queued,escrow})};
 }
 test('actual transformed native saga compensates zero-filled closed order rather than inventing sale',async()=>{
   const f=fixture('zero');await assert.rejects(f.run(),/mismatching fill/);
   assert.deepEqual(f.balances,{1:1000,2:0});const s=f.stats();assert.equal(s.owner,2);
-  assert.equal(s.tradeCalls,0);assert.equal(s.completionCalls,0);assert.equal(s.escrow.pendingFill,null);
+  assert.equal(s.tradeCalls,0);assert.equal(s.completionCalls,0);assert.equal(s.compensationCalls,1);assert.equal(s.escrow.pendingFill,null);
 });
 test('actual transformed saga retains ambiguous commit and retries same wallet/custody/fill keys once',async()=>{
   const f=fixture('unknown');await assert.rejects(f.run(),/reply lost/);

@@ -146,7 +146,7 @@ test('all protected money replays reach the actual owner despite stale empty, un
  for(const view of [{saturated:false,receipt:null},{saturated:true,receipt:null},{saturated:false,receipt:{commandID:key}}]){
   const store=require('../lib/store').createStore(':memory:',{Database:testDatabase()});
   try{
-   const bridge=require('../lib/settlement').createNativeBridge({receiptRecovery:true,walletReceipts:{findOwnerReceipt:()=>view.receipt,isOwnerReceiptListSaturated:()=>view.saturated}});bridge.attach(store);
+   const bridge=require('../lib/settlement').createNativeBridge({receiptRecovery:true,database:{readPersisted:()=>({success:false,errorMsg:'ENTRY_NOT_FOUND'})},walletReceipts:{findOwnerReceipt:()=>view.receipt,isOwnerReceiptListSaturated:()=>view.saturated}});bridge.attach(store);
    for(const commandKey of [key,operationKey(key)+':funding']){
     assert.equal(bridge.walletMetadata({idempotencyKey:commandKey},id,false).npcMarketRecoverOnly,undefined);
     assert.equal(bridge.walletMetadata({idempotencyKey:commandKey},id,false).npcMarketRecoverOnly,true);

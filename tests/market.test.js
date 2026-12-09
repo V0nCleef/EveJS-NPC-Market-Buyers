@@ -297,7 +297,7 @@ function nativeFixture(f,{corp=false,modernHistory=false}={}) {
   let escrow={orderId:'1',ownerId:140000002,isCorp:corp,walletOwnerId:corp?98000001:140000002,accountKey:1000,remainingQuantity:100};
   const history=[],goods=[],funding=[];let bridge,lastSaga,failHistory=false,failAfterFunding=false;
   const native={
-    database:{read:()=>({success:true,data:Object.fromEntries(chars)}),write:(table,key,value)=>{chars.set(Number(key.slice(1)),value);balances.set(Number(key.slice(1)),value.balance);return {success:true};},flushTableSync:()=>({success:true})},
+    database:{read:table=>table==='playerBots'?{success:false,errorMsg:'TABLE_NOT_FOUND'}:({success:true,data:Object.fromEntries(chars)}),write:(table,key,value)=>{chars.set(Number(key.slice(1)),value);balances.set(Number(key.slice(1)),value.balance);return {success:true};},flushTableSync:()=>({success:true})},
     marketDaemonClient:{call:async()=>({capabilities:['conditional-fill-v1']})},
     authority:{isWalletAuthorityProcessEnabled:()=>true},characters:{peekCharacterRecord:id=>chars.get(id)},
     allocator:{reserveCharacterID:()=>140000003},getStationRecord:()=>({regionID:10000002}),getStationSolarSystemID:()=>30000142,getStationConstellationID:()=>20000020,

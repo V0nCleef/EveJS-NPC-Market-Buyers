@@ -9,6 +9,12 @@
 - Keep numeric item labels stable across NPC fill and compensation retries.
 - Permit an untouched original debit only when exact newest funding in both
   owner ledgers proves it never started, including at the receipt capacity.
+- Save a durable owner fingerprint with each fresh payment intent. A retry can
+  use it only if the owner is exactly unchanged; never backfill old intents.
+- Finish Buyers bookkeeping after complete durable stock compensation, before
+  its final escrow anchor clears. Partial returns or unknown payments stay held.
+- Exclude registered player-bot offers before new market and quote requests;
+  retain existing bot purchases, figures and recovery work.
 - Add an owner/GM in-game recovery check and show offline buying as paused when
   recovery is blocked. Preserve policy, schedules, existing orders and journals.
 - Retain exact predecessor/source guards, public history recovery and platform
