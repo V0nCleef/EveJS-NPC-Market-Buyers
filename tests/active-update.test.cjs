@@ -25,7 +25,7 @@ function fixture(t,{seedPending=true,fromVersion='0.1.20'}={}){
     const predecessor=mod===old?require('../lib/financialAbiIdentities.json').predecessors.find(row=>row.versions.includes(fromVersion)):null;
     for(const name of predecessor?Object.keys(predecessor.files):FINANCIAL){
       const reviewed=mod===old&&['0.1.23','0.1.24'].includes(fromVersion);
-      const file=mod===old&&fromVersion==='0.1.34'?path.join('fixtures/financial-v134',name):mod===old&&['0.1.32','0.1.33'].includes(fromVersion)?path.join('fixtures/financial-v133',name):mod===old&&fromVersion==='0.1.31'?path.join('fixtures/financial-v131',name):mod===old&&fromVersion==='0.1.30'?path.join('fixtures/financial-v130',name):mod===old&&fromVersion==='0.1.29'?path.join('fixtures/financial-v129',name):mod===old&&fromVersion==='0.1.28'?path.join('fixtures/financial-v128',name):mod===old&&['0.1.25','0.1.26'].includes(fromVersion)?path.join('fixtures/financial-v125',name):reviewed&&name==='marketAdapter.js'?'fixtures/financial-v123/marketAdapter.js':
+      const file=mod===old&&fromVersion==='0.1.35'?path.join('fixtures/financial-v135',name):mod===old&&fromVersion==='0.1.34'?path.join('fixtures/financial-v134',name):mod===old&&['0.1.32','0.1.33'].includes(fromVersion)?path.join('fixtures/financial-v133',name):mod===old&&fromVersion==='0.1.31'?path.join('fixtures/financial-v131',name):mod===old&&fromVersion==='0.1.30'?path.join('fixtures/financial-v130',name):mod===old&&fromVersion==='0.1.29'?path.join('fixtures/financial-v129',name):mod===old&&fromVersion==='0.1.28'?path.join('fixtures/financial-v128',name):mod===old&&['0.1.25','0.1.26'].includes(fromVersion)?path.join('fixtures/financial-v125',name):reviewed&&name==='marketAdapter.js'?'fixtures/financial-v123/marketAdapter.js':
         path.join(mod===old?(reviewed?'fixtures/financial-v125':'fixtures/financial-v1'):'../lib',name);
       write(path.join(mod,'lib',name),fs.readFileSync(path.resolve(__dirname,file)));
     }
@@ -76,6 +76,12 @@ test('released 0.1.34 pending settlement and dispatch anchor survive enabled upd
  await f.run('prepare_update');await f.run('apply_update');await f.run('commit_update');
  assert.equal(f.financial(),before);assert.equal(JSON.parse(fs.readFileSync(f.receipt)).version,TO_VERSION);
  await assert.rejects(f.run('prepare_disable'),/settlement needs recovery/);
+});
+
+test('exact private 0.1.35 retains pending settlement and anchors through update and rollback',async t=>{
+ const f=fixture(t,{fromVersion:'0.1.35'});await f.installOld();const before=f.financial(),receipt=fs.readFileSync(f.receipt);
+ await f.run('prepare_update');await f.run('apply_update');assert.equal(f.financial(),before);
+ await f.run('rollback_update');assert.deepEqual(f.native(),f.oldBytes);assert.deepEqual(fs.readFileSync(f.receipt),receipt);assert.equal(f.financial(),before);
 });
 
 test('released 0.1.34 update rollback restores payload and receipt without changing pending money',async t=>{

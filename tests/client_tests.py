@@ -254,6 +254,7 @@ module('uthread', new=lambda function, *args: None)
 module('carbonui', uiconst=C, const=C)
 for path, name in [
     ('carbonui.control.window', 'Window'), ('carbonui.control.button', 'Button'),
+    ('carbonui.control.buttonIcon', 'ButtonIcon'),
     ('carbonui.control.combo', 'Combo'), ('carbonui.primitives.container', 'Container'),
     ('carbonui.primitives.fill', 'Fill'), ('carbonui.primitives.frame', 'Frame'),
     ('carbonui.primitives.vectorlinetrace', 'VectorLineTrace'),
@@ -449,6 +450,9 @@ class ClientRows(unittest.TestCase):
                 return self.duration
 
         self.Row = Row
+        Row.SetPrice = native_method('eve/client/script/ui/shared/market/sellItemEntry.py','SetPrice')
+        Row.OnDurationChanged = native_method('eve/client/script/ui/shared/market/sellItemEntry.py','OnDurationChanged')
+        Row.IsImmediateOrder = lambda row: row.GetDuration() == 0
         self.owner = Owner()
         self.window = types.SimpleNamespace(GetIfOpen=lambda: None)
         self.advisor = NS['_NmbSellAdvisor'](self.owner, Row, self.window, Widget, Widget, C)
@@ -1840,7 +1844,6 @@ class ClientAutomaticPricing(unittest.TestCase):
     def setUp(self):
         VIEW_PREFS.values.clear();VIEW_PREFS.character=42
         ClientRows.setUp(self)
-        self.Row.SetPrice=native_method('eve/client/script/ui/shared/market/sellItemEntry.py','SetPrice')
         self.row.priceEdit=types.SimpleNamespace(SetValue=lambda value:setattr(self.row,'price',value))
         self.sellWindow=Widget(mainCont=Widget(),itemList=[self.row])
         self.advisor.buttonFactory=Widget
@@ -1862,8 +1865,10 @@ class ClientAutomaticPricing(unittest.TestCase):
         self.drain();self.assertEqual(self.row.price,110)
         self.assertFalse(NS['_nmb_pricing_values']()['automatic'])
         button=self.advisor.buttons[self.sellWindow]
-        self.assertEqual(button.label,'');self.assertIn('market.png',button.texturePath)
+        self.assertFalse(getattr(button,'label',None));self.assertIn('market.png',button.texturePath)
+        self.assertEqual(button._attrs['pos'],(40,0,32,32))
         button.func();self.drain();self.assertEqual(self.row.price,100)
+        self.assertIn('1',self.advisor.feedback[self.sellWindow][1].text)
         self.assertTrue(all(method=='NpcMarketQuote' for method,args in self.owner.requests))
 
     def test_automatic_below_above_and_recommended_use_native_price_setter(self):
@@ -1875,8 +1880,55 @@ class ClientAutomaticPricing(unittest.TestCase):
     def test_manual_price_is_kept_until_user_explicitly_disables_protection(self):
         self.row.price=77;self.row.OnChange();self.drain()
         self.advisor.fill_window(self.sellWindow);self.drain();self.assertEqual(self.row.price,77)
+        self.assertIn(NS['_nmb_tr']('fill_prices_manual',count=1),self.advisor.feedback[self.sellWindow][1].text)
         self.preferences(keepManual=False)
         self.advisor.fill_window(self.sellWindow);self.drain();self.assertEqual(self.row.price,100)
+
+    def test_native_programmatic_price_initialization_is_not_a_manual_edit(self):
+        self.row.SetPrice(94);self.row.OnChange();self.drain()
+        self.assertFalse(self.advisor.rows[self.row]['manual'])
+        self.advisor.fill_window(self.sellWindow)
+        self.assertIn('0',self.advisor.feedback[self.sellWindow][1].text)
+        self.drain();self.assertEqual(self.row.price,100)
+
+    def test_native_duration_tick_alignment_does_not_make_the_row_manual(self):
+        self.row.priceEdit.ActivateTickAlignment=lambda:(setattr(self.row,'price',94),self.row.OnChange())
+        self.row.OnDurationChanged(30);self.drain()
+        self.assertFalse(self.advisor.rows[self.row]['manual'])
+        self.advisor.fill_window(self.sellWindow);self.drain();self.assertEqual(self.row.price,100)
+
+    def test_already_matching_price_gets_visible_feedback(self):
+        self.drain();self.row.SetPrice(100);self.row.OnChange();self.drain()
+        self.advisor.fill_window(self.sellWindow);self.drain()
+        self.assertIn(NS['_nmb_tr']('fill_prices_matched',count=1),self.advisor.feedback[self.sellWindow][1].text)
+
+    def test_empty_list_gets_feedback_without_starting_a_job(self):
+        self.drain();self.sellWindow.itemList=[];self.advisor.fill_window(self.sellWindow)
+        self.assertEqual(self.advisor.feedback[self.sellWindow][1].text,NS['_nmb_tr']('fill_prices_no_rows'))
+        self.assertFalse(self.advisor.filling)
+
+    def test_quote_failure_is_reported_visibly_and_button_is_reenabled(self):
+        self.drain()
+        def failed(*args):raise RuntimeError('Synthetic quote failure')
+        self.owner.request=failed;self.advisor.fill_window(self.sellWindow);self.drain()
+        self.assertEqual(self.row.price,110)
+        self.assertIn(NS['_nmb_tr']('fill_prices_errors',count=1),self.advisor.feedback[self.sellWindow][1].text)
+        self.assertEqual(self.advisor.buttons[self.sellWindow].state,C.UI_NORMAL)
+
+    def test_clipboard_imported_prices_remain_protected_as_manual(self):
+        self.advisor.close()
+        updatePrices=native_method('eve/client/script/ui/shared/market/sellMulti.py','UpdatePrices')
+        updatePrices.__globals__.update(GetByLabel=lambda *args,**kw:'',message_player=lambda *args:None)
+        class SellWindow(Widget):
+            GetIfOpen=classmethod(lambda cls:None)
+            UpdatePrices=updatePrices
+            GetItemsIterator=lambda window:iter(window.itemList)
+        self.advisor=NS['_NmbSellAdvisor'](self.owner,self.Row,SellWindow,Widget,Widget,C,Widget)
+        self.advisor.install();self.advisor.attach(self.row)
+        window=SellWindow(mainCont=Widget(),itemList=[self.row]);self.advisor.attach_window(window)
+        window.UpdatePrices({34:77});self.drain()
+        self.assertTrue(self.advisor.rows[self.row]['manual'])
+        self.advisor.fill_window(window);self.drain();self.assertEqual(self.row.price,77)
 
     def test_missing_quote_immediate_and_read_only_rows_are_skipped(self):
         self.drain()

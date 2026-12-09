@@ -1,5 +1,17 @@
 # NPC Market Buyers
 
+**0.1.36 private candidate — clearer price filling and native initialization fix.**
+
+The Sell Items price-fill action uses a neutral native icon control rather than
+a framed button that resembles an enabled toggle. Clicking it shows progress and
+a visible result, including prices already matching and rows skipped for manual
+edits, immediate sales, missing quotes, read-only state, changes or errors.
+Native SetPrice and duration/tick initialization no longer count as manual edits.
+Typed prices and explicit clipboard price imports retain protection. The three
+pricing-rule captions are translated once. The normal sale still requires the
+player's final click. Financial source files and native payloads are unchanged
+from 0.1.35; the exact private 0.1.35 enabled-update identity is included.
+
 **0.1.35 private candidate — additive wallet compatibility and optional sale pricing.**
 
 The wallet guard accepts additive helpers and exports while checking the complete

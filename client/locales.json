@@ -2959,6 +2959,96 @@
       "已填写：{filled}。已跳过：{skipped}。提交前请检查。",
       "入力：{filled}件、除外：{skipped}件。発行前に確認してください。",
       "입력: {filled}. 건너뜀: {skipped}. 등록 전에 확인하세요."
+    ],
+    "fill_prices_progress": [
+      "Pricing {done}/{total}…",
+      "Preise {done}/{total}…",
+      "Prix : {done}/{total}…",
+      "Precios {done}/{total}…",
+      "Цены: {done}/{total}…",
+      "正在定价 {done}/{total}…",
+      "価格設定 {done}/{total}…",
+      "가격 설정 {done}/{total}…"
+    ],
+    "fill_prices_no_rows": [
+      "No sell rows available to price.",
+      "Keine Verkaufszeilen zum Bepreisen verfügbar.",
+      "Aucune ligne de vente à chiffrer.",
+      "No hay filas de venta para ajustar.",
+      "Нет позиций продажи для оценки.",
+      "没有可定价的出售行。",
+      "価格を設定できる売却行がありません。",
+      "가격을 설정할 판매 항목이 없습니다."
+    ],
+    "fill_prices_matched": [
+      "Already matched: {count}.",
+      "Bereits passend: {count}.",
+      "Déjà au bon prix : {count}.",
+      "Ya coinciden: {count}.",
+      "Цена уже совпадает: {count}.",
+      "价格已匹配：{count}。",
+      "既に一致：{count}件。",
+      "이미 일치: {count}."
+    ],
+    "fill_prices_manual": [
+      "Kept manual prices: {count}.",
+      "Manuelle Preise behalten: {count}.",
+      "Prix manuels conservés : {count}.",
+      "Precios manuales conservados: {count}.",
+      "Ручные цены сохранены: {count}.",
+      "保留手动价格：{count}。",
+      "手動価格を維持：{count}件。",
+      "수동 가격 유지: {count}."
+    ],
+    "fill_prices_immediate": [
+      "Immediate sales skipped: {count}.",
+      "Sofortverkäufe übersprungen: {count}.",
+      "Ventes immédiates ignorées : {count}.",
+      "Ventas inmediatas omitidas: {count}.",
+      "Мгновенные продажи пропущены: {count}.",
+      "跳过即时出售：{count}。",
+      "即時売却を除外：{count}件。",
+      "즉시 판매 건너뜀: {count}."
+    ],
+    "fill_prices_readonly": [
+      "Read-only rows skipped: {count}.",
+      "Schreibgeschützte Zeilen übersprungen: {count}.",
+      "Lignes en lecture seule ignorées : {count}.",
+      "Filas de solo lectura omitidas: {count}.",
+      "Строки только для чтения пропущены: {count}.",
+      "跳过只读行：{count}。",
+      "読み取り専用を除外：{count}件。",
+      "읽기 전용 건너뜀: {count}."
+    ],
+    "fill_prices_no_quote": [
+      "No usable quote: {count}.",
+      "Kein brauchbarer Kurs: {count}.",
+      "Sans prix utilisable : {count}.",
+      "Sin cotización válida: {count}.",
+      "Нет доступной котировки: {count}.",
+      "无可用报价：{count}。",
+      "有効な見積もりなし：{count}件。",
+      "유효한 견적 없음: {count}."
+    ],
+    "fill_prices_changed": [
+      "Changed or removed rows skipped: {count}.",
+      "Geänderte oder entfernte Zeilen übersprungen: {count}.",
+      "Lignes modifiées ou retirées ignorées : {count}.",
+      "Filas cambiadas o eliminadas omitidas: {count}.",
+      "Изменённые или удалённые строки пропущены: {count}.",
+      "跳过已更改或移除的行：{count}。",
+      "変更・削除された行を除外：{count}件。",
+      "변경 또는 제거된 항목 건너뜀: {count}."
+    ],
+    "fill_prices_errors": [
+      "Price lookup failed: {count}.",
+      "Preisabfrage fehlgeschlagen: {count}.",
+      "Échecs de recherche de prix : {count}.",
+      "Consultas de precio fallidas: {count}.",
+      "Не удалось получить цену: {count}.",
+      "价格查询失败：{count}。",
+      "価格取得に失敗：{count}件。",
+      "가격 조회 실패: {count}."
     ]
   }
 }

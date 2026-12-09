@@ -101,6 +101,7 @@ class _NmbSellAdvisor(object):
         self.buttonFactory = buttonFactory
         self.windowHooks = []
         self.buttons = {}
+        self.feedback = {}
         self.filling = set()
         self.rows = {}
         self.hooks = []
@@ -112,14 +113,25 @@ class _NmbSellAdvisor(object):
         if any(not callable(getattr(self.rowClass, name, None)) for name in required):
             raise RuntimeError('Unsupported Sell Items row API; native sales remain available.')
         advisor = self
-        for name in ('ApplyAttributes', 'OnChange', 'MakeSingle', 'RemoveSingle', 'Close'):
-            original = getattr(self.rowClass, name)
+        for name in ('ApplyAttributes', 'OnChange', 'MakeSingle', 'RemoveSingle', 'Close', 'SetPrice', 'OnDurationChanged'):
+            original = getattr(self.rowClass, name, None)
+            if not callable(original):
+                continue
 
             def build(method, native):
                 def wrapper(row, *args, **kwargs):
                     if method == 'Close':
                         advisor.safe(advisor.detach, row)
-                    result = native(row, *args, **kwargs)
+                    state = advisor.rows.get(row)
+                    programmatic = state is not None and method in ('SetPrice', 'OnDurationChanged')
+                    if programmatic:
+                        state['programmaticDepth'] = state.get('programmaticDepth', 0) + 1
+                    try:
+                        result = native(row, *args, **kwargs)
+                    finally:
+                        if programmatic:
+                            state['programmaticDepth'] -= 1
+                            advisor.safe(advisor.observe_price, row, state)
                     if advisor.active and advisor.owner.usable():
                         if method == 'ApplyAttributes':
                             advisor.safe(advisor.attach, row)
@@ -139,17 +151,30 @@ class _NmbSellAdvisor(object):
             for row in tuple(getattr(wnd, 'itemList', ())):
                 self.safe(self.attach, row)
         if self.buttonFactory and callable(getattr(self.rowClass, 'SetPrice', None)):
-            for name in ('ApplyAttributes', 'Close'):
+            for name in ('ApplyAttributes', 'Close', 'UpdatePrices'):
                 original = getattr(self.windowClass, name, None)
                 if not callable(original):
                     continue
                 def build_window(method, native):
                     def wrapper(window, *args, **kwargs):
+                        before = {}
+                        if method == 'UpdatePrices':
+                            for row in tuple(getattr(window, 'itemList', ())):
+                                try:
+                                    if row in advisor.rows and not getattr(row, 'destroyed', False):
+                                        before[row] = row.GetPrice()
+                                except Exception:
+                                    pass
                         if method == 'Close':
                             advisor.safe(advisor.detach_window, window)
                         result = native(window, *args, **kwargs)
                         if method == 'ApplyAttributes' and advisor.active and advisor.owner.usable():
                             advisor.safe(advisor.attach_window, window)
+                        elif method == 'UpdatePrices':
+                            for row, price in before.items():
+                                state = advisor.rows.get(row)
+                                if state is not None and not getattr(row, 'destroyed', False) and row.GetPrice() != price:
+                                    state['manual'] = True
                         return result
                     return wrapper
                 wrapper = build_window(name, original)
@@ -165,46 +190,95 @@ class _NmbSellAdvisor(object):
             return
         C = self.constants
         self.buttons[window] = self.buttonFactory(parent=parent, name='npcMarketFillPrices',
-            align=C.TOPLEFT, left=40, top=0, width=34, height=32, fixedwidth=34, fixedheight=32,
-            label='', texturePath='res:/UI/Texture/WindowIcons/market.png', iconSize=22,
+            align=C.TOPLEFT, pos=(40, 0, 32, 32), iconSize=22,
+            texturePath='res:/UI/Texture/WindowIcons/market.png',
             hint=_nmb_tr('fill_prices_hint'), func=lambda *args: self.fill_window(window))
+        strip = self.containerFactory(parent=parent, name='npcPriceFillStatus', align=C.TOTOP, height=0, idx=2)
+        text = self.labelFactory(parent=strip, align=C.TOALL, padding=(8, 3, 8, 3), fontsize=13,
+                                 text='', state=C.UI_DISABLED, maxLines=3)
+        self.feedback[window] = (strip, text)
+
+    def show_fill_status(self, window, text):
+        feedback = self.feedback.get(window)
+        if feedback is not None and not getattr(window, 'destroyed', False):
+            strip, label = feedback
+            label.text = _nmb_text(text)
+            strip.height = max(26, min(70, int(_nmb_number(getattr(label, 'textheight', 18))) + 8))
+            strip.hint = _nmb_text(text)
+        button = self.buttons.get(window)
+        if button is not None and not getattr(button, 'destroyed', False):
+            button.hint = text
 
     def detach_window(self, window):
         button = self.buttons.pop(window, None)
         if button is not None and not getattr(button, 'destroyed', False):
             button.Close()
+        feedback = self.feedback.pop(window, None)
+        if feedback is not None and not getattr(feedback[0], 'destroyed', False):
+            feedback[0].Close()
 
     def fill_window(self, window):
         if not self.active or not self.owner.usable() or window in self.filling or getattr(window, 'destroyed', False):
             return
         rows = tuple(getattr(window, 'itemList', ()))
-        preferences = _nmb_pricing_values()
-        snapshots = [(row, self.rows.get(row), self.snapshot(row)) for row in rows if row in self.rows and not getattr(row, 'destroyed', False)]
+        snapshots, errors = [], 0
+        try:
+            preferences = _nmb_pricing_values()
+            for row in rows:
+                try:
+                    if row not in self.rows:
+                        self.attach(row)
+                    if not getattr(row, 'destroyed', False):
+                        snapshots.append((row, self.rows[row], self.snapshot(row)))
+                except Exception:
+                    errors += 1
+        except Exception:
+            self.show_fill_status(window, _nmb_tr('fill_prices_errors', count=max(1, len(rows))))
+            self.owner.diagnostic('NPC price-fill preparation failed')
+            return
+        if not snapshots:
+            self.show_fill_status(window, _nmb_tr('fill_prices_no_rows'))
+            return
         self.filling.add(window)
         button = self.buttons.get(window)
         if button is not None:
             button.state = self.constants.UI_DISABLED
-            button.hint = _nmb_tr('fill_prices_working')
-        self.owner.spawn(self.fill_work, window, snapshots, preferences)
+        self.show_fill_status(window, _nmb_tr('fill_prices_progress', done=0, total=len(snapshots)))
+        self.owner.spawn(self.fill_work, window, snapshots, preferences, errors)
 
-    def fill_work(self, window, snapshots, preferences):
+    def fill_work(self, window, snapshots, preferences, errors=0):
         filled, skipped = 0, 0
+        reasons = {'matched': 0, 'manual': 0, 'immediate': 0, 'readonly': 0, 'no_quote': 0, 'changed': 0, 'errors': errors}
         try:
             # One request at a time; a large list must not flood quote RPCs.
-            for row, state, snapshot in snapshots:
+            for index, (row, state, snapshot) in enumerate(snapshots):
                 if not self.active or not self.owner.usable() or getattr(window, 'destroyed', False):
                     return
-                if not self.valid(row, state) or self.snapshot(row) != snapshot or snapshot['duration'] == 0 or (preferences['keepManual'] and state.get('manual')):
+                self.show_fill_status(window, _nmb_tr('fill_prices_progress', done=index, total=len(snapshots)))
+                reason = ('changed' if not self.valid(row, state) or self.snapshot(row) != snapshot else
+                          'immediate' if snapshot['duration'] == 0 else
+                          'readonly' if getattr(row, 'isReadOnly', False) else
+                          'manual' if preferences['keepManual'] and state.get('manual') else None)
+                if reason:
+                    reasons[reason] += 1
                     skipped += 1
                     continue
                 try:
                     query = dict(snapshot, price=max(0.01, snapshot['price']))
                     response = self.owner.request('NpcMarketQuote', _nmb_json.dumps(query))
-                    if not getattr(window, 'destroyed', False) and self.apply_price(row, state, snapshot, response, preferences):
-                        filled += 1
+                    if _nmb_price_recommendation(response, preferences) is None:
+                        reasons['no_quote'] += 1
+                        skipped += 1
+                    elif not getattr(window, 'destroyed', False) and self.apply_price(row, state, snapshot, response, preferences):
+                        if row.GetPrice() == snapshot['price']:
+                            reasons['matched'] += 1
+                        else:
+                            filled += 1
                     else:
+                        reasons['changed'] += 1
                         skipped += 1
                 except Exception:
+                    reasons['errors'] += 1
                     skipped += 1
                 self.owner.sleep(1)
         finally:
@@ -212,7 +286,11 @@ class _NmbSellAdvisor(object):
             button = self.buttons.get(window)
             if button is not None and not getattr(button, 'destroyed', False):
                 button.state = self.constants.UI_NORMAL
-                button.hint = _nmb_tr('fill_prices_result', filled=filled, skipped=skipped)
+                message = _nmb_tr('fill_prices_result', filled=filled, skipped=skipped + errors)
+                for reason in ('matched', 'manual', 'immediate', 'readonly', 'no_quote', 'changed', 'errors'):
+                    if reasons[reason]:
+                        message += u' ' + _nmb_tr('fill_prices_' + reason, count=reasons[reason])
+                self.show_fill_status(window, message)
 
     def apply_price(self, row, state, snapshot, response, preferences):
         if (not self.valid(row, state) or self.snapshot(row) != snapshot or snapshot['duration'] == 0
@@ -285,7 +363,7 @@ class _NmbSellAdvisor(object):
             return
         price = row.GetPrice()
         if price != state.get('observedPrice'):
-            if not state.get('applying'):
+            if not state.get('applying') and not state.get('programmaticDepth'):
                 state['manual'] = True
             state['observedPrice'] = price
         state['token'] += 1
@@ -295,6 +373,10 @@ class _NmbSellAdvisor(object):
         if not state['working']:
             state['working'] = True
             self.owner.spawn(self.work, row, state)
+
+    def observe_price(self, row, state):
+        if self.rows.get(row) is state and not getattr(row, 'destroyed', False):
+            state['observedPrice'] = row.GetPrice()
 
     def work(self, row, state):
         try:
@@ -372,8 +454,8 @@ def _nmb_install_sell_advisor(owner):
     from carbonui.primitives.container import Container
     from eve.client.script.ui.control.eveLabel import Label
     from carbonui import const as C
-    from carbonui.control.button import Button
-    advisor = _NmbSellAdvisor(owner, SellItemContainer, SellItems, Container, Label, C, Button)
+    from carbonui.control.buttonIcon import ButtonIcon
+    advisor = _NmbSellAdvisor(owner, SellItemContainer, SellItems, Container, Label, C, ButtonIcon)
     try:
         return advisor.install()
     except Exception:

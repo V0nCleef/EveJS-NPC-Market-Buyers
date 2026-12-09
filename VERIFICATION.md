@@ -1,4 +1,27 @@
-# NPC Market Buyers 0.1.35 private candidate
+# NPC Market Buyers 0.1.36 private candidate
+
+The caption regression reproduced the three generic request-error captions and
+now passes with the three intended translated labels. The client suite passes
+103 checks, including native SetPrice / OnDurationChanged, clipboard imports,
+manual edits, visible progress, empty rows, quote failures and already matching
+prices. A neutral native ButtonIcon replaces the framed action control.
+
+GridCheck exercised five independent price-control contracts after native
+initialization through the real quote RPC. All five filled; a sixth manual price
+stayed unchanged. A second click visibly reported five matches and one protected
+manual price. The native inventory grant merged the five same-type units into
+one stack; this was five client control contracts, not five stock inventory rows.
+One explicit normal sell order settled. The seller retained the other five of
+the six granted units, and a restart changed no wallet, inventory, order or
+journal snapshots. CarbonUI rendering was stubbed; the new icon's physical
+appearance still requires local user acceptance.
+
+Focused financial checks pass 107 tests, including the exact .35 pending-state
+update/rollback and public history recovery. All 12 financial source files and
+native payloads are byte-identical to .35. No new Linux/Docker purchase proof is
+claimed. The corrected candidate remains private.
+
+## Preserved 0.1.35 private qualification
 
 - General additive source contracts cover reviewed 261115.2, 261125.3,
   261126.2 and 261130.2 hosts. A parser compares the original wallet syntax

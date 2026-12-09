@@ -1,0 +1,3649 @@
+{
+  "receipt": {
+    "a7ac6d8d8b1e036706c57877b401b7b7fd90f5f7112e23185b935b61b2344470": {
+      "nodes": [
+        {
+          "label": "statement 0",
+          "sha256": "cdc130f07f7cc01d7cf0ee3866fbb6b755851c59ac293ca490fa763a78f3b4bf"
+        },
+        {
+          "label": "binding crypto",
+          "sha256": "36fd16b5d727834a3b55851edcb90bd7d0ef19065f8466c003f82c75d2bfafa5"
+        },
+        {
+          "label": "binding path",
+          "sha256": "3c1e82dff37af4670f8186acfaa58143811afe704c80d4ad4c522e96bcda31fe"
+        },
+        {
+          "label": "binding log",
+          "sha256": "53faf5d3312e1bfea1e71346f4edf72ec964c239cffc24258e7623b1abe37318"
+        },
+        {
+          "label": "binding ownerState",
+          "sha256": "71bdb05155f30d23caa6c39adb2329961e36fd0675d0f5b03f97c3116de05f20"
+        },
+        {
+          "label": "binding MAX_RECEIPTS",
+          "sha256": "d93e29139395ec42366529862272111498a08999d58797b486d74230b9f6dcb0"
+        },
+        {
+          "label": "binding RECEIPT_LIST_FIELDS",
+          "sha256": "857005ec460618743fd6b35104653ebf373d65d9715d057690f73b209ab8f7f5"
+        },
+        {
+          "label": "binding MAX_RECEIPT_RESULT_DEPTH",
+          "sha256": "f355559309b3b4e063f32d6477e5c6ebb7c81c2b62ee484443d52d56110b63cf"
+        },
+        {
+          "label": "function sanitizeReceiptResult",
+          "sha256": "4bc432d4b6186db3a57c9416d86d41beb2823cbc8a64ad43f9813001eda995a3"
+        },
+        {
+          "label": "function sanitizeStoredReceipt",
+          "sha256": "1de35235cba13e42645839a234fcf9f70c4c1295e8e0c791479d1fdbc0106f3c"
+        },
+        {
+          "label": "function cloneValue",
+          "sha256": "1792c23fa310dfd07cdebf7a4cd82076418de66c39abfb35b68be884d67050f0"
+        },
+        {
+          "label": "function canonicalize",
+          "sha256": "98200aef9d33d4e83bd5c0538041ecc0ce7172eb417900bb932f9b6cea7f8a8c"
+        },
+        {
+          "label": "function fingerprint",
+          "sha256": "610c57630a9ec68702ebca268199b868bfbfb37ade292e9570d79f45cb49af7a"
+        },
+        {
+          "label": "function resolveReceiptTarget",
+          "sha256": "3488ff2eb58ce47985f2c12d1bf6b1eabea2e953162aecaa469e49941b711355"
+        },
+        {
+          "label": "function getReceipts",
+          "sha256": "93907b216bfd90b59b42d944564d9ea0398db9ba56023c30cebe25309f92f004"
+        },
+        {
+          "label": "function targetExists",
+          "sha256": "2d2aa3e374b2d2f5c64ac9b3ba6a370ea9ff1c6b49a5dd5ab41a55ff25538095"
+        },
+        {
+          "label": "function appendReceipt",
+          "sha256": "ccdad97ea2fc7c291a9a1ee4c436ea52c4e9775d2499057b9b930072d61b7208"
+        },
+        {
+          "label": "function executeIdempotently",
+          "sha256": "a0b1f92d969b9ebae9010d574e5b6023f4e4bd3d760abda3c1aded9f47e43584"
+        },
+        {
+          "label": "function isOwnerReceiptListSaturated",
+          "sha256": "58aa7452ce3bcdc05f1f77eccc65df7975dbced34cd536f991d54b4794983c1a"
+        },
+        {
+          "label": "function findOwnerReceipt",
+          "sha256": "326aee6b85268642b2c2de0e8873b34a35bb3d85c822b7e4014a30801d87afef"
+        },
+        {
+          "label": "module.exports",
+          "sha256": "49f101f098db36933805a15ce5e05868757b4d085abc6c8ee0840981d02db2bb"
+        }
+      ],
+      "identifiers": [
+        "$bigint",
+        "Array",
+        "Boolean",
+        "Date",
+        "Error",
+        "JSON",
+        "MAX_RECEIPTS",
+        "MAX_RECEIPT_RESULT_DEPTH",
+        "Math",
+        "Number",
+        "Object",
+        "RECEIPT_LIST_FIELDS",
+        "Set",
+        "String",
+        "__dirname",
+        "appendReceipt",
+        "authorityReceipts",
+        "canPersistReceipt",
+        "candidate",
+        "canonicalize",
+        "charId",
+        "characterID",
+        "cloneValue",
+        "code",
+        "commandFingerprint",
+        "commandID",
+        "commandType",
+        "committedAt",
+        "corporationID",
+        "createHash",
+        "crypto",
+        "depth",
+        "digest",
+        "divisions",
+        "duplicate",
+        "error",
+        "errorMsg",
+        "execute",
+        "executeIdempotently",
+        "existing",
+        "exports",
+        "filter",
+        "find",
+        "findOwnerReceipt",
+        "fingerprint",
+        "fingerprintMismatch",
+        "flushResult",
+        "flushSync",
+        "fromCharId",
+        "fromCorporationID",
+        "fromEntries",
+        "getCharacterRecord",
+        "getCorporationRuntime",
+        "getReceipts",
+        "getTime",
+        "has",
+        "idempotencyKey",
+        "isArray",
+        "isFinite",
+        "isOwnerReceiptListSaturated",
+        "item",
+        "join",
+        "key",
+        "keys",
+        "kind",
+        "length",
+        "log",
+        "map",
+        "metadata",
+        "module",
+        "normalizedCommandID",
+        "normalizedTarget",
+        "ownerID",
+        "ownerState",
+        "parse",
+        "path",
+        "payload",
+        "receipt",
+        "receipts",
+        "record",
+        "require",
+        "resolveReceiptTarget",
+        "result",
+        "retryCapacityFailure",
+        "runtime",
+        "sanitizeReceiptResult",
+        "sanitizeStoredReceipt",
+        "sanitized",
+        "slice",
+        "sort",
+        "source",
+        "sourceCorporationID",
+        "startsWith",
+        "stringify",
+        "structuredClone",
+        "success",
+        "target",
+        "targetExists",
+        "toISOString",
+        "toString",
+        "trim",
+        "trunc",
+        "undefined",
+        "unshift",
+        "update",
+        "updateCharacterRecord",
+        "updateCorporationRuntime",
+        "value",
+        "wallet",
+        "walletAuthorityReceipts",
+        "warn",
+        "writeResult"
+      ],
+      "exports": [
+        "MAX_RECEIPTS",
+        "executeIdempotently",
+        "findOwnerReceipt",
+        "fingerprint",
+        "isOwnerReceiptListSaturated"
+      ]
+    },
+    "726905b6866e5aa7e7491cdef2ebd03800f1ae91b89dc1ecf86f81d785ca9382": {
+      "nodes": [
+        {
+          "label": "statement 0",
+          "sha256": "cdc130f07f7cc01d7cf0ee3866fbb6b755851c59ac293ca490fa763a78f3b4bf"
+        },
+        {
+          "label": "binding crypto",
+          "sha256": "36fd16b5d727834a3b55851edcb90bd7d0ef19065f8466c003f82c75d2bfafa5"
+        },
+        {
+          "label": "binding path",
+          "sha256": "3c1e82dff37af4670f8186acfaa58143811afe704c80d4ad4c522e96bcda31fe"
+        },
+        {
+          "label": "binding log",
+          "sha256": "53faf5d3312e1bfea1e71346f4edf72ec964c239cffc24258e7623b1abe37318"
+        },
+        {
+          "label": "binding ownerState",
+          "sha256": "71bdb05155f30d23caa6c39adb2329961e36fd0675d0f5b03f97c3116de05f20"
+        },
+        {
+          "label": "binding MAX_RECEIPTS",
+          "sha256": "d93e29139395ec42366529862272111498a08999d58797b486d74230b9f6dcb0"
+        },
+        {
+          "label": "binding RECEIPT_LIST_FIELDS",
+          "sha256": "c03c58ca5edee11b65ad4ffb7ca1eb3e2d6657b96edc188a079054bfad5a9fa3"
+        },
+        {
+          "label": "binding MAX_RECEIPT_RESULT_DEPTH",
+          "sha256": "f355559309b3b4e063f32d6477e5c6ebb7c81c2b62ee484443d52d56110b63cf"
+        },
+        {
+          "label": "function sanitizeReceiptResult",
+          "sha256": "4bc432d4b6186db3a57c9416d86d41beb2823cbc8a64ad43f9813001eda995a3"
+        },
+        {
+          "label": "function sanitizeStoredReceipt",
+          "sha256": "1de35235cba13e42645839a234fcf9f70c4c1295e8e0c791479d1fdbc0106f3c"
+        },
+        {
+          "label": "function cloneValue",
+          "sha256": "1792c23fa310dfd07cdebf7a4cd82076418de66c39abfb35b68be884d67050f0"
+        },
+        {
+          "label": "function canonicalize",
+          "sha256": "98200aef9d33d4e83bd5c0538041ecc0ce7172eb417900bb932f9b6cea7f8a8c"
+        },
+        {
+          "label": "function fingerprint",
+          "sha256": "610c57630a9ec68702ebca268199b868bfbfb37ade292e9570d79f45cb49af7a"
+        },
+        {
+          "label": "function resolveReceiptTarget",
+          "sha256": "3488ff2eb58ce47985f2c12d1bf6b1eabea2e953162aecaa469e49941b711355"
+        },
+        {
+          "label": "function getReceipts",
+          "sha256": "93907b216bfd90b59b42d944564d9ea0398db9ba56023c30cebe25309f92f004"
+        },
+        {
+          "label": "function targetExists",
+          "sha256": "2d2aa3e374b2d2f5c64ac9b3ba6a370ea9ff1c6b49a5dd5ab41a55ff25538095"
+        },
+        {
+          "label": "function appendReceipt",
+          "sha256": "ccdad97ea2fc7c291a9a1ee4c436ea52c4e9775d2499057b9b930072d61b7208"
+        },
+        {
+          "label": "function executeIdempotently",
+          "sha256": "a0b1f92d969b9ebae9010d574e5b6023f4e4bd3d760abda3c1aded9f47e43584"
+        },
+        {
+          "label": "function isOwnerReceiptListSaturated",
+          "sha256": "58aa7452ce3bcdc05f1f77eccc65df7975dbced34cd536f991d54b4794983c1a"
+        },
+        {
+          "label": "function findOwnerReceipt",
+          "sha256": "326aee6b85268642b2c2de0e8873b34a35bb3d85c822b7e4014a30801d87afef"
+        },
+        {
+          "label": "module.exports",
+          "sha256": "49f101f098db36933805a15ce5e05868757b4d085abc6c8ee0840981d02db2bb"
+        }
+      ],
+      "identifiers": [
+        "$bigint",
+        "Array",
+        "Boolean",
+        "Date",
+        "Error",
+        "JSON",
+        "MAX_RECEIPTS",
+        "MAX_RECEIPT_RESULT_DEPTH",
+        "Math",
+        "Number",
+        "Object",
+        "RECEIPT_LIST_FIELDS",
+        "Set",
+        "String",
+        "__dirname",
+        "appendReceipt",
+        "authorityReceipts",
+        "canPersistReceipt",
+        "candidate",
+        "canonicalize",
+        "charId",
+        "characterID",
+        "cloneValue",
+        "code",
+        "commandFingerprint",
+        "commandID",
+        "commandType",
+        "committedAt",
+        "corporationID",
+        "createHash",
+        "crypto",
+        "depth",
+        "digest",
+        "divisions",
+        "duplicate",
+        "error",
+        "errorMsg",
+        "execute",
+        "executeIdempotently",
+        "existing",
+        "exports",
+        "filter",
+        "find",
+        "findOwnerReceipt",
+        "fingerprint",
+        "fingerprintMismatch",
+        "flushResult",
+        "flushSync",
+        "fromCharId",
+        "fromCorporationID",
+        "fromEntries",
+        "getCharacterRecord",
+        "getCorporationRuntime",
+        "getReceipts",
+        "getTime",
+        "has",
+        "idempotencyKey",
+        "isArray",
+        "isFinite",
+        "isOwnerReceiptListSaturated",
+        "item",
+        "join",
+        "key",
+        "keys",
+        "kind",
+        "length",
+        "log",
+        "map",
+        "metadata",
+        "module",
+        "normalizedCommandID",
+        "normalizedTarget",
+        "ownerID",
+        "ownerState",
+        "parse",
+        "path",
+        "payload",
+        "receipt",
+        "receipts",
+        "record",
+        "require",
+        "resolveReceiptTarget",
+        "result",
+        "retryCapacityFailure",
+        "runtime",
+        "sanitizeReceiptResult",
+        "sanitizeStoredReceipt",
+        "sanitized",
+        "slice",
+        "sort",
+        "source",
+        "sourceCorporationID",
+        "startsWith",
+        "stringify",
+        "structuredClone",
+        "success",
+        "target",
+        "targetExists",
+        "toISOString",
+        "toString",
+        "trim",
+        "trunc",
+        "undefined",
+        "unshift",
+        "update",
+        "updateCharacterRecord",
+        "updateCorporationRuntime",
+        "value",
+        "wallet",
+        "walletAuthorityReceipts",
+        "warn",
+        "writeResult"
+      ],
+      "exports": [
+        "MAX_RECEIPTS",
+        "executeIdempotently",
+        "findOwnerReceipt",
+        "fingerprint",
+        "isOwnerReceiptListSaturated"
+      ]
+    },
+    "dc045800f73c766db44c104613479af1d4df96072c4a3ab7fa94619677fa63f0": {
+      "nodes": [
+        {
+          "label": "statement 0",
+          "sha256": "cdc130f07f7cc01d7cf0ee3866fbb6b755851c59ac293ca490fa763a78f3b4bf"
+        },
+        {
+          "label": "binding crypto",
+          "sha256": "36fd16b5d727834a3b55851edcb90bd7d0ef19065f8466c003f82c75d2bfafa5"
+        },
+        {
+          "label": "binding path",
+          "sha256": "3c1e82dff37af4670f8186acfaa58143811afe704c80d4ad4c522e96bcda31fe"
+        },
+        {
+          "label": "binding log",
+          "sha256": "53faf5d3312e1bfea1e71346f4edf72ec964c239cffc24258e7623b1abe37318"
+        },
+        {
+          "label": "binding ownerState",
+          "sha256": "71bdb05155f30d23caa6c39adb2329961e36fd0675d0f5b03f97c3116de05f20"
+        },
+        {
+          "label": "binding MAX_RECEIPTS",
+          "sha256": "d93e29139395ec42366529862272111498a08999d58797b486d74230b9f6dcb0"
+        },
+        {
+          "label": "binding RECEIPT_LIST_FIELDS",
+          "sha256": "c03c58ca5edee11b65ad4ffb7ca1eb3e2d6657b96edc188a079054bfad5a9fa3"
+        },
+        {
+          "label": "binding MAX_RECEIPT_RESULT_DEPTH",
+          "sha256": "f355559309b3b4e063f32d6477e5c6ebb7c81c2b62ee484443d52d56110b63cf"
+        },
+        {
+          "label": "function sanitizeReceiptResult",
+          "sha256": "4bc432d4b6186db3a57c9416d86d41beb2823cbc8a64ad43f9813001eda995a3"
+        },
+        {
+          "label": "function sanitizeStoredReceipt",
+          "sha256": "1de35235cba13e42645839a234fcf9f70c4c1295e8e0c791479d1fdbc0106f3c"
+        },
+        {
+          "label": "function cloneValue",
+          "sha256": "1792c23fa310dfd07cdebf7a4cd82076418de66c39abfb35b68be884d67050f0"
+        },
+        {
+          "label": "function canonicalize",
+          "sha256": "98200aef9d33d4e83bd5c0538041ecc0ce7172eb417900bb932f9b6cea7f8a8c"
+        },
+        {
+          "label": "function fingerprint",
+          "sha256": "610c57630a9ec68702ebca268199b868bfbfb37ade292e9570d79f45cb49af7a"
+        },
+        {
+          "label": "function resolveReceiptTarget",
+          "sha256": "3488ff2eb58ce47985f2c12d1bf6b1eabea2e953162aecaa469e49941b711355"
+        },
+        {
+          "label": "function getReceipts",
+          "sha256": "93907b216bfd90b59b42d944564d9ea0398db9ba56023c30cebe25309f92f004"
+        },
+        {
+          "label": "function targetExists",
+          "sha256": "2d2aa3e374b2d2f5c64ac9b3ba6a370ea9ff1c6b49a5dd5ab41a55ff25538095"
+        },
+        {
+          "label": "function appendReceipt",
+          "sha256": "ccdad97ea2fc7c291a9a1ee4c436ea52c4e9775d2499057b9b930072d61b7208"
+        },
+        {
+          "label": "function executeIdempotently",
+          "sha256": "ae4fa0d4e12ce0d276d6218d5ba12ec4b942f0a7707df98f60fbd9828b589e7e"
+        },
+        {
+          "label": "function isOwnerReceiptListSaturated",
+          "sha256": "58aa7452ce3bcdc05f1f77eccc65df7975dbced34cd536f991d54b4794983c1a"
+        },
+        {
+          "label": "function findOwnerReceipt",
+          "sha256": "326aee6b85268642b2c2de0e8873b34a35bb3d85c822b7e4014a30801d87afef"
+        },
+        {
+          "label": "module.exports",
+          "sha256": "49f101f098db36933805a15ce5e05868757b4d085abc6c8ee0840981d02db2bb"
+        }
+      ],
+      "identifiers": [
+        "$bigint",
+        "Array",
+        "Boolean",
+        "Date",
+        "Error",
+        "JSON",
+        "MAX_RECEIPTS",
+        "MAX_RECEIPT_RESULT_DEPTH",
+        "Math",
+        "Number",
+        "Object",
+        "RECEIPT_LIST_FIELDS",
+        "Set",
+        "String",
+        "__dirname",
+        "appendReceipt",
+        "authorityReceipts",
+        "canPersistReceipt",
+        "candidate",
+        "canonicalize",
+        "charId",
+        "characterID",
+        "cloneValue",
+        "code",
+        "commandFingerprint",
+        "commandID",
+        "commandType",
+        "committedAt",
+        "corporationID",
+        "createHash",
+        "crypto",
+        "depth",
+        "digest",
+        "divisions",
+        "duplicate",
+        "error",
+        "errorMsg",
+        "execute",
+        "executeIdempotently",
+        "existing",
+        "exports",
+        "filter",
+        "find",
+        "findOwnerReceipt",
+        "fingerprint",
+        "fingerprintMismatch",
+        "fromCharId",
+        "fromCorporationID",
+        "fromEntries",
+        "getCharacterRecord",
+        "getCorporationRuntime",
+        "getReceipts",
+        "getTime",
+        "has",
+        "idempotencyKey",
+        "isArray",
+        "isFinite",
+        "isOwnerReceiptListSaturated",
+        "item",
+        "join",
+        "key",
+        "keys",
+        "kind",
+        "length",
+        "log",
+        "map",
+        "metadata",
+        "module",
+        "normalizedCommandID",
+        "normalizedTarget",
+        "ownerID",
+        "ownerState",
+        "parse",
+        "path",
+        "payload",
+        "receipt",
+        "receipts",
+        "record",
+        "require",
+        "resolveReceiptTarget",
+        "result",
+        "retryCapacityFailure",
+        "runtime",
+        "sanitizeReceiptResult",
+        "sanitizeStoredReceipt",
+        "sanitized",
+        "slice",
+        "sort",
+        "source",
+        "sourceCorporationID",
+        "startsWith",
+        "stringify",
+        "structuredClone",
+        "success",
+        "target",
+        "targetExists",
+        "toISOString",
+        "toString",
+        "trim",
+        "trunc",
+        "undefined",
+        "unshift",
+        "update",
+        "updateCharacterRecord",
+        "updateCorporationRuntime",
+        "value",
+        "wallet",
+        "walletAuthorityReceipts",
+        "warn",
+        "writeResult"
+      ],
+      "exports": [
+        "MAX_RECEIPTS",
+        "executeIdempotently",
+        "findOwnerReceipt",
+        "fingerprint",
+        "isOwnerReceiptListSaturated"
+      ]
+    }
+  },
+  "transport": {
+    "69ccf32e870161c6fb010d774f11d3e8626e0a80384aca852f21346ea96bdb2f": {
+      "nodes": [
+        {
+          "label": "statement 0",
+          "sha256": "cdc130f07f7cc01d7cf0ee3866fbb6b755851c59ac293ca490fa763a78f3b4bf"
+        },
+        {
+          "label": "binding crypto",
+          "sha256": "36fd16b5d727834a3b55851edcb90bd7d0ef19065f8466c003f82c75d2bfafa5"
+        },
+        {
+          "label": "binding path",
+          "sha256": "3c1e82dff37af4670f8186acfaa58143811afe704c80d4ad4c522e96bcda31fe"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "2f5db52cc1c23a8b7687eb5a416637a587a4433ea4dee6348d58cd5e62b44efd"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "17abfc362424c1bd41547c8672fe26bf6a28186f5ee3b9d4bb30129f22b578e9"
+        },
+        {
+          "label": "binding projection",
+          "sha256": "b14e5a9f468317e7b0c1f1fbb7d0da6eacb5eb11dfad588aa91810008eb52436"
+        },
+        {
+          "label": "binding RETRYABLE_CODES",
+          "sha256": "9f223679d5e6503319c96b2478f618a387cf5f1ffe65dc37b570063bef17db2a"
+        },
+        {
+          "label": "function positiveInteger",
+          "sha256": "6c935e4a6fdaccc8b2c9040d2736e6a722e668a0c80dcb8dd8bd9916c791ad2f"
+        },
+        {
+          "label": "function createWalletAuthorityTransport",
+          "sha256": "1a45a7dc32e9e83b12acabe9d1e875977ea235f60e69475b078dbb460ed16ba6"
+        },
+        {
+          "label": "binding defaultTransport",
+          "sha256": "fbd1be16f093d0b85d5a0c82925d03ffecee9792c4ae4bf1bfa4d77726e7bcbf"
+        },
+        {
+          "label": "function getWalletAuthorityTransport",
+          "sha256": "3e51fd18952ed532b1a79a9602bb6933379e8d68a00cb72c06c6377551dc9267"
+        },
+        {
+          "label": "module.exports",
+          "sha256": "896e6e4bce679767f4e0044e31d1b5e2135cf1e4a2306b53b71cf50d2804167a"
+        }
+      ],
+      "identifiers": [
+        "EVEJS_GAMESTORE_OWNER_INSTANCE",
+        "EVEJS_PERSISTENCE_OWNER_ACQUIRE_WAIT_MS",
+        "EVEJS_PERSISTENCE_OWNER_LEASE_MS",
+        "EVEJS_WALLET_AUTHORITY_MAX_PENDING",
+        "EVEJS_WALLET_AUTHORITY_TIMEOUT_MS",
+        "Error",
+        "Number",
+        "Object",
+        "RETRYABLE_CODES",
+        "Set",
+        "String",
+        "TypeError",
+        "__dirname",
+        "_resetDefaultTransportForTests",
+        "attempt",
+        "authorityName",
+        "call",
+        "childEnvironment",
+        "client",
+        "code",
+        "commandID",
+        "commandType",
+        "configuredAcquireWait",
+        "configuredLeaseMs",
+        "createOrderedProcessClient",
+        "createWalletAuthorityTransport",
+        "crypto",
+        "cwd",
+        "defaultStartupTimeoutMs",
+        "defaultTransport",
+        "env",
+        "error",
+        "event",
+        "execute",
+        "exports",
+        "externalEventHandler",
+        "fallback",
+        "forkProcess",
+        "freeze",
+        "generation",
+        "getStats",
+        "getWalletAuthorityTransport",
+        "has",
+        "isSafeInteger",
+        "join",
+        "maxAttempts",
+        "maxPending",
+        "metadata",
+        "module",
+        "numeric",
+        "onEvent",
+        "options",
+        "orderedProcessClientFactory",
+        "path",
+        "payload",
+        "persistenceOwnerInstanceId",
+        "pid",
+        "positiveInteger",
+        "process",
+        "projection",
+        "publishCommittedProjection",
+        "randomUUID",
+        "recommendedOuterStartupTimeoutMs",
+        "requestTimeoutMs",
+        "require",
+        "retries",
+        "retryCount",
+        "sequence",
+        "shutdown",
+        "shutdownTimeoutMs",
+        "start",
+        "startupTimeoutMs",
+        "topic",
+        "trim",
+        "undefined",
+        "value",
+        "workerPath"
+      ],
+      "exports": [
+        "createWalletAuthorityTransport",
+        "getWalletAuthorityTransport",
+        null
+      ]
+    },
+    "a5cf2124572bf62642249c2135bb37f4a3a020047ad9a3abe3feff1810019419": {
+      "nodes": [
+        {
+          "label": "statement 0",
+          "sha256": "cdc130f07f7cc01d7cf0ee3866fbb6b755851c59ac293ca490fa763a78f3b4bf"
+        },
+        {
+          "label": "binding crypto",
+          "sha256": "36fd16b5d727834a3b55851edcb90bd7d0ef19065f8466c003f82c75d2bfafa5"
+        },
+        {
+          "label": "binding path",
+          "sha256": "3c1e82dff37af4670f8186acfaa58143811afe704c80d4ad4c522e96bcda31fe"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "2f5db52cc1c23a8b7687eb5a416637a587a4433ea4dee6348d58cd5e62b44efd"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "17abfc362424c1bd41547c8672fe26bf6a28186f5ee3b9d4bb30129f22b578e9"
+        },
+        {
+          "label": "binding projection",
+          "sha256": "b14e5a9f468317e7b0c1f1fbb7d0da6eacb5eb11dfad588aa91810008eb52436"
+        },
+        {
+          "label": "binding walletAuthorityMirror",
+          "sha256": "0339ca1e25f46a4cd2b849df6467197694061857d49558a07f3ebe378db976c6"
+        },
+        {
+          "label": "binding RETRYABLE_CODES",
+          "sha256": "9f223679d5e6503319c96b2478f618a387cf5f1ffe65dc37b570063bef17db2a"
+        },
+        {
+          "label": "function positiveInteger",
+          "sha256": "6c935e4a6fdaccc8b2c9040d2736e6a722e668a0c80dcb8dd8bd9916c791ad2f"
+        },
+        {
+          "label": "function createWalletAuthorityTransport",
+          "sha256": "5d4a3ba9deab4f532aca7c3aee7f7270a01f5d591da6f6465137b16ff6d3d2a0"
+        },
+        {
+          "label": "binding defaultTransport",
+          "sha256": "fbd1be16f093d0b85d5a0c82925d03ffecee9792c4ae4bf1bfa4d77726e7bcbf"
+        },
+        {
+          "label": "function getWalletAuthorityTransport",
+          "sha256": "3e51fd18952ed532b1a79a9602bb6933379e8d68a00cb72c06c6377551dc9267"
+        },
+        {
+          "label": "module.exports",
+          "sha256": "896e6e4bce679767f4e0044e31d1b5e2135cf1e4a2306b53b71cf50d2804167a"
+        }
+      ],
+      "identifiers": [
+        "EVEJS_GAMESTORE_OWNER_INSTANCE",
+        "EVEJS_PERSISTENCE_OWNER_ACQUIRE_WAIT_MS",
+        "EVEJS_PERSISTENCE_OWNER_LEASE_MS",
+        "EVEJS_WALLET_AUTHORITY_MAX_PENDING",
+        "EVEJS_WALLET_AUTHORITY_TIMEOUT_MS",
+        "Error",
+        "Number",
+        "Object",
+        "RETRYABLE_CODES",
+        "Set",
+        "String",
+        "TypeError",
+        "__dirname",
+        "_resetDefaultTransportForTests",
+        "apply",
+        "attempt",
+        "authorityName",
+        "call",
+        "childEnvironment",
+        "client",
+        "code",
+        "commandID",
+        "commandType",
+        "complete",
+        "configuredAcquireWait",
+        "configuredLeaseMs",
+        "createOrderedProcessClient",
+        "createWalletAuthorityTransport",
+        "crypto",
+        "cwd",
+        "defaultStartupTimeoutMs",
+        "defaultTransport",
+        "env",
+        "error",
+        "event",
+        "execute",
+        "exports",
+        "externalEventHandler",
+        "fallback",
+        "forkProcess",
+        "freeze",
+        "generation",
+        "getStats",
+        "getWalletAuthorityTransport",
+        "has",
+        "isSafeInteger",
+        "join",
+        "maxAttempts",
+        "maxPending",
+        "metadata",
+        "module",
+        "numeric",
+        "onEvent",
+        "options",
+        "orderedProcessClientFactory",
+        "path",
+        "payload",
+        "persistenceOwnerInstanceId",
+        "pid",
+        "positiveInteger",
+        "process",
+        "projection",
+        "publishCommittedProjection",
+        "randomUUID",
+        "recommendedOuterStartupTimeoutMs",
+        "records",
+        "replaceAll",
+        "requestTimeoutMs",
+        "require",
+        "retries",
+        "retryCount",
+        "sequence",
+        "shutdown",
+        "shutdownTimeoutMs",
+        "start",
+        "startupTimeoutMs",
+        "topic",
+        "trim",
+        "undefined",
+        "value",
+        "walletAuthorityMirror",
+        "workerPath"
+      ],
+      "exports": [
+        "createWalletAuthorityTransport",
+        "getWalletAuthorityTransport",
+        null
+      ]
+    }
+  },
+  "worker": {
+    "d3f247a25a6f375752212784a4629d01b4c0467d790f7f5b66aaafc0c5864e69": {
+      "nodes": [
+        {
+          "label": "statement 0",
+          "sha256": "cdc130f07f7cc01d7cf0ee3866fbb6b755851c59ac293ca490fa763a78f3b4bf"
+        },
+        {
+          "label": "statement 1",
+          "sha256": "4f7c4e3f60bc4b53256224075432fc27cf61f8ca9b5fd46a76d6e3209c266cde"
+        },
+        {
+          "label": "binding path",
+          "sha256": "3c1e82dff37af4670f8186acfaa58143811afe704c80d4ad4c522e96bcda31fe"
+        },
+        {
+          "label": "statement 3",
+          "sha256": "eb8986016d0b49e6adbec4d6646471bf443bd980229e0b9362be3c3880be80e4"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "ac23e0b44303c2f66ddc3f52087c8ae49c29a890ffef02124825b49ff6e9a007"
+        },
+        {
+          "label": "statement 5",
+          "sha256": "68a029a5674263c46d039b1ed88e925039d8fb7e85abb5172d7fe0cc0611ee07"
+        },
+        {
+          "label": "binding database",
+          "sha256": "61034ef708fbe08425fb0aa74bd51344570af9701259a93861c22e63db6837eb"
+        },
+        {
+          "label": "statement 7",
+          "sha256": "513f6f19d12dc16cc1267eeb37cd95317610f14ffdd7e96d6193597a2b062ff0"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "353f3ee8d70b2d9d8b7a36ce6e20c3ae507843e617fa8138cb20d6f1bb3cc0a0"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "fc4eb9ef6f1901979a03f3f07dbfb05984a79511523f7e88029405331a49f718"
+        },
+        {
+          "label": "binding receiptState",
+          "sha256": "972763f8a0bffb833a226e55f645d240de9ad5870f7dfa10653ddc8a330fd1b5"
+        },
+        {
+          "label": "binding ownerState",
+          "sha256": "71bdb05155f30d23caa6c39adb2329961e36fd0675d0f5b03f97c3116de05f20"
+        },
+        {
+          "label": "statement 12",
+          "sha256": "7768faec40053e8e4df6022443c9f1fbf0cbdf9b07f046e65b2dbe56066e5c28"
+        },
+        {
+          "label": "statement 13",
+          "sha256": "e0d2fa52b45fc4fcdf666f810588a2b11b250dbd2e37e7a7122a492a849d1c9d"
+        },
+        {
+          "label": "function cloneValue",
+          "sha256": "f5738dec934bf89947cb01f85784c64ccb81977279199f9de60585de49307393"
+        },
+        {
+          "label": "binding HISTORY_FIELDS",
+          "sha256": "ff70be334e204a5b2fbfb491772834f98962898e3b0f3e6262c0e7491abf2341"
+        },
+        {
+          "label": "binding MAX_DELTA_PREPEND",
+          "sha256": "b671a704167f5d606d9b3e1c13d70d90cd4ca57bd404aeed88ef1d9576e00b87"
+        },
+        {
+          "label": "binding publishedCharacterHistory",
+          "sha256": "ad82f67f1aea2052209f0c8329266e0f1763a27693552695fb9160ad994855b4"
+        },
+        {
+          "label": "function historyDeltaFieldName",
+          "sha256": "dbcb21fc19897e23026e6a40dd5f50552846dbf4e177cb7b0e30b2d195d942f9"
+        },
+        {
+          "label": "function historyEntryKeys",
+          "sha256": "62f837e11ee216c9816985264f1a7dbdebe465746bd5449e12678eee9144d607"
+        },
+        {
+          "label": "function buildHistoryDelta",
+          "sha256": "0baf05220f47b10b75d2bb9ba934e0b3f36f6e433454daddbe9fe97e06c6ebec"
+        },
+        {
+          "label": "function buildCharacterProjectionEntry",
+          "sha256": "370cf185727b8ba8616c4ab8c0130b719a00bb4b786ff7f2bab684a51d33da46"
+        },
+        {
+          "label": "function commitPublishedHistory",
+          "sha256": "48ce4632fd47c45d88ec8b05d6dd418cb993e6331a6f64e9c742ca9d34d6b293"
+        },
+        {
+          "label": "function touchedOwnerIDs",
+          "sha256": "8df00f01f38dcc4cd39050935438dc2b52692af5e4a3796497a39b064a1df0a0"
+        },
+        {
+          "label": "function buildCorporationProjectionEntry",
+          "sha256": "62666847a1a9c2b7804fb46313ff6ed99be03827a7c07528ab4c13cea8fc5817"
+        },
+        {
+          "label": "function buildProjection",
+          "sha256": "b1ea0be9fbf45028909136f3d209605d30473ba3fa9f9e2d75f9b3f2ff58c5f1"
+        },
+        {
+          "label": "function buildStartupProjection",
+          "sha256": "77063309f379e10189d275380c2102a1e6485fdd51c98b9804831d7badac766c"
+        },
+        {
+          "label": "function tagReplayVerdict",
+          "sha256": "0785010a1e9ad1ba845824c1ef861d67d66b955b70451ad52c48410b85d32358"
+        },
+        {
+          "label": "statement 28",
+          "sha256": "fa8577cd5f689136697beaeba181fd5a4e0d5d7fe6e12e6b18747e7d4d50f93d"
+        }
+      ],
+      "identifiers": [
+        "Array",
+        "EVEJS_GAMESTORE_OWNER_ROLE",
+        "EVEJS_WALLET_AUTHORITY_OWNER",
+        "HISTORY_FIELDS",
+        "JSON",
+        "MAX_DELTA_PREPEND",
+        "Map",
+        "Math",
+        "NODE_TEST_CONTEXT",
+        "NaN",
+        "Number",
+        "Object",
+        "Promise",
+        "Set",
+        "String",
+        "__dirname",
+        "adjustmentReceipts",
+        "allocation",
+        "allocations",
+        "appName",
+        "aurBalance",
+        "authorityName",
+        "authorityReceipts",
+        "balance",
+        "balanceChange",
+        "buildCharacterProjectionEntry",
+        "buildCorporationProjectionEntry",
+        "buildHistoryDelta",
+        "buildProjection",
+        "buildStartupProjection",
+        "charId",
+        "characterID",
+        "characterIDs",
+        "characters",
+        "cloneValue",
+        "commandID",
+        "commandType",
+        "commitPublishedHistory",
+        "context",
+        "corporationID",
+        "corporationIDs",
+        "corporations",
+        "createOrderedProcessHost",
+        "database",
+        "delta",
+        "division",
+        "divisions",
+        "duplicate",
+        "entries",
+        "entry",
+        "env",
+        "executeIdempotently",
+        "executeWalletCommand",
+        "exit",
+        "fieldName",
+        "filter",
+        "fingerprintMismatch",
+        "freeze",
+        "fromCharId",
+        "fromCorporationID",
+        "fromEntries",
+        "get",
+        "getCharacterRecord",
+        "getCorporationRuntime",
+        "handleCommand",
+        "historyDeltaFieldName",
+        "historyEntryKeys",
+        "id",
+        "index",
+        "installOwnerProcessShutdown",
+        "installProcessLifecycleLogging",
+        "isArray",
+        "isFinite",
+        "join",
+        "keep",
+        "key",
+        "keys",
+        "kind",
+        "length",
+        "listOwnedRecords",
+        "map",
+        "matches",
+        "maxPrepend",
+        "metadata",
+        "min",
+        "nextTracked",
+        "onShutdown",
+        "onStart",
+        "outcome",
+        "ownerID",
+        "ownerState",
+        "parse",
+        "path",
+        "payload",
+        "pending",
+        "pendingHistory",
+        "plexBalance",
+        "prepend",
+        "prependCount",
+        "previousKeys",
+        "process",
+        "projectedDivision",
+        "projection",
+        "publish",
+        "published",
+        "publishedCharacterHistory",
+        "push",
+        "receiptState",
+        "record",
+        "require",
+        "result",
+        "runtime",
+        "set",
+        "shutdown",
+        "signals",
+        "slice",
+        "sourceCorporationID",
+        "startsWith",
+        "startup",
+        "stringify",
+        "structuredClone",
+        "tagReplayVerdict",
+        "testCrashAfterCommit",
+        "toCharId",
+        "toCharacterID",
+        "toCorporationID",
+        "touched",
+        "touchedOwnerIDs",
+        "tracked",
+        "transactionID",
+        "trunc",
+        "value",
+        "wallet"
+      ],
+      "exports": []
+    },
+    "a666051a3e46d2f44ecf8df55ebd1c6902a7183cd6fdf07e9a11f9c69299b51d": {
+      "nodes": [
+        {
+          "label": "statement 0",
+          "sha256": "cdc130f07f7cc01d7cf0ee3866fbb6b755851c59ac293ca490fa763a78f3b4bf"
+        },
+        {
+          "label": "statement 1",
+          "sha256": "4f7c4e3f60bc4b53256224075432fc27cf61f8ca9b5fd46a76d6e3209c266cde"
+        },
+        {
+          "label": "binding path",
+          "sha256": "3c1e82dff37af4670f8186acfaa58143811afe704c80d4ad4c522e96bcda31fe"
+        },
+        {
+          "label": "statement 3",
+          "sha256": "eb8986016d0b49e6adbec4d6646471bf443bd980229e0b9362be3c3880be80e4"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "ac23e0b44303c2f66ddc3f52087c8ae49c29a890ffef02124825b49ff6e9a007"
+        },
+        {
+          "label": "statement 5",
+          "sha256": "68a029a5674263c46d039b1ed88e925039d8fb7e85abb5172d7fe0cc0611ee07"
+        },
+        {
+          "label": "binding database",
+          "sha256": "61034ef708fbe08425fb0aa74bd51344570af9701259a93861c22e63db6837eb"
+        },
+        {
+          "label": "statement 7",
+          "sha256": "513f6f19d12dc16cc1267eeb37cd95317610f14ffdd7e96d6193597a2b062ff0"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "353f3ee8d70b2d9d8b7a36ce6e20c3ae507843e617fa8138cb20d6f1bb3cc0a0"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "fc4eb9ef6f1901979a03f3f07dbfb05984a79511523f7e88029405331a49f718"
+        },
+        {
+          "label": "binding receiptState",
+          "sha256": "972763f8a0bffb833a226e55f645d240de9ad5870f7dfa10653ddc8a330fd1b5"
+        },
+        {
+          "label": "binding ownerState",
+          "sha256": "71bdb05155f30d23caa6c39adb2329961e36fd0675d0f5b03f97c3116de05f20"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "3bebc977d03d63d44735a5a32c6b423248b5c902d7e6d1e078fb942247731f3e"
+        },
+        {
+          "label": "binding log",
+          "sha256": "cec6c5ad951152be6ae2f54eb664a0b34d0919b9854a61894901a207fa72ce6b"
+        },
+        {
+          "label": "statement 14",
+          "sha256": "7768faec40053e8e4df6022443c9f1fbf0cbdf9b07f046e65b2dbe56066e5c28"
+        },
+        {
+          "label": "statement 15",
+          "sha256": "e0d2fa52b45fc4fcdf666f810588a2b11b250dbd2e37e7a7122a492a849d1c9d"
+        },
+        {
+          "label": "function cloneValue",
+          "sha256": "f5738dec934bf89947cb01f85784c64ccb81977279199f9de60585de49307393"
+        },
+        {
+          "label": "binding HISTORY_FIELDS",
+          "sha256": "ff70be334e204a5b2fbfb491772834f98962898e3b0f3e6262c0e7491abf2341"
+        },
+        {
+          "label": "binding MAX_DELTA_PREPEND",
+          "sha256": "b671a704167f5d606d9b3e1c13d70d90cd4ca57bd404aeed88ef1d9576e00b87"
+        },
+        {
+          "label": "binding publishedCharacterHistory",
+          "sha256": "ad82f67f1aea2052209f0c8329266e0f1763a27693552695fb9160ad994855b4"
+        },
+        {
+          "label": "function historyDeltaFieldName",
+          "sha256": "dbcb21fc19897e23026e6a40dd5f50552846dbf4e177cb7b0e30b2d195d942f9"
+        },
+        {
+          "label": "function historyEntryKeys",
+          "sha256": "62f837e11ee216c9816985264f1a7dbdebe465746bd5449e12678eee9144d607"
+        },
+        {
+          "label": "function buildHistoryDelta",
+          "sha256": "0baf05220f47b10b75d2bb9ba934e0b3f36f6e433454daddbe9fe97e06c6ebec"
+        },
+        {
+          "label": "function buildCharacterProjectionEntry",
+          "sha256": "370cf185727b8ba8616c4ab8c0130b719a00bb4b786ff7f2bab684a51d33da46"
+        },
+        {
+          "label": "function commitPublishedHistory",
+          "sha256": "48ce4632fd47c45d88ec8b05d6dd418cb993e6331a6f64e9c742ca9d34d6b293"
+        },
+        {
+          "label": "function touchedOwnerIDs",
+          "sha256": "8df00f01f38dcc4cd39050935438dc2b52692af5e4a3796497a39b064a1df0a0"
+        },
+        {
+          "label": "function buildCorporationProjectionEntry",
+          "sha256": "62666847a1a9c2b7804fb46313ff6ed99be03827a7c07528ab4c13cea8fc5817"
+        },
+        {
+          "label": "function buildProjection",
+          "sha256": "b1ea0be9fbf45028909136f3d209605d30473ba3fa9f9e2d75f9b3f2ff58c5f1"
+        },
+        {
+          "label": "function buildStartupProjection",
+          "sha256": "77063309f379e10189d275380c2102a1e6485fdd51c98b9804831d7badac766c"
+        },
+        {
+          "label": "function tagReplayVerdict",
+          "sha256": "0785010a1e9ad1ba845824c1ef861d67d66b955b70451ad52c48410b85d32358"
+        },
+        {
+          "label": "statement 30",
+          "sha256": "78fffe928d4c5869fa73a59def102ea51f4a93fb555ecd922623d6efc7600ef9"
+        }
+      ],
+      "identifiers": [
+        "Array",
+        "EVEJS_GAMESTORE_OWNER_ROLE",
+        "EVEJS_WALLET_AUTHORITY_OWNER",
+        "HISTORY_FIELDS",
+        "JSON",
+        "MAX_DELTA_PREPEND",
+        "Map",
+        "Math",
+        "NODE_TEST_CONTEXT",
+        "NaN",
+        "Number",
+        "Object",
+        "Promise",
+        "Set",
+        "String",
+        "__dirname",
+        "adjustmentReceipts",
+        "allocation",
+        "allocations",
+        "appName",
+        "aurBalance",
+        "authorityName",
+        "authorityReceipts",
+        "balance",
+        "balanceChange",
+        "buildCharacterProjectionEntry",
+        "buildCorporationProjectionEntry",
+        "buildHistoryDelta",
+        "buildProjection",
+        "buildStartupProjection",
+        "charId",
+        "characterID",
+        "characterIDs",
+        "characters",
+        "cloneValue",
+        "commandID",
+        "commandType",
+        "commitPublishedHistory",
+        "context",
+        "corporationID",
+        "corporationIDs",
+        "corporations",
+        "createOrderedProcessHost",
+        "database",
+        "delta",
+        "division",
+        "divisions",
+        "duplicate",
+        "entries",
+        "entry",
+        "env",
+        "executeIdempotently",
+        "executeWalletCommand",
+        "exit",
+        "fieldName",
+        "filter",
+        "fingerprintMismatch",
+        "freeze",
+        "fromCharId",
+        "fromCorporationID",
+        "fromEntries",
+        "get",
+        "getCharacterRecord",
+        "getCorporationRuntime",
+        "handleCommand",
+        "historyDeltaFieldName",
+        "historyEntryKeys",
+        "id",
+        "index",
+        "info",
+        "installOwnerProcessShutdown",
+        "installProcessLifecycleLogging",
+        "isArray",
+        "isFinite",
+        "join",
+        "keep",
+        "key",
+        "keys",
+        "kind",
+        "length",
+        "listOwnedRecords",
+        "log",
+        "map",
+        "matches",
+        "maxPrepend",
+        "metadata",
+        "min",
+        "nextTracked",
+        "onShutdown",
+        "onStart",
+        "outcome",
+        "ownerID",
+        "ownerState",
+        "parse",
+        "path",
+        "payload",
+        "pending",
+        "pendingHistory",
+        "plexBalance",
+        "prepend",
+        "prependCount",
+        "previousKeys",
+        "process",
+        "projectedDivision",
+        "projection",
+        "pruneOwnedMarketTransactions",
+        "publish",
+        "published",
+        "publishedCharacterHistory",
+        "push",
+        "receiptState",
+        "record",
+        "removed",
+        "require",
+        "result",
+        "runtime",
+        "set",
+        "shutdown",
+        "signals",
+        "slice",
+        "sourceCorporationID",
+        "startsWith",
+        "startup",
+        "stringify",
+        "structuredClone",
+        "tagReplayVerdict",
+        "testCrashAfterCommit",
+        "toCharId",
+        "toCharacterID",
+        "toCorporationID",
+        "touched",
+        "touchedOwnerIDs",
+        "tracked",
+        "transactionID",
+        "trunc",
+        "value",
+        "wallet"
+      ],
+      "exports": []
+    },
+    "1aecfb9e0d9ae4fac7826588257962224131015c5edddcbb4f47a54f83580004": {
+      "nodes": [
+        {
+          "label": "statement 0",
+          "sha256": "cdc130f07f7cc01d7cf0ee3866fbb6b755851c59ac293ca490fa763a78f3b4bf"
+        },
+        {
+          "label": "statement 1",
+          "sha256": "4f7c4e3f60bc4b53256224075432fc27cf61f8ca9b5fd46a76d6e3209c266cde"
+        },
+        {
+          "label": "binding path",
+          "sha256": "3c1e82dff37af4670f8186acfaa58143811afe704c80d4ad4c522e96bcda31fe"
+        },
+        {
+          "label": "statement 3",
+          "sha256": "eb8986016d0b49e6adbec4d6646471bf443bd980229e0b9362be3c3880be80e4"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "ac23e0b44303c2f66ddc3f52087c8ae49c29a890ffef02124825b49ff6e9a007"
+        },
+        {
+          "label": "statement 5",
+          "sha256": "68a029a5674263c46d039b1ed88e925039d8fb7e85abb5172d7fe0cc0611ee07"
+        },
+        {
+          "label": "binding database",
+          "sha256": "61034ef708fbe08425fb0aa74bd51344570af9701259a93861c22e63db6837eb"
+        },
+        {
+          "label": "statement 7",
+          "sha256": "513f6f19d12dc16cc1267eeb37cd95317610f14ffdd7e96d6193597a2b062ff0"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "353f3ee8d70b2d9d8b7a36ce6e20c3ae507843e617fa8138cb20d6f1bb3cc0a0"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "fc4eb9ef6f1901979a03f3f07dbfb05984a79511523f7e88029405331a49f718"
+        },
+        {
+          "label": "binding receiptState",
+          "sha256": "972763f8a0bffb833a226e55f645d240de9ad5870f7dfa10653ddc8a330fd1b5"
+        },
+        {
+          "label": "binding ownerState",
+          "sha256": "71bdb05155f30d23caa6c39adb2329961e36fd0675d0f5b03f97c3116de05f20"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "08aef4787fbef34c7f57eb616f6d1eca9e4afaaed0455a9bfcadace39c3ede6f"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "3bebc977d03d63d44735a5a32c6b423248b5c902d7e6d1e078fb942247731f3e"
+        },
+        {
+          "label": "binding log",
+          "sha256": "cec6c5ad951152be6ae2f54eb664a0b34d0919b9854a61894901a207fa72ce6b"
+        },
+        {
+          "label": "statement 15",
+          "sha256": "7768faec40053e8e4df6022443c9f1fbf0cbdf9b07f046e65b2dbe56066e5c28"
+        },
+        {
+          "label": "statement 16",
+          "sha256": "e0d2fa52b45fc4fcdf666f810588a2b11b250dbd2e37e7a7122a492a849d1c9d"
+        },
+        {
+          "label": "function cloneValue",
+          "sha256": "f5738dec934bf89947cb01f85784c64ccb81977279199f9de60585de49307393"
+        },
+        {
+          "label": "binding HISTORY_FIELDS",
+          "sha256": "ff70be334e204a5b2fbfb491772834f98962898e3b0f3e6262c0e7491abf2341"
+        },
+        {
+          "label": "binding MAX_DELTA_PREPEND",
+          "sha256": "b671a704167f5d606d9b3e1c13d70d90cd4ca57bd404aeed88ef1d9576e00b87"
+        },
+        {
+          "label": "binding publishedCharacterHistory",
+          "sha256": "ad82f67f1aea2052209f0c8329266e0f1763a27693552695fb9160ad994855b4"
+        },
+        {
+          "label": "function historyDeltaFieldName",
+          "sha256": "dbcb21fc19897e23026e6a40dd5f50552846dbf4e177cb7b0e30b2d195d942f9"
+        },
+        {
+          "label": "function historyEntryKeys",
+          "sha256": "62f837e11ee216c9816985264f1a7dbdebe465746bd5449e12678eee9144d607"
+        },
+        {
+          "label": "function buildHistoryDelta",
+          "sha256": "0baf05220f47b10b75d2bb9ba934e0b3f36f6e433454daddbe9fe97e06c6ebec"
+        },
+        {
+          "label": "function buildCharacterProjectionEntry",
+          "sha256": "370cf185727b8ba8616c4ab8c0130b719a00bb4b786ff7f2bab684a51d33da46"
+        },
+        {
+          "label": "function commitPublishedHistory",
+          "sha256": "48ce4632fd47c45d88ec8b05d6dd418cb993e6331a6f64e9c742ca9d34d6b293"
+        },
+        {
+          "label": "function buildCorporationProjectionEntry",
+          "sha256": "62666847a1a9c2b7804fb46313ff6ed99be03827a7c07528ab4c13cea8fc5817"
+        },
+        {
+          "label": "function buildProjection",
+          "sha256": "b1ea0be9fbf45028909136f3d209605d30473ba3fa9f9e2d75f9b3f2ff58c5f1"
+        },
+        {
+          "label": "function buildStartupProjection",
+          "sha256": "77063309f379e10189d275380c2102a1e6485fdd51c98b9804831d7badac766c"
+        },
+        {
+          "label": "function tagReplayVerdict",
+          "sha256": "0785010a1e9ad1ba845824c1ef861d67d66b955b70451ad52c48410b85d32358"
+        },
+        {
+          "label": "function touchedRecordEntries",
+          "sha256": "9f3533d6f59dbf2bc28ef7c27dbc3e5e4a6cb9fc4a44ccf19dad9f40229d60c9"
+        },
+        {
+          "label": "function recordEntries",
+          "sha256": "bb94c13b8c66af47b4a682e2bda3ad7083e343402e5f6be09e48bd0aa911b2ac"
+        },
+        {
+          "label": "statement 32",
+          "sha256": "e0ff609b0c6b3870d8bd082d0348d561e140e79872953201e06a3fdca23bc9a6"
+        }
+      ],
+      "identifiers": [
+        "Array",
+        "Boolean",
+        "EVEJS_GAMESTORE_OWNER_ROLE",
+        "EVEJS_WALLET_AUTHORITY_OWNER",
+        "HISTORY_FIELDS",
+        "JSON",
+        "MAX_DELTA_PREPEND",
+        "Map",
+        "Math",
+        "NODE_TEST_CONTEXT",
+        "NaN",
+        "Number",
+        "Object",
+        "Promise",
+        "Set",
+        "__dirname",
+        "adjustmentReceipts",
+        "appName",
+        "aurBalance",
+        "authorityName",
+        "authorityReceipts",
+        "balance",
+        "balanceChange",
+        "buildCharacterProjectionEntry",
+        "buildCorporationProjectionEntry",
+        "buildHistoryDelta",
+        "buildProjection",
+        "buildStartupProjection",
+        "characterID",
+        "characterIDs",
+        "characterKey",
+        "characters",
+        "cloneValue",
+        "commandID",
+        "commandType",
+        "commitPublishedHistory",
+        "complete",
+        "context",
+        "corporationID",
+        "corporationIDs",
+        "corporationKey",
+        "corporations",
+        "createOrderedProcessHost",
+        "database",
+        "delta",
+        "division",
+        "divisions",
+        "duplicate",
+        "endsWith",
+        "entries",
+        "entry",
+        "env",
+        "executeIdempotently",
+        "executeWalletCommand",
+        "exit",
+        "fieldName",
+        "filter",
+        "fingerprintMismatch",
+        "freeze",
+        "fromEntries",
+        "get",
+        "getCharacterRecord",
+        "getCorporationRuntime",
+        "handleCommand",
+        "historyDeltaFieldName",
+        "historyEntryKeys",
+        "id",
+        "index",
+        "info",
+        "installOwnerProcessShutdown",
+        "installProcessLifecycleLogging",
+        "isArray",
+        "isFinite",
+        "join",
+        "keep",
+        "key",
+        "keys",
+        "kind",
+        "length",
+        "listOwnedEntries",
+        "listOwnedRecords",
+        "log",
+        "map",
+        "matches",
+        "maxPrepend",
+        "metadata",
+        "min",
+        "nextTracked",
+        "onShutdown",
+        "onStart",
+        "outcome",
+        "ownerState",
+        "parse",
+        "path",
+        "payload",
+        "pending",
+        "pendingHistory",
+        "plexBalance",
+        "prepend",
+        "prependCount",
+        "previousKeys",
+        "process",
+        "projectedDivision",
+        "projection",
+        "pruneOwnedMarketTransactions",
+        "publish",
+        "published",
+        "publishedCharacterHistory",
+        "push",
+        "receiptState",
+        "record",
+        "recordEntries",
+        "records",
+        "removed",
+        "require",
+        "result",
+        "runtime",
+        "seedOwnedRecords",
+        "seeded",
+        "set",
+        "shutdown",
+        "signals",
+        "slice",
+        "split",
+        "startup",
+        "stringify",
+        "structuredClone",
+        "success",
+        "tagReplayVerdict",
+        "testCrashAfterCommit",
+        "touched",
+        "touchedOwnerIDs",
+        "touchedRecordEntries",
+        "tracked",
+        "transactionID",
+        "trunc",
+        "value",
+        "wallet",
+        "written"
+      ],
+      "exports": []
+    }
+  },
+  "legacy": {
+    "410312526b4d1ae29c4e1ce026b9aee9fb8a3a59a5b24cc69e29b5eaedf16a5a": {
+      "nodes": [
+        {
+          "label": "statement 0",
+          "sha256": "cdc130f07f7cc01d7cf0ee3866fbb6b755851c59ac293ca490fa763a78f3b4bf"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "aa3d51a4e179697b2c4294d58f4c620a85978af9ae61bd6e7a60f10ccaaf7c21"
+        },
+        {
+          "label": "binding path",
+          "sha256": "69fc814f77edbd9fdc60c30f8fa37917c4e4d18893207868dc4b0da66e01609c"
+        },
+        {
+          "label": "binding sessionRegistry",
+          "sha256": "6298ddf10daf46b26f9bbf517a166ab450c280c84ab14347ba2a7fc1a2e17b77"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "fe33943dd50e2942305a1e34390f4670f767fe6ed07d39d9bd24addd79d66fd1"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "aa0fcd93dc08fa6e9468fa649deaae2f34fb4cecbe4e364b10f932e815e63d6a"
+        },
+        {
+          "label": "binding walletAuthorityProjection",
+          "sha256": "f5ad30373fc274eb49f70361edce164ad852521a5621f46a77b0cc76a6c6dbee"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "4fd04784b6e9b74e4fa7673eff8a94fb75fc5f3df2a5749228bf16da7ab98b4e"
+        },
+        {
+          "label": "binding publicGatewayNotices",
+          "sha256": "fbb7b6df1c748c9d0811ddd4a9f143d79af4a0dd4fbd7e44bc9fb83a99e6ef52"
+        },
+        {
+          "label": "binding ACCOUNT_KEY",
+          "sha256": "1c372739f58ecd61ae4eda8c3c206a7b2bb3b791d71132dc055f4a99e0685074"
+        },
+        {
+          "label": "binding ACCOUNT_KEY_NAME",
+          "sha256": "49f4f803d0e6f23b1eec1864cc496bfc0f39b617d0b91d091b9d6b7301549e12"
+        },
+        {
+          "label": "binding JOURNAL_ENTRY_TYPE",
+          "sha256": "3c52814067876e0011b66d3763f83f7da343d9e9c957ad7e25a0fdb71f538e0f"
+        },
+        {
+          "label": "statement 12",
+          "sha256": "8def15b7053496fac37a2b4730bcdb3fb1631e5f21b26b719c65b98dc0474151"
+        },
+        {
+          "label": "binding JOURNAL_CURRENCY",
+          "sha256": "eee18ac0270e5b2da5eb923ef930b2eede87b419098288cd11c3fedea1d42e36"
+        },
+        {
+          "label": "binding DEFAULT_WALLET",
+          "sha256": "48876257dcb3c2fac5e260d865ec4d6ee79fd15869c12ed5e73e3d99f0938c5c"
+        },
+        {
+          "label": "binding MAX_JOURNAL_ENTRIES",
+          "sha256": "82c3f688a4a2b08385951934dd816871e0429d2f3ec3974d98b47bbc446e9342"
+        },
+        {
+          "label": "binding MAX_MARKET_TRANSACTION_ENTRIES",
+          "sha256": "4467d8b2a88ea4640fe87ac6b21f73f36c5e52af5ca5789c8223f688112b5540"
+        },
+        {
+          "label": "binding MAX_WALLET_OPERATION_RECEIPTS",
+          "sha256": "05ccb7b83fd5fd9d77cc7c8fd00f95b97548b2a76f8c4103fe8ef90a86d5687a"
+        },
+        {
+          "label": "function getCharacterState",
+          "sha256": "71df0d333fd57cd67e773e81e73cb11ebbd8c948497f0b16a541d12be58a4b2b"
+        },
+        {
+          "label": "function publishPlexBalanceChangedNotice",
+          "sha256": "2956e3dae6719e421b199c72dc16151e05af640563705203808fb38d30fc6605"
+        },
+        {
+          "label": "function cloneValue",
+          "sha256": "a8e6cf20ab2cdc09122e4bb188f954a66f855e1af26d71b9409449c044c3d899"
+        },
+        {
+          "label": "function normalizeWalletIdempotencyKey",
+          "sha256": "bb2b40e54573f1ac6654b0843c4fb7c965526cc03818ce6f57665d7e2800cadc"
+        },
+        {
+          "label": "function buildWalletAdjustmentFingerprint",
+          "sha256": "b466b04477195e3dbb427c4fea3be3183f132e0b74e99391a99b87f41c0c0512"
+        },
+        {
+          "label": "function buildPlexAdjustmentFingerprint",
+          "sha256": "df294ee8477c2062558354ad4d4afb00d0369f9d85aeba9d0f46d635d8a4748d"
+        },
+        {
+          "label": "function findWalletOperationReceipt",
+          "sha256": "ddd7835a186d3afa72b21f321a4a0295b8cb54b01bc262719241f875fa285ce6"
+        },
+        {
+          "label": "function appendWalletOperationReceipt",
+          "sha256": "b78064315245bb3e644e1e9971e2de69823a6b22c557d879be07e191d3513d24"
+        },
+        {
+          "label": "function normalizeMoney",
+          "sha256": "a38cdeb0db06a883705b2d41ba1a7bc408f63e4e42a8cb0eda6870b1fd2ad5f3"
+        },
+        {
+          "label": "function buildMarshalRealMoney",
+          "sha256": "77a15c3b873c38c999880d5d23e963e7b97940cd9e1350aefaac5c77c6f75beb"
+        },
+        {
+          "label": "function buildNotEnoughMoneyUserErrorValues",
+          "sha256": "5d0ca82b9009096d8aa170e463ce3c62da03950962bd83520e0a3876708e1b7a"
+        },
+        {
+          "label": "function normalizePlex",
+          "sha256": "fcc73d709d6bff33460ccb922768763b1c72ae01225e9f6af85e6d2a8168ba25"
+        },
+        {
+          "label": "function normalizePlexDelta",
+          "sha256": "6b19a8aaea3a711427b875bef2018063feaa0614e24357857e6df1bb00d43dad"
+        },
+        {
+          "label": "function resolveLedgerReason",
+          "sha256": "a05261f078076975fce3cde0f84ef7d106163efdf52f2d6c19e63f262dbeabae"
+        },
+        {
+          "label": "function getCharacterWallet",
+          "sha256": "19137a1f6a28c5ea9f499ab96dd05e84d5cae49a05e6d9a735a6435559ce5ec0"
+        },
+        {
+          "label": "function getCharacterWalletJournal",
+          "sha256": "e9adfa5deefd282d161aa946814bdffe90b2f9b4c0f7bb65f825e9714f5cc945"
+        },
+        {
+          "label": "function appendLimitedRecordEntry",
+          "sha256": "8cd1d73b02758f8e275fbc80a58b11305535f3deb2c92be366c726f04003b25b"
+        },
+        {
+          "label": "function appendWalletJournalEntry",
+          "sha256": "31112b7e840c7e9d7d806a6408d3cfd6d6000b06665a1cd720f45efa49884066"
+        },
+        {
+          "label": "function normalizeFileTimeString",
+          "sha256": "d337ab18a926c0673599ab44747fa2b885812e10a1c7c20cb473b2653169312c"
+        },
+        {
+          "label": "function normalizeMarketTransactionEntry",
+          "sha256": "ebf327cdbc2ada6ad5e5b55d48ac50e1439a8a92ab6c7cd1577099ae94da0a2b"
+        },
+        {
+          "label": "function getCharacterMarketTransactions",
+          "sha256": "a880a994c1cf50f77ba4ae4229947e1669e26f3ff4e4ef59539d8060c34c0c9d"
+        },
+        {
+          "label": "function applyAppendCharacterMarketTransaction",
+          "sha256": "395b7aea6cde5a1b4f98b13ddb1fbbb68b01e0e4245713a4bf81ac341e075d04"
+        },
+        {
+          "label": "function applyCharacterWalletProjection",
+          "sha256": "2bf042e8d8e5b86c7807626c4b3d54ecc5281639129bcf05ac128a0cbb2f3411"
+        },
+        {
+          "label": "function appendCharacterMarketTransaction",
+          "sha256": "e1b71258eaeec7f13beace3826da86e9d19e0a9e08e2e40e2e38f0dfd95dd792"
+        },
+        {
+          "label": "function appendCharacterMarketTransactionAsync",
+          "sha256": "f6797677418b9d4fe29aade90e8457d7a7d1be1c3282902593c790833807e5b7"
+        },
+        {
+          "label": "function normalizeTransactionDateParts",
+          "sha256": "8c7e3eeb602e450d956c6338d0d1996739c1a41ebc3263622422d257789f60f0"
+        },
+        {
+          "label": "function isEntryWithinLast30Days",
+          "sha256": "7844bdf04e3bbcc71ff45833e591fd0a64548f9cd72f4be6cc70048f3ee840a1"
+        },
+        {
+          "label": "function getCharacterWalletTransactions",
+          "sha256": "9201434198ae30489c8daf00c8c1a6dc0b2dd9eb198f3faa9b44b6bb7935a899"
+        },
+        {
+          "label": "function syncWalletToSession",
+          "sha256": "2a111c9b9e457ce352ee219924eaf33715f269043990beff1511f770ea9a96be"
+        },
+        {
+          "label": "function emitAccountChangeToSession",
+          "sha256": "4c9c141635ec1f135bc616938d449dedc39c93a36e8aef1fdee20101fdec1e42"
+        },
+        {
+          "label": "function notifyCharacterWalletChange",
+          "sha256": "4da4ab219d1cb26bd251f7fb87ba6042c45bebbb603cec35eaa11a82d969d7b5"
+        },
+        {
+          "label": "function notifyCharacterPlexBalanceChange",
+          "sha256": "0b20af3e4cc34403224f58a5f2ccd470b0f38f44fbb8284723c5156ebf54e999"
+        },
+        {
+          "label": "function resolveAnnouncedCharacterWallet",
+          "sha256": "e45ecb94769366390b485ab6f610da6de0c9e5431ef922da7a0f3192b399ede4"
+        },
+        {
+          "label": "function announceCharacterIskResult",
+          "sha256": "0c07167747e6dce3e49eaa16b2ecb821671afb0f20b41bdad5e89f77c6940669"
+        },
+        {
+          "label": "function announceCharacterPlexResult",
+          "sha256": "b83d157b62e27a6e9cd6459ffdad015cb9fc8676d60682c9d6c60ac5cbb6e35a"
+        },
+        {
+          "label": "function applySetCharacterBalance",
+          "sha256": "6523d5c765256847e53a574e71134e182efffc3f6311bb93f3cc8e95124a8a8f"
+        },
+        {
+          "label": "function setCharacterBalance",
+          "sha256": "34c8d5a3114cb1582ce38dc36cc9eea1b0bcfd595e68d5b587c1646f88656d50"
+        },
+        {
+          "label": "function setCharacterBalanceAsync",
+          "sha256": "1ccac0f51fd6793ca5fb3c056e7d73d436a7d2999c18aa38de4a070afd66c07d"
+        },
+        {
+          "label": "function applyAdjustCharacterBalance",
+          "sha256": "6b9c529545f93bc42ce5f6fa25e1cd10ec15616845e6a0d98dad7bb6eca81b50"
+        },
+        {
+          "label": "function adjustCharacterBalance",
+          "sha256": "43aa0ec1dab4b04e9677eaafaa1b8a019068a34e5e4f7adb621e486245d4cbcc"
+        },
+        {
+          "label": "function adjustCharacterBalanceAsync",
+          "sha256": "a345f30149051a717745faf0b079179088532bde4a54a6713ef5fb629ca825f0"
+        },
+        {
+          "label": "function applyTransferCharacterBalance",
+          "sha256": "a7cd11675048686288f02bffd091dc412546e0d2ab2ca088a05df15742615a80"
+        },
+        {
+          "label": "function transferCharacterBalance",
+          "sha256": "635bd2bc4d94cb6602b94f39ffb857db1183cc52eb0cd71f02517fa6c0e93ad7"
+        },
+        {
+          "label": "function transferCharacterBalanceAsync",
+          "sha256": "cbab7921c50d076a72a8421be4fa016fc48e731147c5b4bfa3559f047c49a911"
+        },
+        {
+          "label": "function applySetCharacterPlexBalance",
+          "sha256": "cfa9745d985a5432de3efb6a3bc9aa868c745d0bb0a93687ab9e9f956cedf5a7"
+        },
+        {
+          "label": "function setCharacterPlexBalance",
+          "sha256": "a59c32b7d6afb61a673a0301d76552c1a639b9a216eb0ec027809ca4f09a4e63"
+        },
+        {
+          "label": "function setCharacterPlexBalanceAsync",
+          "sha256": "770ebc82d045ddd6c19623122ae12272c8acc576c39ac5ff5b48c465ee62904c"
+        },
+        {
+          "label": "function applyAdjustCharacterPlexBalance",
+          "sha256": "02988f6e0d28594396a6958b3fff113185071b038eb3b16c2a2fea93872075cf"
+        },
+        {
+          "label": "function adjustCharacterPlexBalance",
+          "sha256": "c0c8f37d523d64e2724028751d982d74c868af7f953609f23efbb47b583f8eb7"
+        },
+        {
+          "label": "function adjustCharacterPlexBalanceAsync",
+          "sha256": "7296209f05358dce818d310be9af6af2ed0344ed352407e46a2faadbb16f67d3"
+        },
+        {
+          "label": "function lowerCharacterBalancesToWalletLimitAsync",
+          "sha256": "7d89c8523e0e38c6e5e5613ad5500289b0659ade9d4ffdfaba4ecd5255f70250"
+        },
+        {
+          "label": "statement 69",
+          "sha256": "43fffb3724f1fdd0979896a5be41bbf0f5a892af2389bf882bc026798798a020"
+        },
+        {
+          "label": "module.exports",
+          "sha256": "8ce42df4c03b356c48491c10530aa95722369eb6bb8405dccc674db5273215a7"
+        }
+      ],
+      "identifiers": [
+        "ACCOUNT_KEY",
+        "ACCOUNT_KEY_NAME",
+        "ADMIN_ADJUSTMENT",
+        "AGENT_MISSION_REWARD",
+        "AGENT_MISSION_TIME_BONUS_REWARD",
+        "ALLIANCE_MAINTENANCE_FEE",
+        "ALLIANCE_REGISTRATION_FEE",
+        "ASSET_SAFETY_TAX",
+        "AURUM",
+        "Array",
+        "BOUNTY",
+        "BROKERS_FEE",
+        "CAREER_PROGRAM_PAYOUT",
+        "CASH",
+        "CCP",
+        "CHARACTER_ADJUST_ISK",
+        "CHARACTER_ADJUST_PLEX",
+        "CHARACTER_APPEND_MARKET_TRANSACTION",
+        "CHARACTER_SET_ISK",
+        "CHARACTER_SET_PLEX",
+        "CHARACTER_TRANSFER_ISK",
+        "CONTRABAND_FINE",
+        "CONTRACT_BROKERS_FEE",
+        "CONTRACT_BROKERS_FEE_CORP",
+        "CORPORATE_REWARD_PAYOUT",
+        "CORPORATION_REGISTRATION_FEE",
+        "CORPORATION_TAX_AGENT_BONUS_REWARDS",
+        "CORPORATION_TAX_AGENT_REWARDS",
+        "CORPORATION_TAX_NPC_BOUNTIES",
+        "DATACORE_FEE",
+        "DEFAULT_WALLET",
+        "Date",
+        "ESS_MAIN_BANK_AUTOPAYMENT",
+        "EVEJS_WALLET_AUTHORITY_OWNER",
+        "GM_CASH_TRANSFER",
+        "INSURANCE",
+        "ISK",
+        "JOURNAL_CURRENCY",
+        "JOURNAL_ENTRY_TYPE",
+        "JSON",
+        "JUMP_CLONE_ACTIVATION",
+        "JUMP_CLONE_INSTALLATION",
+        "MARKET_ESCROW",
+        "MARKET_PROVIDER_TAX",
+        "MARKET_TRANSACTION",
+        "MAX_JOURNAL_ENTRIES",
+        "MAX_MARKET_TRANSACTION_ENTRIES",
+        "MAX_WALLET_BALANCE",
+        "MAX_WALLET_OPERATION_RECEIPTS",
+        "Math",
+        "NPC_BOUNTY_PRIZE",
+        "NPC_BOUNTY_PRIZES",
+        "Number",
+        "OFFICE_RENTAL_FEE",
+        "Object",
+        "PLANETARY_CONSTRUCTION",
+        "PLANETARY_EXPORT_TAX",
+        "PLANETARY_IMPORT_TAX",
+        "PLAYER_DONATION",
+        "PLAYER_TRADING",
+        "PLEX_LOG_CATEGORY",
+        "RELEASE_OF_IMPOUNDED_PROPERTY",
+        "SKILL_PURCHASE",
+        "STRUCTURE_GATE_JUMP",
+        "String",
+        "TRANSACTION_TAX",
+        "WALLET_COMMAND_TYPE",
+        "WAR_FEE",
+        "__dirname",
+        "_applyAdjustCharacterBalance",
+        "abs",
+        "accountID",
+        "accountKey",
+        "accountKeyName",
+        "adjustCharacterBalance",
+        "adjustCharacterBalanceAsync",
+        "adjustCharacterPlexBalance",
+        "adjustCharacterPlexBalanceAsync",
+        "allowLegacyCareerJournalReceipt",
+        "amount",
+        "announceCharacterIskResult",
+        "announceCharacterPlexResult",
+        "appendCharacterMarketTransaction",
+        "appendCharacterMarketTransactionAsync",
+        "appendCharacterPlexTransaction",
+        "appendLimitedRecordEntry",
+        "appendWalletJournalEntry",
+        "appendWalletOperationReceipt",
+        "applyAdjustCharacterBalance",
+        "applyAdjustCharacterPlexBalance",
+        "applyAppendCharacterMarketTransaction",
+        "applyCharacterWalletProjection",
+        "applySetCharacterBalance",
+        "applySetCharacterPlexBalance",
+        "applyTransferCharacterBalance",
+        "aurBalance",
+        "balance",
+        "balanceChange",
+        "balanceInCents",
+        "buildMarshalRealMoney",
+        "buildNotEnoughMoneyUserErrorValues",
+        "buildPlexAdjustmentFingerprint",
+        "buildWalletAdjustmentFingerprint",
+        "buyerAccountID",
+        "buyerID",
+        "call",
+        "campaignWalletReceipts",
+        "candidate",
+        "capped",
+        "categoryMessageID",
+        "charId",
+        "characterID",
+        "characterIDs",
+        "characterState",
+        "checked",
+        "clientID",
+        "cloneValue",
+        "committed",
+        "committedWallet",
+        "compatibleCareerReceipt",
+        "contractWalletReceipts",
+        "creditResult",
+        "currency",
+        "currentBalance",
+        "currentRecord",
+        "currentWallet",
+        "data",
+        "database",
+        "date",
+        "dateParts",
+        "debitResult",
+        "delta",
+        "deltaInCents",
+        "description",
+        "discoveryWalletReceipts",
+        "duplicate",
+        "emitAccountChangeToSession",
+        "entry",
+        "entryDate",
+        "entryTypeID",
+        "env",
+        "error",
+        "errorMsg",
+        "executeWalletCommand",
+        "executeWalletCommandAsync",
+        "exports",
+        "failed",
+        "fallback",
+        "fieldName",
+        "fileTimeStringToDate",
+        "filter",
+        "find",
+        "findWalletOperationReceipt",
+        "fingerprint",
+        "fingerprintMismatch",
+        "flushTableSync",
+        "freelanceWalletReceipts",
+        "from",
+        "fromCharId",
+        "gateway",
+        "getCharacterBalanceProjection",
+        "getCharacterMarketTransactions",
+        "getCharacterProjection",
+        "getCharacterRecord",
+        "getCharacterState",
+        "getCharacterWallet",
+        "getCharacterWalletJournal",
+        "getCharacterWalletTransactions",
+        "getFileTimeNowString",
+        "getFullYear",
+        "getMonth",
+        "getPublicGateway",
+        "getSessions",
+        "getTime",
+        "getTransactionID",
+        "getUTCFullYear",
+        "getUTCMonth",
+        "hasMonthFilter",
+        "hasOwnProperty",
+        "idempotencyKey",
+        "idempotencyReceipt",
+        "inMonth",
+        "includes",
+        "incursionWalletReceipts",
+        "isArray",
+        "isEntryWithinLast30Days",
+        "isFinite",
+        "isNaN",
+        "isSafeInteger",
+        "isWalletAuthorityProcessEnabled",
+        "join",
+        "journalEntry",
+        "journalRefID",
+        "journal_ref_id",
+        "key",
+        "keys",
+        "left",
+        "length",
+        "listCharacterIDs",
+        "locationID",
+        "logResult",
+        "lowerCharacterBalancesToWalletLimitAsync",
+        "lowered",
+        "map",
+        "marketTransactions",
+        "max",
+        "maxEntries",
+        "message",
+        "metadata",
+        "min",
+        "module",
+        "month",
+        "nextBalance",
+        "nextEntries",
+        "nodeGraphWalletReceipts",
+        "normalizeFileTimeString",
+        "normalizeMarketTransactionEntry",
+        "normalizeMoney",
+        "normalizePlex",
+        "normalizePlexDelta",
+        "normalizeTransactionDateParts",
+        "normalizeWalletIdempotencyKey",
+        "normalizedAmount",
+        "normalizedBalance",
+        "normalizedEntry",
+        "normalizedOptions",
+        "notifyCharacterPlexBalanceChange",
+        "notifyCharacterWalletChange",
+        "now",
+        "numeric",
+        "observatoryFlashpointWalletReceipts",
+        "options",
+        "ownerID",
+        "ownerID1",
+        "ownerID2",
+        "parse",
+        "path",
+        "plexBalance",
+        "plexTransaction",
+        "previousBalance",
+        "price",
+        "process",
+        "projected",
+        "prototype",
+        "publicGatewayNotices",
+        "publishPlexBalanceChangedNotice",
+        "push",
+        "quantity",
+        "reason",
+        "receipt",
+        "receiptResult",
+        "receipts",
+        "record",
+        "recordTransaction",
+        "referenceID",
+        "registerWalletCommandHandlers",
+        "requestedBalance",
+        "require",
+        "requireExactCredit",
+        "requireSufficientFunds",
+        "requiredAmount",
+        "resolveAnnouncedCharacterWallet",
+        "resolveLedgerReason",
+        "result",
+        "right",
+        "round",
+        "sellerAccountID",
+        "sellerID",
+        "sendNotification",
+        "session",
+        "sessionRegistry",
+        "sessions",
+        "setCharacterBalance",
+        "setCharacterBalanceAsync",
+        "setCharacterPlexBalance",
+        "setCharacterPlexBalanceAsync",
+        "slice",
+        "sort",
+        "sortValue",
+        "source",
+        "sourceWallet",
+        "startsWith",
+        "stationID",
+        "stringify",
+        "success",
+        "summary",
+        "summaryMessageID",
+        "summaryText",
+        "syncWalletToSession",
+        "targetWallet",
+        "thirtyDaysAgo",
+        "to",
+        "toCharId",
+        "toLocaleString",
+        "toString",
+        "transaction",
+        "transactionDate",
+        "transactionID",
+        "transferCharacterBalance",
+        "transferCharacterBalanceAsync",
+        "trim",
+        "trunc",
+        "type",
+        "typeID",
+        "undefined",
+        "unshift",
+        "updateCharacterRecord",
+        "updatedWallet",
+        "userid",
+        "value",
+        "valueOf",
+        "walkCloneValue",
+        "wallet",
+        "walletAuthorityProjection",
+        "walletJournal",
+        "walletOperationReceipts",
+        "writeResult",
+        "year"
+      ],
+      "exports": [
+        "ACCOUNT_KEY",
+        "ACCOUNT_KEY_NAME",
+        "JOURNAL_ENTRY_TYPE",
+        "JOURNAL_CURRENCY",
+        "buildMarshalRealMoney",
+        "lowerCharacterBalancesToWalletLimitAsync",
+        "buildNotEnoughMoneyUserErrorValues",
+        "applyCharacterWalletProjection",
+        "getCharacterWallet",
+        "getCharacterWalletJournal",
+        "getCharacterWalletTransactions",
+        "getCharacterMarketTransactions",
+        "appendCharacterMarketTransaction",
+        "appendCharacterMarketTransactionAsync",
+        "syncWalletToSession",
+        "emitAccountChangeToSession",
+        "notifyCharacterWalletChange",
+        "notifyCharacterPlexBalanceChange",
+        "resolveAnnouncedCharacterWallet",
+        "setCharacterBalance",
+        "setCharacterBalanceAsync",
+        "adjustCharacterBalance",
+        "adjustCharacterBalanceAsync",
+        "setCharacterPlexBalance",
+        "setCharacterPlexBalanceAsync",
+        "adjustCharacterPlexBalance",
+        "adjustCharacterPlexBalanceAsync",
+        "transferCharacterBalance",
+        "transferCharacterBalanceAsync",
+        "_applyAdjustCharacterBalance"
+      ]
+    },
+    "03b655a60271b653f746b104f78bb23c4a3a29f5b213e9794b45455e9ae19dfd": {
+      "nodes": [
+        {
+          "label": "statement 0",
+          "sha256": "cdc130f07f7cc01d7cf0ee3866fbb6b755851c59ac293ca490fa763a78f3b4bf"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "aa3d51a4e179697b2c4294d58f4c620a85978af9ae61bd6e7a60f10ccaaf7c21"
+        },
+        {
+          "label": "binding path",
+          "sha256": "69fc814f77edbd9fdc60c30f8fa37917c4e4d18893207868dc4b0da66e01609c"
+        },
+        {
+          "label": "binding sessionRegistry",
+          "sha256": "6298ddf10daf46b26f9bbf517a166ab450c280c84ab14347ba2a7fc1a2e17b77"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "fe33943dd50e2942305a1e34390f4670f767fe6ed07d39d9bd24addd79d66fd1"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "aa0fcd93dc08fa6e9468fa649deaae2f34fb4cecbe4e364b10f932e815e63d6a"
+        },
+        {
+          "label": "binding walletAuthorityProjection",
+          "sha256": "f5ad30373fc274eb49f70361edce164ad852521a5621f46a77b0cc76a6c6dbee"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "4fd04784b6e9b74e4fa7673eff8a94fb75fc5f3df2a5749228bf16da7ab98b4e"
+        },
+        {
+          "label": "binding publicGatewayNotices",
+          "sha256": "fbb7b6df1c748c9d0811ddd4a9f143d79af4a0dd4fbd7e44bc9fb83a99e6ef52"
+        },
+        {
+          "label": "binding ACCOUNT_KEY",
+          "sha256": "1c372739f58ecd61ae4eda8c3c206a7b2bb3b791d71132dc055f4a99e0685074"
+        },
+        {
+          "label": "binding ACCOUNT_KEY_NAME",
+          "sha256": "49f4f803d0e6f23b1eec1864cc496bfc0f39b617d0b91d091b9d6b7301549e12"
+        },
+        {
+          "label": "binding JOURNAL_ENTRY_TYPE",
+          "sha256": "c2c55dd3b3f812e9a56bbcd0a474bb83cb7fa854c6ccdbd45b77094746c1329f"
+        },
+        {
+          "label": "statement 12",
+          "sha256": "8def15b7053496fac37a2b4730bcdb3fb1631e5f21b26b719c65b98dc0474151"
+        },
+        {
+          "label": "binding JOURNAL_CURRENCY",
+          "sha256": "eee18ac0270e5b2da5eb923ef930b2eede87b419098288cd11c3fedea1d42e36"
+        },
+        {
+          "label": "binding DEFAULT_WALLET",
+          "sha256": "48876257dcb3c2fac5e260d865ec4d6ee79fd15869c12ed5e73e3d99f0938c5c"
+        },
+        {
+          "label": "binding MAX_JOURNAL_ENTRIES",
+          "sha256": "82c3f688a4a2b08385951934dd816871e0429d2f3ec3974d98b47bbc446e9342"
+        },
+        {
+          "label": "binding MAX_MARKET_TRANSACTION_ENTRIES",
+          "sha256": "4467d8b2a88ea4640fe87ac6b21f73f36c5e52af5ca5789c8223f688112b5540"
+        },
+        {
+          "label": "binding MAX_WALLET_OPERATION_RECEIPTS",
+          "sha256": "05ccb7b83fd5fd9d77cc7c8fd00f95b97548b2a76f8c4103fe8ef90a86d5687a"
+        },
+        {
+          "label": "function getCharacterState",
+          "sha256": "71df0d333fd57cd67e773e81e73cb11ebbd8c948497f0b16a541d12be58a4b2b"
+        },
+        {
+          "label": "function publishPlexBalanceChangedNotice",
+          "sha256": "2956e3dae6719e421b199c72dc16151e05af640563705203808fb38d30fc6605"
+        },
+        {
+          "label": "function cloneValue",
+          "sha256": "a8e6cf20ab2cdc09122e4bb188f954a66f855e1af26d71b9409449c044c3d899"
+        },
+        {
+          "label": "function normalizeWalletIdempotencyKey",
+          "sha256": "bb2b40e54573f1ac6654b0843c4fb7c965526cc03818ce6f57665d7e2800cadc"
+        },
+        {
+          "label": "function buildWalletAdjustmentFingerprint",
+          "sha256": "b466b04477195e3dbb427c4fea3be3183f132e0b74e99391a99b87f41c0c0512"
+        },
+        {
+          "label": "function buildPlexAdjustmentFingerprint",
+          "sha256": "df294ee8477c2062558354ad4d4afb00d0369f9d85aeba9d0f46d635d8a4748d"
+        },
+        {
+          "label": "function findWalletOperationReceipt",
+          "sha256": "ce02afebb1d83bc612a200c7cfb8df8b59dc27498366bd0012921638cdf9fb15"
+        },
+        {
+          "label": "function appendWalletOperationReceipt",
+          "sha256": "8bbeefc6a84a083ae6f6991dbcaad96255202b4be528b329ca359c0919cd17b3"
+        },
+        {
+          "label": "function normalizeMoney",
+          "sha256": "a38cdeb0db06a883705b2d41ba1a7bc408f63e4e42a8cb0eda6870b1fd2ad5f3"
+        },
+        {
+          "label": "function buildMarshalRealMoney",
+          "sha256": "77a15c3b873c38c999880d5d23e963e7b97940cd9e1350aefaac5c77c6f75beb"
+        },
+        {
+          "label": "function buildNotEnoughMoneyUserErrorValues",
+          "sha256": "5d0ca82b9009096d8aa170e463ce3c62da03950962bd83520e0a3876708e1b7a"
+        },
+        {
+          "label": "function normalizePlex",
+          "sha256": "fcc73d709d6bff33460ccb922768763b1c72ae01225e9f6af85e6d2a8168ba25"
+        },
+        {
+          "label": "function normalizePlexDelta",
+          "sha256": "6b19a8aaea3a711427b875bef2018063feaa0614e24357857e6df1bb00d43dad"
+        },
+        {
+          "label": "function resolveLedgerReason",
+          "sha256": "a05261f078076975fce3cde0f84ef7d106163efdf52f2d6c19e63f262dbeabae"
+        },
+        {
+          "label": "function getCharacterWallet",
+          "sha256": "19137a1f6a28c5ea9f499ab96dd05e84d5cae49a05e6d9a735a6435559ce5ec0"
+        },
+        {
+          "label": "function getCharacterWalletJournal",
+          "sha256": "e9adfa5deefd282d161aa946814bdffe90b2f9b4c0f7bb65f825e9714f5cc945"
+        },
+        {
+          "label": "function appendLimitedRecordEntry",
+          "sha256": "8cd1d73b02758f8e275fbc80a58b11305535f3deb2c92be366c726f04003b25b"
+        },
+        {
+          "label": "function appendWalletJournalEntry",
+          "sha256": "31112b7e840c7e9d7d806a6408d3cfd6d6000b06665a1cd720f45efa49884066"
+        },
+        {
+          "label": "function normalizeFileTimeString",
+          "sha256": "d337ab18a926c0673599ab44747fa2b885812e10a1c7c20cb473b2653169312c"
+        },
+        {
+          "label": "function normalizeMarketTransactionEntry",
+          "sha256": "ebf327cdbc2ada6ad5e5b55d48ac50e1439a8a92ab6c7cd1577099ae94da0a2b"
+        },
+        {
+          "label": "function getCharacterMarketTransactions",
+          "sha256": "a880a994c1cf50f77ba4ae4229947e1669e26f3ff4e4ef59539d8060c34c0c9d"
+        },
+        {
+          "label": "function applyAppendCharacterMarketTransaction",
+          "sha256": "395b7aea6cde5a1b4f98b13ddb1fbbb68b01e0e4245713a4bf81ac341e075d04"
+        },
+        {
+          "label": "function applyCharacterWalletProjection",
+          "sha256": "2bf042e8d8e5b86c7807626c4b3d54ecc5281639129bcf05ac128a0cbb2f3411"
+        },
+        {
+          "label": "function appendCharacterMarketTransaction",
+          "sha256": "e1b71258eaeec7f13beace3826da86e9d19e0a9e08e2e40e2e38f0dfd95dd792"
+        },
+        {
+          "label": "function appendCharacterMarketTransactionAsync",
+          "sha256": "f6797677418b9d4fe29aade90e8457d7a7d1be1c3282902593c790833807e5b7"
+        },
+        {
+          "label": "function normalizeTransactionDateParts",
+          "sha256": "8c7e3eeb602e450d956c6338d0d1996739c1a41ebc3263622422d257789f60f0"
+        },
+        {
+          "label": "function isEntryWithinLast30Days",
+          "sha256": "7844bdf04e3bbcc71ff45833e591fd0a64548f9cd72f4be6cc70048f3ee840a1"
+        },
+        {
+          "label": "function getCharacterWalletTransactions",
+          "sha256": "9201434198ae30489c8daf00c8c1a6dc0b2dd9eb198f3faa9b44b6bb7935a899"
+        },
+        {
+          "label": "function syncWalletToSession",
+          "sha256": "2a111c9b9e457ce352ee219924eaf33715f269043990beff1511f770ea9a96be"
+        },
+        {
+          "label": "function emitAccountChangeToSession",
+          "sha256": "4c9c141635ec1f135bc616938d449dedc39c93a36e8aef1fdee20101fdec1e42"
+        },
+        {
+          "label": "function notifyCharacterWalletChange",
+          "sha256": "4da4ab219d1cb26bd251f7fb87ba6042c45bebbb603cec35eaa11a82d969d7b5"
+        },
+        {
+          "label": "function notifyCharacterPlexBalanceChange",
+          "sha256": "0b20af3e4cc34403224f58a5f2ccd470b0f38f44fbb8284723c5156ebf54e999"
+        },
+        {
+          "label": "function resolveAnnouncedCharacterWallet",
+          "sha256": "e45ecb94769366390b485ab6f610da6de0c9e5431ef922da7a0f3192b399ede4"
+        },
+        {
+          "label": "function announceCharacterIskResult",
+          "sha256": "0c07167747e6dce3e49eaa16b2ecb821671afb0f20b41bdad5e89f77c6940669"
+        },
+        {
+          "label": "function announceCharacterPlexResult",
+          "sha256": "b83d157b62e27a6e9cd6459ffdad015cb9fc8676d60682c9d6c60ac5cbb6e35a"
+        },
+        {
+          "label": "function applySetCharacterBalance",
+          "sha256": "6523d5c765256847e53a574e71134e182efffc3f6311bb93f3cc8e95124a8a8f"
+        },
+        {
+          "label": "function setCharacterBalance",
+          "sha256": "34c8d5a3114cb1582ce38dc36cc9eea1b0bcfd595e68d5b587c1646f88656d50"
+        },
+        {
+          "label": "function setCharacterBalanceAsync",
+          "sha256": "1ccac0f51fd6793ca5fb3c056e7d73d436a7d2999c18aa38de4a070afd66c07d"
+        },
+        {
+          "label": "function applyAdjustCharacterBalance",
+          "sha256": "96c671a1e19b98d62330ade08113ec8072390ec5733f5a467e91d9ad43eb072a"
+        },
+        {
+          "label": "function adjustCharacterBalance",
+          "sha256": "43aa0ec1dab4b04e9677eaafaa1b8a019068a34e5e4f7adb621e486245d4cbcc"
+        },
+        {
+          "label": "function adjustCharacterBalanceAsync",
+          "sha256": "e3c175e174ba84b65d74635de1582e89572b3acda4c980702f0fb82d72ad3e3e"
+        },
+        {
+          "label": "function applyTransferCharacterBalance",
+          "sha256": "a7cd11675048686288f02bffd091dc412546e0d2ab2ca088a05df15742615a80"
+        },
+        {
+          "label": "function transferCharacterBalance",
+          "sha256": "635bd2bc4d94cb6602b94f39ffb857db1183cc52eb0cd71f02517fa6c0e93ad7"
+        },
+        {
+          "label": "function transferCharacterBalanceAsync",
+          "sha256": "cbab7921c50d076a72a8421be4fa016fc48e731147c5b4bfa3559f047c49a911"
+        },
+        {
+          "label": "function applySetCharacterPlexBalance",
+          "sha256": "cfa9745d985a5432de3efb6a3bc9aa868c745d0bb0a93687ab9e9f956cedf5a7"
+        },
+        {
+          "label": "function setCharacterPlexBalance",
+          "sha256": "a59c32b7d6afb61a673a0301d76552c1a639b9a216eb0ec027809ca4f09a4e63"
+        },
+        {
+          "label": "function setCharacterPlexBalanceAsync",
+          "sha256": "770ebc82d045ddd6c19623122ae12272c8acc576c39ac5ff5b48c465ee62904c"
+        },
+        {
+          "label": "function applyAdjustCharacterPlexBalance",
+          "sha256": "02988f6e0d28594396a6958b3fff113185071b038eb3b16c2a2fea93872075cf"
+        },
+        {
+          "label": "function adjustCharacterPlexBalance",
+          "sha256": "c0c8f37d523d64e2724028751d982d74c868af7f953609f23efbb47b583f8eb7"
+        },
+        {
+          "label": "function adjustCharacterPlexBalanceAsync",
+          "sha256": "7296209f05358dce818d310be9af6af2ed0344ed352407e46a2faadbb16f67d3"
+        },
+        {
+          "label": "function lowerCharacterBalancesToWalletLimitAsync",
+          "sha256": "7d89c8523e0e38c6e5e5613ad5500289b0659ade9d4ffdfaba4ecd5255f70250"
+        },
+        {
+          "label": "statement 69",
+          "sha256": "43fffb3724f1fdd0979896a5be41bbf0f5a892af2389bf882bc026798798a020"
+        },
+        {
+          "label": "module.exports",
+          "sha256": "8ce42df4c03b356c48491c10530aa95722369eb6bb8405dccc674db5273215a7"
+        }
+      ],
+      "identifiers": [
+        "ACCOUNT_KEY",
+        "ACCOUNT_KEY_NAME",
+        "ADMIN_ADJUSTMENT",
+        "AGENT_MISSION_REWARD",
+        "AGENT_MISSION_TIME_BONUS_REWARD",
+        "ALLIANCE_MAINTENANCE_FEE",
+        "ALLIANCE_REGISTRATION_FEE",
+        "ASSET_SAFETY_TAX",
+        "AURUM",
+        "Array",
+        "BOUNTY",
+        "BROKERS_FEE",
+        "CAREER_PROGRAM_PAYOUT",
+        "CASH",
+        "CCP",
+        "CHARACTER_ADJUST_ISK",
+        "CHARACTER_ADJUST_PLEX",
+        "CHARACTER_APPEND_MARKET_TRANSACTION",
+        "CHARACTER_SET_ISK",
+        "CHARACTER_SET_PLEX",
+        "CHARACTER_TRANSFER_ISK",
+        "CONTRABAND_FINE",
+        "CONTRACT_BROKERS_FEE",
+        "CONTRACT_BROKERS_FEE_CORP",
+        "CORPORATE_REWARD_PAYOUT",
+        "CORPORATION_REGISTRATION_FEE",
+        "CORPORATION_TAX_AGENT_BONUS_REWARDS",
+        "CORPORATION_TAX_AGENT_REWARDS",
+        "CORPORATION_TAX_NPC_BOUNTIES",
+        "DATACORE_FEE",
+        "DEFAULT_WALLET",
+        "Date",
+        "ESS_MAIN_BANK_AUTOPAYMENT",
+        "EVEJS_WALLET_AUTHORITY_OWNER",
+        "GM_CASH_TRANSFER",
+        "INSURANCE",
+        "ISK",
+        "JOURNAL_CURRENCY",
+        "JOURNAL_ENTRY_TYPE",
+        "JSON",
+        "JUMP_CLONE_ACTIVATION",
+        "JUMP_CLONE_INSTALLATION",
+        "MARKET_ESCROW",
+        "MARKET_PROVIDER_TAX",
+        "MARKET_SECURITY_TAX",
+        "MARKET_TRANSACTION",
+        "MAX_JOURNAL_ENTRIES",
+        "MAX_MARKET_TRANSACTION_ENTRIES",
+        "MAX_WALLET_BALANCE",
+        "MAX_WALLET_OPERATION_RECEIPTS",
+        "Math",
+        "NPC_BOUNTY_PRIZE",
+        "NPC_BOUNTY_PRIZES",
+        "Number",
+        "OFFICE_RENTAL_FEE",
+        "Object",
+        "PLANETARY_CONSTRUCTION",
+        "PLANETARY_EXPORT_TAX",
+        "PLANETARY_IMPORT_TAX",
+        "PLAYER_DONATION",
+        "PLAYER_TRADING",
+        "PLEX_LOG_CATEGORY",
+        "RELEASE_OF_IMPOUNDED_PROPERTY",
+        "SKILL_PURCHASE",
+        "STRUCTURE_GATE_JUMP",
+        "String",
+        "TRANSACTION_TAX",
+        "WALLET_COMMAND_TYPE",
+        "WAR_FEE",
+        "__dirname",
+        "_applyAdjustCharacterBalance",
+        "abs",
+        "accountID",
+        "accountKey",
+        "accountKeyName",
+        "achievementWalletReceipts",
+        "adjustCharacterBalance",
+        "adjustCharacterBalanceAsync",
+        "adjustCharacterPlexBalance",
+        "adjustCharacterPlexBalanceAsync",
+        "allowLegacyCareerJournalReceipt",
+        "amount",
+        "announceCharacterIskResult",
+        "announceCharacterPlexResult",
+        "appendCharacterMarketTransaction",
+        "appendCharacterMarketTransactionAsync",
+        "appendCharacterPlexTransaction",
+        "appendLimitedRecordEntry",
+        "appendWalletJournalEntry",
+        "appendWalletOperationReceipt",
+        "applyAdjustCharacterBalance",
+        "applyAdjustCharacterPlexBalance",
+        "applyAppendCharacterMarketTransaction",
+        "applyCharacterWalletProjection",
+        "applySetCharacterBalance",
+        "applySetCharacterPlexBalance",
+        "applyTransferCharacterBalance",
+        "aurBalance",
+        "balance",
+        "balanceChange",
+        "balanceInCents",
+        "buildMarshalRealMoney",
+        "buildNotEnoughMoneyUserErrorValues",
+        "buildPlexAdjustmentFingerprint",
+        "buildWalletAdjustmentFingerprint",
+        "buyerAccountID",
+        "buyerID",
+        "call",
+        "campaignWalletReceipts",
+        "candidate",
+        "capped",
+        "categoryMessageID",
+        "charId",
+        "characterID",
+        "characterIDs",
+        "characterState",
+        "checked",
+        "clientID",
+        "cloneValue",
+        "committed",
+        "committedWallet",
+        "compatibleCareerReceipt",
+        "contractWalletReceipts",
+        "creditResult",
+        "currency",
+        "currentBalance",
+        "currentRecord",
+        "currentWallet",
+        "data",
+        "database",
+        "date",
+        "dateParts",
+        "debitResult",
+        "delta",
+        "deltaInCents",
+        "description",
+        "discoveryWalletReceipts",
+        "duplicate",
+        "emitAccountChangeToSession",
+        "entry",
+        "entryDate",
+        "entryTypeID",
+        "env",
+        "error",
+        "errorMsg",
+        "executeWalletCommand",
+        "executeWalletCommandAsync",
+        "exports",
+        "failed",
+        "fallback",
+        "fieldName",
+        "fileTimeStringToDate",
+        "filter",
+        "find",
+        "findWalletOperationReceipt",
+        "fingerprint",
+        "fingerprintMismatch",
+        "flushTableSync",
+        "freelanceWalletReceipts",
+        "from",
+        "fromCharId",
+        "gateway",
+        "getCharacterBalanceProjection",
+        "getCharacterMarketTransactions",
+        "getCharacterProjection",
+        "getCharacterRecord",
+        "getCharacterState",
+        "getCharacterWallet",
+        "getCharacterWalletJournal",
+        "getCharacterWalletTransactions",
+        "getFileTimeNowString",
+        "getFullYear",
+        "getMonth",
+        "getPublicGateway",
+        "getSessions",
+        "getTime",
+        "getTransactionID",
+        "getUTCFullYear",
+        "getUTCMonth",
+        "hasMonthFilter",
+        "hasOwnProperty",
+        "idempotencyKey",
+        "idempotencyReceipt",
+        "inMonth",
+        "includes",
+        "incursionWalletReceipts",
+        "isArray",
+        "isEntryWithinLast30Days",
+        "isFinite",
+        "isNaN",
+        "isSafeInteger",
+        "isWalletAuthorityProcessEnabled",
+        "join",
+        "journalEntry",
+        "journalRefID",
+        "journal_ref_id",
+        "key",
+        "keys",
+        "left",
+        "length",
+        "listCharacterIDs",
+        "locationID",
+        "logResult",
+        "lowerCharacterBalancesToWalletLimitAsync",
+        "lowered",
+        "map",
+        "marketTransactions",
+        "max",
+        "maxEntries",
+        "message",
+        "metadata",
+        "min",
+        "module",
+        "month",
+        "nextBalance",
+        "nextEntries",
+        "nodeGraphWalletReceipts",
+        "normalizeFileTimeString",
+        "normalizeMarketTransactionEntry",
+        "normalizeMoney",
+        "normalizePlex",
+        "normalizePlexDelta",
+        "normalizeTransactionDateParts",
+        "normalizeWalletIdempotencyKey",
+        "normalizedAmount",
+        "normalizedBalance",
+        "normalizedEntry",
+        "normalizedOptions",
+        "notifyCharacterPlexBalanceChange",
+        "notifyCharacterWalletChange",
+        "now",
+        "numeric",
+        "observatoryFlashpointWalletReceipts",
+        "options",
+        "ownerID",
+        "ownerID1",
+        "ownerID2",
+        "parse",
+        "path",
+        "plexBalance",
+        "plexTransaction",
+        "previousBalance",
+        "price",
+        "process",
+        "projected",
+        "prototype",
+        "publicGatewayNotices",
+        "publishPlexBalanceChangedNotice",
+        "push",
+        "quantity",
+        "reason",
+        "receipt",
+        "receiptResult",
+        "receipts",
+        "record",
+        "recordTransaction",
+        "referenceID",
+        "registerWalletCommandHandlers",
+        "requestedBalance",
+        "require",
+        "requireExactCredit",
+        "requireSufficientFunds",
+        "requiredAmount",
+        "resolveAnnouncedCharacterWallet",
+        "resolveLedgerReason",
+        "result",
+        "right",
+        "round",
+        "sellerAccountID",
+        "sellerID",
+        "sendNotification",
+        "session",
+        "sessionRegistry",
+        "sessions",
+        "setCharacterBalance",
+        "setCharacterBalanceAsync",
+        "setCharacterPlexBalance",
+        "setCharacterPlexBalanceAsync",
+        "slice",
+        "sort",
+        "sortValue",
+        "source",
+        "sourceWallet",
+        "startsWith",
+        "stationID",
+        "stringify",
+        "success",
+        "summary",
+        "summaryMessageID",
+        "summaryText",
+        "syncWalletToSession",
+        "targetWallet",
+        "thirtyDaysAgo",
+        "to",
+        "toCharId",
+        "toLocaleString",
+        "toString",
+        "transaction",
+        "transactionDate",
+        "transactionID",
+        "transferCharacterBalance",
+        "transferCharacterBalanceAsync",
+        "trim",
+        "trunc",
+        "type",
+        "typeID",
+        "undefined",
+        "unshift",
+        "updateCharacterRecord",
+        "updatedWallet",
+        "userid",
+        "value",
+        "valueOf",
+        "walkCloneValue",
+        "wallet",
+        "walletAuthorityProjection",
+        "walletJournal",
+        "walletOperationReceipts",
+        "writeResult",
+        "year"
+      ],
+      "exports": [
+        "ACCOUNT_KEY",
+        "ACCOUNT_KEY_NAME",
+        "JOURNAL_ENTRY_TYPE",
+        "JOURNAL_CURRENCY",
+        "buildMarshalRealMoney",
+        "lowerCharacterBalancesToWalletLimitAsync",
+        "buildNotEnoughMoneyUserErrorValues",
+        "applyCharacterWalletProjection",
+        "getCharacterWallet",
+        "getCharacterWalletJournal",
+        "getCharacterWalletTransactions",
+        "getCharacterMarketTransactions",
+        "appendCharacterMarketTransaction",
+        "appendCharacterMarketTransactionAsync",
+        "syncWalletToSession",
+        "emitAccountChangeToSession",
+        "notifyCharacterWalletChange",
+        "notifyCharacterPlexBalanceChange",
+        "resolveAnnouncedCharacterWallet",
+        "setCharacterBalance",
+        "setCharacterBalanceAsync",
+        "adjustCharacterBalance",
+        "adjustCharacterBalanceAsync",
+        "setCharacterPlexBalance",
+        "setCharacterPlexBalanceAsync",
+        "adjustCharacterPlexBalance",
+        "adjustCharacterPlexBalanceAsync",
+        "transferCharacterBalance",
+        "transferCharacterBalanceAsync",
+        "_applyAdjustCharacterBalance"
+      ]
+    },
+    "fa33f6865c7af4544a29ce096d08724b6536dee16cafd677430736fac5a6e26e": {
+      "nodes": [
+        {
+          "label": "statement 0",
+          "sha256": "cdc130f07f7cc01d7cf0ee3866fbb6b755851c59ac293ca490fa763a78f3b4bf"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "aa3d51a4e179697b2c4294d58f4c620a85978af9ae61bd6e7a60f10ccaaf7c21"
+        },
+        {
+          "label": "binding path",
+          "sha256": "69fc814f77edbd9fdc60c30f8fa37917c4e4d18893207868dc4b0da66e01609c"
+        },
+        {
+          "label": "binding sessionRegistry",
+          "sha256": "6298ddf10daf46b26f9bbf517a166ab450c280c84ab14347ba2a7fc1a2e17b77"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "fe33943dd50e2942305a1e34390f4670f767fe6ed07d39d9bd24addd79d66fd1"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "aa0fcd93dc08fa6e9468fa649deaae2f34fb4cecbe4e364b10f932e815e63d6a"
+        },
+        {
+          "label": "binding walletAuthorityProjection",
+          "sha256": "f5ad30373fc274eb49f70361edce164ad852521a5621f46a77b0cc76a6c6dbee"
+        },
+        {
+          "label": "binding ObjectPattern",
+          "sha256": "4fd04784b6e9b74e4fa7673eff8a94fb75fc5f3df2a5749228bf16da7ab98b4e"
+        },
+        {
+          "label": "binding publicGatewayNotices",
+          "sha256": "fbb7b6df1c748c9d0811ddd4a9f143d79af4a0dd4fbd7e44bc9fb83a99e6ef52"
+        },
+        {
+          "label": "binding ACCOUNT_KEY",
+          "sha256": "1c372739f58ecd61ae4eda8c3c206a7b2bb3b791d71132dc055f4a99e0685074"
+        },
+        {
+          "label": "binding ACCOUNT_KEY_NAME",
+          "sha256": "49f4f803d0e6f23b1eec1864cc496bfc0f39b617d0b91d091b9d6b7301549e12"
+        },
+        {
+          "label": "binding JOURNAL_ENTRY_TYPE",
+          "sha256": "7399c4dfca5fd6d202e5ef6359bf2091e3bada5bcec2183dbb33f289ef9017f8"
+        },
+        {
+          "label": "statement 12",
+          "sha256": "8def15b7053496fac37a2b4730bcdb3fb1631e5f21b26b719c65b98dc0474151"
+        },
+        {
+          "label": "binding JOURNAL_CURRENCY",
+          "sha256": "eee18ac0270e5b2da5eb923ef930b2eede87b419098288cd11c3fedea1d42e36"
+        },
+        {
+          "label": "binding DEFAULT_WALLET",
+          "sha256": "48876257dcb3c2fac5e260d865ec4d6ee79fd15869c12ed5e73e3d99f0938c5c"
+        },
+        {
+          "label": "binding MAX_JOURNAL_ENTRIES",
+          "sha256": "82c3f688a4a2b08385951934dd816871e0429d2f3ec3974d98b47bbc446e9342"
+        },
+        {
+          "label": "binding MAX_MARKET_TRANSACTION_ENTRIES",
+          "sha256": "4467d8b2a88ea4640fe87ac6b21f73f36c5e52af5ca5789c8223f688112b5540"
+        },
+        {
+          "label": "binding MAX_WALLET_OPERATION_RECEIPTS",
+          "sha256": "05ccb7b83fd5fd9d77cc7c8fd00f95b97548b2a76f8c4103fe8ef90a86d5687a"
+        },
+        {
+          "label": "function getCharacterState",
+          "sha256": "71df0d333fd57cd67e773e81e73cb11ebbd8c948497f0b16a541d12be58a4b2b"
+        },
+        {
+          "label": "function publishPlexBalanceChangedNotice",
+          "sha256": "2956e3dae6719e421b199c72dc16151e05af640563705203808fb38d30fc6605"
+        },
+        {
+          "label": "function cloneValue",
+          "sha256": "a8e6cf20ab2cdc09122e4bb188f954a66f855e1af26d71b9409449c044c3d899"
+        },
+        {
+          "label": "function normalizeWalletIdempotencyKey",
+          "sha256": "bb2b40e54573f1ac6654b0843c4fb7c965526cc03818ce6f57665d7e2800cadc"
+        },
+        {
+          "label": "function buildWalletAdjustmentFingerprint",
+          "sha256": "b466b04477195e3dbb427c4fea3be3183f132e0b74e99391a99b87f41c0c0512"
+        },
+        {
+          "label": "function buildPlexAdjustmentFingerprint",
+          "sha256": "df294ee8477c2062558354ad4d4afb00d0369f9d85aeba9d0f46d635d8a4748d"
+        },
+        {
+          "label": "function findWalletOperationReceipt",
+          "sha256": "ce02afebb1d83bc612a200c7cfb8df8b59dc27498366bd0012921638cdf9fb15"
+        },
+        {
+          "label": "function appendWalletOperationReceipt",
+          "sha256": "8bbeefc6a84a083ae6f6991dbcaad96255202b4be528b329ca359c0919cd17b3"
+        },
+        {
+          "label": "function normalizeMoney",
+          "sha256": "a38cdeb0db06a883705b2d41ba1a7bc408f63e4e42a8cb0eda6870b1fd2ad5f3"
+        },
+        {
+          "label": "function buildMarshalRealMoney",
+          "sha256": "77a15c3b873c38c999880d5d23e963e7b97940cd9e1350aefaac5c77c6f75beb"
+        },
+        {
+          "label": "function buildNotEnoughMoneyUserErrorValues",
+          "sha256": "5d0ca82b9009096d8aa170e463ce3c62da03950962bd83520e0a3876708e1b7a"
+        },
+        {
+          "label": "function normalizePlex",
+          "sha256": "fcc73d709d6bff33460ccb922768763b1c72ae01225e9f6af85e6d2a8168ba25"
+        },
+        {
+          "label": "function normalizePlexDelta",
+          "sha256": "6b19a8aaea3a711427b875bef2018063feaa0614e24357857e6df1bb00d43dad"
+        },
+        {
+          "label": "function resolveLedgerReason",
+          "sha256": "a05261f078076975fce3cde0f84ef7d106163efdf52f2d6c19e63f262dbeabae"
+        },
+        {
+          "label": "function getCharacterWallet",
+          "sha256": "19137a1f6a28c5ea9f499ab96dd05e84d5cae49a05e6d9a735a6435559ce5ec0"
+        },
+        {
+          "label": "function getCharacterWalletJournal",
+          "sha256": "e9adfa5deefd282d161aa946814bdffe90b2f9b4c0f7bb65f825e9714f5cc945"
+        },
+        {
+          "label": "function appendLimitedRecordEntry",
+          "sha256": "8cd1d73b02758f8e275fbc80a58b11305535f3deb2c92be366c726f04003b25b"
+        },
+        {
+          "label": "function appendWalletJournalEntry",
+          "sha256": "31112b7e840c7e9d7d806a6408d3cfd6d6000b06665a1cd720f45efa49884066"
+        },
+        {
+          "label": "function normalizeFileTimeString",
+          "sha256": "d337ab18a926c0673599ab44747fa2b885812e10a1c7c20cb473b2653169312c"
+        },
+        {
+          "label": "function normalizeMarketTransactionEntry",
+          "sha256": "ebf327cdbc2ada6ad5e5b55d48ac50e1439a8a92ab6c7cd1577099ae94da0a2b"
+        },
+        {
+          "label": "function getCharacterMarketTransactions",
+          "sha256": "a880a994c1cf50f77ba4ae4229947e1669e26f3ff4e4ef59539d8060c34c0c9d"
+        },
+        {
+          "label": "function applyAppendCharacterMarketTransaction",
+          "sha256": "395b7aea6cde5a1b4f98b13ddb1fbbb68b01e0e4245713a4bf81ac341e075d04"
+        },
+        {
+          "label": "function applyCharacterWalletProjection",
+          "sha256": "2bf042e8d8e5b86c7807626c4b3d54ecc5281639129bcf05ac128a0cbb2f3411"
+        },
+        {
+          "label": "function appendCharacterMarketTransaction",
+          "sha256": "e1b71258eaeec7f13beace3826da86e9d19e0a9e08e2e40e2e38f0dfd95dd792"
+        },
+        {
+          "label": "function appendCharacterMarketTransactionAsync",
+          "sha256": "f6797677418b9d4fe29aade90e8457d7a7d1be1c3282902593c790833807e5b7"
+        },
+        {
+          "label": "function normalizeTransactionDateParts",
+          "sha256": "8c7e3eeb602e450d956c6338d0d1996739c1a41ebc3263622422d257789f60f0"
+        },
+        {
+          "label": "function isEntryWithinLast30Days",
+          "sha256": "7844bdf04e3bbcc71ff45833e591fd0a64548f9cd72f4be6cc70048f3ee840a1"
+        },
+        {
+          "label": "function getCharacterWalletTransactions",
+          "sha256": "9201434198ae30489c8daf00c8c1a6dc0b2dd9eb198f3faa9b44b6bb7935a899"
+        },
+        {
+          "label": "function syncWalletToSession",
+          "sha256": "2a111c9b9e457ce352ee219924eaf33715f269043990beff1511f770ea9a96be"
+        },
+        {
+          "label": "function emitAccountChangeToSession",
+          "sha256": "4c9c141635ec1f135bc616938d449dedc39c93a36e8aef1fdee20101fdec1e42"
+        },
+        {
+          "label": "function notifyCharacterWalletChange",
+          "sha256": "4da4ab219d1cb26bd251f7fb87ba6042c45bebbb603cec35eaa11a82d969d7b5"
+        },
+        {
+          "label": "function notifyCharacterPlexBalanceChange",
+          "sha256": "0b20af3e4cc34403224f58a5f2ccd470b0f38f44fbb8284723c5156ebf54e999"
+        },
+        {
+          "label": "function resolveAnnouncedCharacterWallet",
+          "sha256": "e45ecb94769366390b485ab6f610da6de0c9e5431ef922da7a0f3192b399ede4"
+        },
+        {
+          "label": "function announceCharacterIskResult",
+          "sha256": "0c07167747e6dce3e49eaa16b2ecb821671afb0f20b41bdad5e89f77c6940669"
+        },
+        {
+          "label": "function announceCharacterPlexResult",
+          "sha256": "b83d157b62e27a6e9cd6459ffdad015cb9fc8676d60682c9d6c60ac5cbb6e35a"
+        },
+        {
+          "label": "function applySetCharacterBalance",
+          "sha256": "6523d5c765256847e53a574e71134e182efffc3f6311bb93f3cc8e95124a8a8f"
+        },
+        {
+          "label": "function setCharacterBalance",
+          "sha256": "34c8d5a3114cb1582ce38dc36cc9eea1b0bcfd595e68d5b587c1646f88656d50"
+        },
+        {
+          "label": "function setCharacterBalanceAsync",
+          "sha256": "1ccac0f51fd6793ca5fb3c056e7d73d436a7d2999c18aa38de4a070afd66c07d"
+        },
+        {
+          "label": "function applyAdjustCharacterBalance",
+          "sha256": "3f025147e46621aeac7d618e96bb201267994a84ffd2e24bafd58608e55bba86"
+        },
+        {
+          "label": "function adjustCharacterBalance",
+          "sha256": "43aa0ec1dab4b04e9677eaafaa1b8a019068a34e5e4f7adb621e486245d4cbcc"
+        },
+        {
+          "label": "function adjustCharacterBalanceAsync",
+          "sha256": "020b232fda2cec9f86a1ad25c44fcdcdf75f5b494ec5b1290dc2553d0961cae8"
+        },
+        {
+          "label": "function applyTransferCharacterBalance",
+          "sha256": "a7cd11675048686288f02bffd091dc412546e0d2ab2ca088a05df15742615a80"
+        },
+        {
+          "label": "function transferCharacterBalance",
+          "sha256": "635bd2bc4d94cb6602b94f39ffb857db1183cc52eb0cd71f02517fa6c0e93ad7"
+        },
+        {
+          "label": "function transferCharacterBalanceAsync",
+          "sha256": "cbab7921c50d076a72a8421be4fa016fc48e731147c5b4bfa3559f047c49a911"
+        },
+        {
+          "label": "function applySetCharacterPlexBalance",
+          "sha256": "cfa9745d985a5432de3efb6a3bc9aa868c745d0bb0a93687ab9e9f956cedf5a7"
+        },
+        {
+          "label": "function setCharacterPlexBalance",
+          "sha256": "a59c32b7d6afb61a673a0301d76552c1a639b9a216eb0ec027809ca4f09a4e63"
+        },
+        {
+          "label": "function setCharacterPlexBalanceAsync",
+          "sha256": "770ebc82d045ddd6c19623122ae12272c8acc576c39ac5ff5b48c465ee62904c"
+        },
+        {
+          "label": "function applyAdjustCharacterPlexBalance",
+          "sha256": "02988f6e0d28594396a6958b3fff113185071b038eb3b16c2a2fea93872075cf"
+        },
+        {
+          "label": "function adjustCharacterPlexBalance",
+          "sha256": "c0c8f37d523d64e2724028751d982d74c868af7f953609f23efbb47b583f8eb7"
+        },
+        {
+          "label": "function adjustCharacterPlexBalanceAsync",
+          "sha256": "7296209f05358dce818d310be9af6af2ed0344ed352407e46a2faadbb16f67d3"
+        },
+        {
+          "label": "function lowerCharacterBalancesToWalletLimitAsync",
+          "sha256": "7d89c8523e0e38c6e5e5613ad5500289b0659ade9d4ffdfaba4ecd5255f70250"
+        },
+        {
+          "label": "statement 69",
+          "sha256": "43fffb3724f1fdd0979896a5be41bbf0f5a892af2389bf882bc026798798a020"
+        },
+        {
+          "label": "module.exports",
+          "sha256": "8ce42df4c03b356c48491c10530aa95722369eb6bb8405dccc674db5273215a7"
+        }
+      ],
+      "identifiers": [
+        "ACCOUNT_KEY",
+        "ACCOUNT_KEY_NAME",
+        "ADMIN_ADJUSTMENT",
+        "AGENT_MISSION_REWARD",
+        "AGENT_MISSION_TIME_BONUS_REWARD",
+        "ALLIANCE_MAINTENANCE_FEE",
+        "ALLIANCE_REGISTRATION_FEE",
+        "ASSET_SAFETY_TAX",
+        "AURUM",
+        "Array",
+        "BOUNTY",
+        "BROKERS_FEE",
+        "CAREER_PROGRAM_PAYOUT",
+        "CASH",
+        "CCP",
+        "CHARACTER_ADJUST_ISK",
+        "CHARACTER_ADJUST_PLEX",
+        "CHARACTER_APPEND_MARKET_TRANSACTION",
+        "CHARACTER_SET_ISK",
+        "CHARACTER_SET_PLEX",
+        "CHARACTER_TRANSFER_ISK",
+        "CONTRABAND_FINE",
+        "CONTRACT_AUCTION_BID",
+        "CONTRACT_AUCTION_BID_REFUND",
+        "CONTRACT_AUCTION_SOLD",
+        "CONTRACT_BROKERS_FEE",
+        "CONTRACT_BROKERS_FEE_CORP",
+        "CONTRACT_COLLATERAL",
+        "CONTRACT_COLLATERAL_PAYOUT",
+        "CONTRACT_COLLATERAL_REFUND",
+        "CONTRACT_DEPOSIT",
+        "CONTRACT_DEPOSIT_REFUND",
+        "CONTRACT_PRICE",
+        "CONTRACT_REWARD",
+        "CONTRACT_REWARD_DEPOSITED",
+        "CONTRACT_REWARD_REFUND",
+        "CONTRACT_SALES_TAX",
+        "CORPORATE_REWARD_PAYOUT",
+        "CORPORATION_REGISTRATION_FEE",
+        "CORPORATION_TAX_AGENT_BONUS_REWARDS",
+        "CORPORATION_TAX_AGENT_REWARDS",
+        "CORPORATION_TAX_NPC_BOUNTIES",
+        "DATACORE_FEE",
+        "DEFAULT_WALLET",
+        "Date",
+        "ESS_MAIN_BANK_AUTOPAYMENT",
+        "EVEJS_WALLET_AUTHORITY_OWNER",
+        "GM_CASH_TRANSFER",
+        "INSURANCE",
+        "ISK",
+        "JOURNAL_CURRENCY",
+        "JOURNAL_ENTRY_TYPE",
+        "JSON",
+        "JUMP_CLONE_ACTIVATION",
+        "JUMP_CLONE_INSTALLATION",
+        "MARKET_ESCROW",
+        "MARKET_PROVIDER_TAX",
+        "MARKET_SECURITY_TAX",
+        "MARKET_TRANSACTION",
+        "MAX_JOURNAL_ENTRIES",
+        "MAX_MARKET_TRANSACTION_ENTRIES",
+        "MAX_WALLET_BALANCE",
+        "MAX_WALLET_OPERATION_RECEIPTS",
+        "Math",
+        "NPC_BOUNTY_PRIZE",
+        "NPC_BOUNTY_PRIZES",
+        "Number",
+        "OFFICE_RENTAL_FEE",
+        "Object",
+        "PLANETARY_CONSTRUCTION",
+        "PLANETARY_EXPORT_TAX",
+        "PLANETARY_IMPORT_TAX",
+        "PLAYER_DONATION",
+        "PLAYER_TRADING",
+        "PLEX_LOG_CATEGORY",
+        "RELEASE_OF_IMPOUNDED_PROPERTY",
+        "SKILL_PURCHASE",
+        "STRUCTURE_GATE_JUMP",
+        "String",
+        "TRANSACTION_TAX",
+        "WALLET_COMMAND_TYPE",
+        "WAR_FEE",
+        "__dirname",
+        "_applyAdjustCharacterBalance",
+        "abs",
+        "accountID",
+        "accountKey",
+        "accountKeyName",
+        "achievementWalletReceipts",
+        "adjustCharacterBalance",
+        "adjustCharacterBalanceAsync",
+        "adjustCharacterPlexBalance",
+        "adjustCharacterPlexBalanceAsync",
+        "amount",
+        "announceCharacterIskResult",
+        "announceCharacterPlexResult",
+        "appendCharacterMarketTransaction",
+        "appendCharacterMarketTransactionAsync",
+        "appendCharacterPlexTransaction",
+        "appendLimitedRecordEntry",
+        "appendWalletJournalEntry",
+        "appendWalletOperationReceipt",
+        "applyAdjustCharacterBalance",
+        "applyAdjustCharacterPlexBalance",
+        "applyAppendCharacterMarketTransaction",
+        "applyCharacterWalletProjection",
+        "applySetCharacterBalance",
+        "applySetCharacterPlexBalance",
+        "applyTransferCharacterBalance",
+        "aurBalance",
+        "balance",
+        "balanceChange",
+        "balanceInCents",
+        "buildMarshalRealMoney",
+        "buildNotEnoughMoneyUserErrorValues",
+        "buildPlexAdjustmentFingerprint",
+        "buildWalletAdjustmentFingerprint",
+        "buyerAccountID",
+        "buyerID",
+        "call",
+        "campaignWalletReceipts",
+        "candidate",
+        "capped",
+        "categoryMessageID",
+        "charId",
+        "characterID",
+        "characterIDs",
+        "characterState",
+        "checked",
+        "clientID",
+        "cloneValue",
+        "committedWallet",
+        "contractWalletReceipts",
+        "creditResult",
+        "currency",
+        "currentBalance",
+        "currentRecord",
+        "currentWallet",
+        "data",
+        "date",
+        "dateParts",
+        "debitResult",
+        "delta",
+        "deltaInCents",
+        "description",
+        "discoveryWalletReceipts",
+        "duplicate",
+        "emitAccountChangeToSession",
+        "entry",
+        "entryDate",
+        "entryTypeID",
+        "env",
+        "error",
+        "errorMsg",
+        "executeWalletCommand",
+        "executeWalletCommandAsync",
+        "exports",
+        "failed",
+        "fallback",
+        "fieldName",
+        "fileTimeStringToDate",
+        "filter",
+        "find",
+        "findWalletOperationReceipt",
+        "fingerprint",
+        "fingerprintMismatch",
+        "freelanceWalletReceipts",
+        "from",
+        "fromCharId",
+        "gateway",
+        "getCharacterBalanceProjection",
+        "getCharacterMarketTransactions",
+        "getCharacterProjection",
+        "getCharacterRecord",
+        "getCharacterState",
+        "getCharacterWallet",
+        "getCharacterWalletJournal",
+        "getCharacterWalletTransactions",
+        "getFileTimeNowString",
+        "getFullYear",
+        "getMonth",
+        "getPublicGateway",
+        "getSessions",
+        "getTime",
+        "getTransactionID",
+        "getUTCFullYear",
+        "getUTCMonth",
+        "hasMonthFilter",
+        "hasOwnProperty",
+        "idempotencyKey",
+        "idempotencyReceipt",
+        "inMonth",
+        "incursionWalletReceipts",
+        "isArray",
+        "isEntryWithinLast30Days",
+        "isFinite",
+        "isNaN",
+        "isSafeInteger",
+        "isWalletAuthorityProcessEnabled",
+        "join",
+        "journalEntry",
+        "journalRefID",
+        "journal_ref_id",
+        "key",
+        "keys",
+        "left",
+        "length",
+        "listCharacterIDs",
+        "locationID",
+        "logResult",
+        "lowerCharacterBalancesToWalletLimitAsync",
+        "lowered",
+        "map",
+        "marketTransactions",
+        "max",
+        "maxEntries",
+        "message",
+        "metadata",
+        "min",
+        "module",
+        "month",
+        "nextBalance",
+        "nextEntries",
+        "nodeGraphWalletReceipts",
+        "normalizeFileTimeString",
+        "normalizeMarketTransactionEntry",
+        "normalizeMoney",
+        "normalizePlex",
+        "normalizePlexDelta",
+        "normalizeTransactionDateParts",
+        "normalizeWalletIdempotencyKey",
+        "normalizedAmount",
+        "normalizedBalance",
+        "normalizedEntry",
+        "normalizedOptions",
+        "notifyCharacterPlexBalanceChange",
+        "notifyCharacterWalletChange",
+        "now",
+        "numeric",
+        "observatoryFlashpointWalletReceipts",
+        "options",
+        "ownerID",
+        "ownerID1",
+        "ownerID2",
+        "parse",
+        "path",
+        "plexBalance",
+        "plexTransaction",
+        "previousBalance",
+        "price",
+        "process",
+        "projected",
+        "prototype",
+        "publicGatewayNotices",
+        "publishPlexBalanceChangedNotice",
+        "push",
+        "quantity",
+        "reason",
+        "receipt",
+        "receiptResult",
+        "receipts",
+        "record",
+        "recordTransaction",
+        "referenceID",
+        "registerWalletCommandHandlers",
+        "requestedBalance",
+        "require",
+        "requireExactCredit",
+        "requireSufficientFunds",
+        "requiredAmount",
+        "resolveAnnouncedCharacterWallet",
+        "resolveLedgerReason",
+        "result",
+        "right",
+        "round",
+        "sellerAccountID",
+        "sellerID",
+        "sendNotification",
+        "session",
+        "sessionRegistry",
+        "sessions",
+        "setCharacterBalance",
+        "setCharacterBalanceAsync",
+        "setCharacterPlexBalance",
+        "setCharacterPlexBalanceAsync",
+        "slice",
+        "sort",
+        "sortValue",
+        "source",
+        "sourceWallet",
+        "startsWith",
+        "stationID",
+        "stringify",
+        "success",
+        "summary",
+        "summaryMessageID",
+        "summaryText",
+        "syncWalletToSession",
+        "targetWallet",
+        "thirtyDaysAgo",
+        "to",
+        "toCharId",
+        "toLocaleString",
+        "toString",
+        "transaction",
+        "transactionDate",
+        "transactionID",
+        "transferCharacterBalance",
+        "transferCharacterBalanceAsync",
+        "trim",
+        "trunc",
+        "type",
+        "typeID",
+        "undefined",
+        "unshift",
+        "updateCharacterRecord",
+        "updatedWallet",
+        "userid",
+        "value",
+        "valueOf",
+        "walkCloneValue",
+        "wallet",
+        "walletAuthorityProjection",
+        "walletJournal",
+        "walletOperationReceipts",
+        "writeResult",
+        "year"
+      ],
+      "exports": [
+        "ACCOUNT_KEY",
+        "ACCOUNT_KEY_NAME",
+        "JOURNAL_ENTRY_TYPE",
+        "JOURNAL_CURRENCY",
+        "buildMarshalRealMoney",
+        "lowerCharacterBalancesToWalletLimitAsync",
+        "buildNotEnoughMoneyUserErrorValues",
+        "applyCharacterWalletProjection",
+        "getCharacterWallet",
+        "getCharacterWalletJournal",
+        "getCharacterWalletTransactions",
+        "getCharacterMarketTransactions",
+        "appendCharacterMarketTransaction",
+        "appendCharacterMarketTransactionAsync",
+        "syncWalletToSession",
+        "emitAccountChangeToSession",
+        "notifyCharacterWalletChange",
+        "notifyCharacterPlexBalanceChange",
+        "resolveAnnouncedCharacterWallet",
+        "setCharacterBalance",
+        "setCharacterBalanceAsync",
+        "adjustCharacterBalance",
+        "adjustCharacterBalanceAsync",
+        "setCharacterPlexBalance",
+        "setCharacterPlexBalanceAsync",
+        "adjustCharacterPlexBalance",
+        "adjustCharacterPlexBalanceAsync",
+        "transferCharacterBalance",
+        "transferCharacterBalanceAsync",
+        "_applyAdjustCharacterBalance"
+      ]
+    }
+  }
+}
