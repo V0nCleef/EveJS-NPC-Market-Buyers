@@ -1,5 +1,13 @@
 # NPC Market Buyers
 
+**0.1.38 private candidate — clearer adjustment state and a pricing shortcut.**
+
+Recommended price dims and disables the entire Adjustment (%) row. Below and
+Above restore it and retain the saved percentage. Left-clicking the Sell Items
+pricing icon fills prices; right-clicking opens Automatic pricing directly.
+Normal navigation still protects unsaved server-policy drafts. Payment code and
+native payloads remain unchanged from 0.1.37.
+
 **0.1.37 private candidate — price-fill mouse target fix.**
 
 The price-fill icon is placed ahead of the native Sell Items drop area so clicks

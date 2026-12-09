@@ -195,6 +195,15 @@ class _NmbSellAdvisor(object):
             align=C.TOPLEFT, pos=(40, 0, 32, 32), iconSize=22, idx=0, state=C.UI_NORMAL,
             texturePath='res:/UI/Texture/WindowIcons/market.png',
             hint=_nmb_tr('fill_prices_hint'), func=lambda *args: self.fill_window(window))
+        button = self.buttons[window]
+        nativeMouseUp = getattr(button, 'OnMouseUp', None)
+        def mouse_up(mouseButton, *args):
+            result = nativeMouseUp(mouseButton, *args) if callable(nativeMouseUp) else None
+            if (mouseButton == C.MOUSERIGHT and self.active and self.owner.usable()
+                    and not getattr(window, 'destroyed', False)):
+                self.owner.spawn(self.owner.open_pricing)
+            return result
+        button.OnMouseUp = mouse_up
         drop = getattr(window, 'dropCont', None)
         statusIndex = drop.GetOrder() + 1 if drop is not None and getattr(drop, 'parent', None) is parent else 2
         strip = self.containerFactory(parent=parent, name='npcPriceFillStatus', align=C.TOTOP, height=0, idx=statusIndex)

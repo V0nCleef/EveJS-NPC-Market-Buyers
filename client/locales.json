@@ -2931,14 +2931,14 @@
       "개인 가격 설정을 저장했습니다."
     ],
     "fill_prices_hint": [
-      "Fill recommended prices using your Automatic pricing settings. You still place the orders.",
-      "Empfohlene Preise nach deinen Einstellungen ausfüllen. Aufträge erstellst du weiterhin selbst.",
-      "Remplir les prix selon vos réglages. Vous placez toujours les ordres.",
-      "Rellenar precios según tus ajustes. Tú publicas las órdenes.",
-      "Заполнить цены по вашим настройкам. Ордеры размещаете вы.",
-      "按自动定价设置填写推荐价格。订单仍需由你提交。",
-      "自動価格設定で推奨価格を入力。注文の発行は手動です。",
-      "자동 가격 설정대로 권장 가격을 입력합니다. 주문 등록은 직접 합니다."
+      "Left-click: fill recommended prices using your Automatic pricing settings. Right-click: open Automatic pricing. You still place the orders.",
+      "Linksklick: empfohlene Preise nach deinen Einstellungen ausfüllen. Rechtsklick: Automatische Preisgestaltung öffnen. Aufträge erstellst du weiterhin selbst.",
+      "Clic gauche : remplir les prix selon vos réglages. Clic droit : ouvrir les réglages de tarification automatique. Vous placez toujours les ordres.",
+      "Clic izquierdo: rellenar precios según tus ajustes. Clic derecho: abrir Precio automático. Tú publicas las órdenes.",
+      "Левая кнопка: заполнить цены по вашим настройкам. Правая кнопка: открыть автоматическое ценообразование. Ордеры размещаете вы.",
+      "左键：按自动定价设置填写推荐价格。右键：打开自动定价设置。订单仍需由你提交。",
+      "左クリック：自動価格設定で推奨価格を入力。右クリック：自動価格設定を開く。注文の発行は手動です。",
+      "왼쪽 클릭: 자동 가격 설정대로 권장 가격을 입력합니다. 오른쪽 클릭: 자동 가격 설정을 엽니다. 주문 등록은 직접 합니다."
     ],
     "fill_prices_working": [
       "Filling prices…",

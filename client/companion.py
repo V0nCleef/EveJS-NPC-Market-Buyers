@@ -158,7 +158,7 @@ class _NmbCompanion(object):
         try:
             if self.windowClass is None:
                 self.windowClass = _nmb_make_window(self)
-            self.windowClass.Open()
+            return self.windowClass.Open()
         except Exception:
             self.diagnostic('NPC Market Buyers could not open its window')
             try:
@@ -166,6 +166,12 @@ class _NmbCompanion(object):
                 message_player(_nmb_tr('open_error'))
             except Exception:
                 pass
+
+    def open_pricing(self, *args):
+        window = self.open_window()
+        if window is not None:
+            # Use normal navigation: an unsaved policy draft still blocks it.
+            window.SelectPage('pricing')
 
     def OnSessionChanged(self, *args):
         if self.current():

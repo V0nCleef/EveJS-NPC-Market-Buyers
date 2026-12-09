@@ -936,6 +936,7 @@ def _nmb_make_window(owner):
                         highlight = Fill(bgParent=modeButton, color=(0.1, 0.65, 0.65, 0.2), state=C.UI_HIDDEN)
                         self._pricingModeButtons[value] = highlight
                 elif choices is None:
+                    self._pricingPercentRow = row
                     control = SingleLineEditFloat(parent=row, align=C.TOPRIGHT, left=18, top=8, width=330,
                         setvalue=preferences[key], minValue=0.0, maxValue=100.0, decimalPlaces=2,
                         OnChange=self.PricingChanged)
@@ -951,7 +952,9 @@ def _nmb_make_window(owner):
             self.UpdatePricingExample(preferences)
 
         def UpdatePricingExample(self, preferences):
-            self._pricingEditors['percent'].state = C.UI_DISABLED if preferences['mode'] == 'recommended' else C.UI_NORMAL
+            adjustable = preferences['mode'] != 'recommended'
+            self._pricingEditors['percent'].state = C.UI_NORMAL if adjustable else C.UI_DISABLED
+            self._pricingPercentRow.opacity = 1.0 if adjustable else 0.4
             for mode, highlight in self._pricingModeButtons.items():
                 highlight.state = C.UI_DISABLED if mode == preferences['mode'] else C.UI_HIDDEN
             price = _nmb_price_recommendation({'preview': {'referencePrice': 100000}}, preferences)

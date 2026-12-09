@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "protocol": "npc-market-buyers-native-settlement-v1",
-  "baselineVersion": "0.1.37",
+  "baselineVersion": "0.1.38",
   "files": {
     "botSeller.js": "73d4035b9c0f2a7205a8b9e1e570255c4575126cc31aa40c963a14e4e9dac2d4",
     "engine.js": "01f6cf33a19b96e1eb7717e9bf4ac40ea4dc38722bae85adfd88e96ce48304f9",

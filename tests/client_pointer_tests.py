@@ -85,7 +85,11 @@ def native_toolbar():
             self.args = None
             self.func = attrs.get('func')
             self.playClickSound = False
+            self.isHoverBGUsed = False
+        UpdateIconState = lambda self: None
         OnClick = method('button', 'OnClick', log_button_clicked=lambda _: None)
+        OnMouseUp = method('button', 'OnMouseUp', uiconst=C,
+                           uicore=types.SimpleNamespace(uilib=types.SimpleNamespace(mouseOver=None)))
         _IsClickable = method('button', '_IsClickable')
         _ExecuteFunction = method('button', '_ExecuteFunction')
 
@@ -190,6 +194,17 @@ class ClientPricingPointer(unittest.TestCase):
         self.assertEqual(self.row.price, 100)
         self.assertEqual(pick(self.sellWindow.mainCont, 56, 16), target)
         self.assertTrue(all(method == 'NpcMarketQuote' for method, _ in self.owner.requests))
+
+    def test_right_release_opens_pricing_without_filling_or_sending_rpc(self):
+        opened=[];self.owner.open_pricing=lambda:opened.append('pricing')
+        target=pick(self.sellWindow.mainCont,56,16)
+        before=self.row.price;requests=len(self.owner.requests)
+        target.OnMouseUp(C.MOUSELEFT,0);self.drain();self.assertEqual(opened,[])
+        target.OnMouseUp(C.MOUSERIGHT,0);self.drain()
+        self.assertEqual(opened,['pricing']);self.assertEqual(self.row.price,before)
+        self.assertEqual(len(self.owner.requests),requests)
+        self.advisor.close();target.OnMouseUp(C.MOUSERIGHT,0);self.drain()
+        self.assertEqual(opened,['pricing'])
 
     def test_native_import_export_and_drop_targets_survive(self):
         self.assertEqual(pick(self.sellWindow.mainCont, 16, 16).name, 'importMenu')

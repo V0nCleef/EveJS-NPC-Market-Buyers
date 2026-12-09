@@ -113,7 +113,7 @@ class Window(Widget):
 C = types.SimpleNamespace(**{key: key for key in (
     'TOTOP', 'TOBOTTOM', 'TOPLEFT', 'TOPRIGHT', 'BOTTOMLEFT', 'BOTTOMRIGHT', 'TOBOTTOM_NOPUSH', 'TOALL',
     'TOLEFT_PROP', 'TOLEFT', 'TORIGHT', 'CENTER', 'UI_HIDDEN', 'ANIM_REPEAT',
-    'ANIM_WAVE', 'UI_DISABLED', 'UI_NORMAL', 'SCOPE_INGAME', 'YESNO', 'ID_YES')})
+    'ANIM_WAVE', 'UI_DISABLED', 'UI_NORMAL', 'SCOPE_INGAME', 'YESNO', 'ID_YES', 'MOUSELEFT', 'MOUSERIGHT')})
 C.ALIGNMENTS_WITH_INCLUDED_HORIZONTAL_PADDING = (C.TOLEFT, C.TORIGHT)
 C.ALIGNMENTS_WITH_INCLUDED_VERTICAL_PADDING = (C.TOTOP, C.TOBOTTOM)
 
@@ -1971,6 +1971,19 @@ class ClientAutomaticPricing(unittest.TestCase):
 
 class ClientPricingSettings(unittest.TestCase):
     setUp=ClientHud.setUp
+
+    def test_right_click_navigation_keeps_unsaved_policy_draft(self):
+        self.hud._page='configure';self.hud.RenderConfigure()
+        self.hud._editors['chanceAtReference'][0].SetValue('40');self.hud.Changed()
+        owner=types.SimpleNamespace(open_window=lambda:self.hud)
+        NS['_NmbCompanion'].open_pricing(owner)
+        self.assertEqual(self.hud._page,'configure')
+        self.assertTrue(self.hud._dirty)
+        self.assertEqual(self.hud._editors['chanceAtReference'][0].GetValue(),'40')
+        self.hud._editors['chanceAtReference'][0].SetValue(str(self.hud._config['chanceAtReference']))
+        self.hud.Changed();NS['_NmbCompanion'].open_pricing(owner)
+        self.assertEqual(self.hud._page,'pricing')
+
 
     def test_pricing_choice_buttons_show_their_translated_captions(self):
         self.hud._page='pricing';self.hud.RenderPricing()

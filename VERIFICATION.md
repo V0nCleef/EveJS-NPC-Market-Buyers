@@ -1,4 +1,25 @@
-# NPC Market Buyers 0.1.37 private candidate
+# NPC Market Buyers 0.1.38 private candidate
+
+The Adjustment row uses 40% opacity and a disabled percentage control for
+Recommended, restoring full opacity and input for Above/Below without clearing
+the saved value. The existing settings checks cover mode changes and personal
+preferences. A new navigation check protects unsaved policy drafts; the client
+suite passes 104 checks and the pointer suite passes six, including separate
+left/right behavior and stale-advisor exclusion.
+
+The private GridCheck proof switches Recommended/Below/Above/Recommended/Above
+with a saved 5%, checks dimmed/enabled states, and fills from real quotes through
+native OnClick. It also executes the current client's native right-button release
+dispatcher to open the pricing page without filling or asking for another quote.
+Financial snapshots remain unchanged. CPU rendering, native method contracts and
+stubbed CarbonUI widgets are used; physical dimming/right-click acceptance still
+requires the local user check. No new Linux/Docker purchase proof is claimed.
+
+The .37 button was accepted locally by the user, including a five-item fill and
+an Above-by-5% fill. All financial code and native payloads are unchanged in .38;
+its exact .37 enabled-update predecessor is retained. The candidate stays private.
+
+## Preserved 0.1.37 private qualification
 
 The paired build 3724492 toolbar, child-insertion and ButtonIcon.OnClick methods
 were selectively extracted into private reference evidence. Three new checks
