@@ -1,6 +1,6 @@
 {
   "name": "evejs-npc-market-buyers",
-  "version": "0.1.34",
+  "version": "0.1.35",
   "license": "AGPL-3.0-only",
   "private": true,
   "type": "commonjs",
@@ -16,7 +16,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test tests/pricing.test.cjs tests/local-pricing.test.cjs tests/dashboard.test.cjs tests/historyRecovery.test.js tests/walletRecovery.test.cjs tests/recoveryCheck.test.cjs tests/compensationCompletion.test.cjs tests/playerBotEligibility.test.cjs tests/dispatchAnchor.test.cjs",
+    "test": "node --test tests/pricing.test.cjs tests/local-pricing.test.cjs tests/dashboard.test.cjs tests/historyRecovery.test.js tests/walletRecovery.test.cjs tests/recoveryCheck.test.cjs tests/compensationCompletion.test.cjs tests/playerBotEligibility.test.cjs tests/dispatchAnchor.test.cjs tests/walletSourceContract.test.cjs tests/playerbotsWalletCompatibility.test.cjs",
     "test:native": "node --test tests/*.test.cjs tests/*.test.js",
     "check": "python tools/check_source.py"
   }

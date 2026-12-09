@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "repository": "kroryan/evejs-playerbots-addon",
+  "commit": "e0091d9ee4800eb5815107acabf8f86ee00790b8",
+  "path": "integration/server/server/src/services/account/walletState.js",
+  "nativeVersion": "0.2.152.19",
+  "stockNormalizedSHA256": "fa33f6865c7af4544a29ce096d08724b6536dee16cafd677430736fac5a6e26e",
+  "addonNormalizedSHA256": "bf85fdc372b9270042a03eea19fde836b8e8425a152fe238d5d912bd3a024548",
+  "license": "AGPL-3.0-only",
+  "edits": [
+    {
+      "find": "\n  return record.walletJournal.filter(inMonth).map((entry) => cloneValue(entry));\n}\n\n",
+      "replace": "\n  return record.walletJournal.filter(inMonth).map((entry) => cloneValue(entry));\n}\n\nfunction getCharacterWalletOperationReceipt(charId, idempotencyKey) {\n  const key = normalizeWalletIdempotencyKey(idempotencyKey);\n  if (!key) return null;\n  const projected = walletAuthorityProjection.getCharacterProjection(charId);\n  const projectedReceipt = findWalletOperationReceipt(projected, key);\n  if (projectedReceipt) return cloneValue(projectedReceipt);\n  const record = getCharacterState().getCharacterRecord(charId);\n  const persistedReceipt = findWalletOperationReceipt(record, key);\n  return persistedReceipt ? cloneValue(persistedReceipt) : null;\n}\n\n"
+    },
+    {
+      "find": "  getCharacterWallet,\n  getCharacterWalletJournal,\n  getCharacterWalletTransactions,\n  getCharacterMarketTransactions,\n",
+      "replace": "  getCharacterWallet,\n  getCharacterWalletJournal,\n  getCharacterWalletOperationReceipt,\n  getCharacterWalletTransactions,\n  getCharacterMarketTransactions,\n"
+    }
+  ]
+}

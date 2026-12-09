@@ -1,4 +1,35 @@
-# NPC Market Buyers 0.1.34 qualification
+# NPC Market Buyers 0.1.35 private candidate
+
+- General additive source contracts cover reviewed 261115.2, 261125.3,
+  261126.2 and 261130.2 hosts. A parser compares the original wallet syntax
+  tree and wiring; synthetic unrelated additions pass while changed arithmetic,
+  receipt limits, existing exports and new startup execution fail closed.
+- Pinned PlayerBots main e0091d9ee4800eb5815107acabf8f86ee00790b8,
+  Native 0.2.152.19: official 342-file Native package installed in a separate
+  synthetic 261130.2 world. Windows Node 26.13.1 GridCheck purchased an item,
+  stopped after a durable buyer debit, recovered the same operation automatically,
+  then restarted again with unchanged wallets, inventory, orders and journals.
+  The prior 1,114 synthetic operation rows remained present. PlayerBots roster
+  seeding and autowork were disabled; this is not a bot-population scale claim.
+- 0.1.34 enabled update and rollback preserve pending rows and dispatch anchors.
+  All nine released predecessor financial files are checked; a changed recovery
+  helper is rejected. Existing older predecessor identities remain distinct.
+- Client contracts exercise native SetPrice, default-off preferences, three
+  adjustment modes, stale replies, disconnect/close, manual-price protection,
+  per-character persistence and a 300-row fill. Eight language catalogues pass.
+- The pricing client contract also used 13 real GridCheck quote RPCs, filled
+  three synthetic sell rows, retained a fourth manually edited price and exercised
+  automatic filling on a newly attached row. The three orders were placed through
+  the normal market service, settled without relisting and restarted with all
+  money, inventory and journal snapshots unchanged. The unlisted unit remained
+  with its seller. CarbonUI rendering was stubbed; this was not a physical client.
+- New end-to-end coverage is Windows Native/headless. The rendered physical EVE
+  window and icon placement require local user acceptance. There is no new
+  Linux/Docker purchase proof; existing platform/backend support is retained.
+  Money receipt/persistence guards are unchanged. Original player files and the
+  played installation were not used or modified in this qualification.
+
+## Preserved 0.1.34 qualification
 
 The played installation, original supplied data and physical client were
 not modified. Existing financial rows and original operation keys are preserved;

@@ -2769,6 +2769,196 @@
       "恢复检查完成。未发起新购买。",
       "復旧確認完了。新規購入は開始していません。",
       "복구 확인 완료. 새 구매를 시작하지 않았습니다."
+    ],
+    "pricing_tab": [
+      "Automatic pricing",
+      "Automatische Preise",
+      "Prix automatiques",
+      "Precios automáticos",
+      "Автоцены",
+      "自动定价",
+      "自動価格設定",
+      "자동 가격"
+    ],
+    "pricing_intro": [
+      "Personal settings, saved automatically for this character. You still review and place the orders.",
+      "Persönliche Einstellungen werden für diesen Charakter gespeichert. Du prüfst und erstellst die Aufträge weiterhin selbst.",
+      "Réglages personnels enregistrés pour ce personnage. Vous vérifiez et placez toujours les ordres.",
+      "Ajustes personales guardados para este personaje. Tú revisas y publicas las órdenes.",
+      "Личные настройки сохраняются для этого персонажа. Проверка и размещение ордеров остаются за вами.",
+      "个人设置会为此角色自动保存。订单仍需由你检查并提交。",
+      "このキャラクターの個人設定として自動保存します。注文の確認と発行は手動です。",
+      "캐릭터별 개인 설정이 자동 저장됩니다. 주문 확인과 등록은 직접 합니다."
+    ],
+    "pricing_automatic": [
+      "Fill prices automatically",
+      "Preise automatisch ausfüllen",
+      "Remplir les prix automatiquement",
+      "Rellenar precios automáticamente",
+      "Заполнять цены автоматически",
+      "自动填写价格",
+      "価格を自動入力",
+      "가격 자동 입력"
+    ],
+    "pricing_automatic_help": [
+      "Off by default. Fill newly added items; use the Sell Items button to apply your rule again.",
+      "Standardmäßig aus. Neue Artikel werden ausgefüllt; die Schaltfläche im Verkaufsfenster wendet die Regel erneut an.",
+      "Désactivé par défaut. Remplit les nouveaux articles ; le bouton de vente réapplique la règle.",
+      "Desactivado por defecto. Rellena artículos nuevos; el botón de venta vuelve a aplicar la regla.",
+      "По умолчанию выключено. Заполняет новые позиции; кнопка продажи повторно применяет правило.",
+      "默认关闭。填写新加入的物品；可用出售窗口中的按钮再次应用规则。",
+      "初期設定はオフ。追加したアイテムに入力し、売却画面のボタンで再適用できます。",
+      "기본값은 꺼짐입니다. 새 아이템에 입력하며 판매 창 버튼으로 다시 적용할 수 있습니다."
+    ],
+    "pricing_mode": [
+      "Price adjustment",
+      "Preisanpassung",
+      "Ajustement du prix",
+      "Ajuste del precio",
+      "Корректировка цены",
+      "价格调整",
+      "価格調整",
+      "가격 조정"
+    ],
+    "pricing_mode_help": [
+      "Choose the recommended price, a percentage below it, or a percentage above it.",
+      "Empfohlenen Preis oder einen Prozentsatz darunter oder darüber wählen.",
+      "Choisissez le prix recommandé ou un pourcentage en dessous ou au-dessus.",
+      "Elige el precio recomendado o un porcentaje por debajo o por encima.",
+      "Рекомендуемая цена или процент ниже либо выше неё.",
+      "选择推荐价格，或按百分比下调或上调。",
+      "推奨価格、または指定の割合で低い・高い価格を選びます。",
+      "권장 가격 또는 일정 비율만큼 낮거나 높은 가격을 선택합니다."
+    ],
+    "pricing_recommended": [
+      "Recommended price",
+      "Empfohlener Preis",
+      "Prix recommandé",
+      "Precio recomendado",
+      "Рекомендуемая цена",
+      "推荐价格",
+      "推奨価格",
+      "권장 가격"
+    ],
+    "pricing_below": [
+      "Below by X%",
+      "X% darunter",
+      "X% en dessous",
+      "X% por debajo",
+      "На X% ниже",
+      "低于推荐价 X%",
+      "X% 低く",
+      "X% 낮게"
+    ],
+    "pricing_above": [
+      "Above by X%",
+      "X% darüber",
+      "X% au-dessus",
+      "X% por encima",
+      "На X% выше",
+      "高于推荐价 X%",
+      "X% 高く",
+      "X% 높게"
+    ],
+    "pricing_percent": [
+      "Adjustment (%)",
+      "Anpassung (%)",
+      "Ajustement (%)",
+      "Ajuste (%)",
+      "Изменение (%)",
+      "调整幅度 (%)",
+      "調整率 (%)",
+      "조정 비율 (%)"
+    ],
+    "pricing_percent_help": [
+      "Active for Below or Above. Below: 0–95%. Above: 0–100%. The native price control applies EVE price ticks.",
+      "Aktiv für Darunter oder Darüber. Darunter: 0–95%. Darüber: 0–100%. Das native Feld verwendet EVE-Preisschritte.",
+      "Actif pour En dessous ou Au-dessus : 0–95% en dessous, 0–100% au-dessus. Le champ natif applique les pas de prix EVE.",
+      "Activo para Por debajo o Por encima: 0–95% por debajo y 0–100% por encima. El control nativo aplica los incrementos de EVE.",
+      "Активно для «Ниже» и «Выше»: 0–95% ниже, 0–100% выше. Шаг цены задаёт штатное поле EVE.",
+      "下调范围为 0–95%，上调范围为 0–100%。原生价格框会应用 EVE 价格档位。",
+      "低くする場合は0～95%、高くする場合は0～100%。EVE標準の入力欄で価格刻みに合わせます。",
+      "낮게는 0–95%, 높게는 0–100%입니다. 기본 입력창이 EVE 가격 단위를 적용합니다."
+    ],
+    "pricing_keep_manual": [
+      "Keep manually edited prices",
+      "Manuell geänderte Preise behalten",
+      "Conserver les prix modifiés à la main",
+      "Conservar precios editados a mano",
+      "Сохранять цены, изменённые вручную",
+      "保留手动修改的价格",
+      "手動編集した価格を維持",
+      "직접 수정한 가격 유지"
+    ],
+    "pricing_keep_manual_help": [
+      "On by default. Skip prices you changed yourself, including when using the button.",
+      "Standardmäßig an. Selbst geänderte Preise werden auch bei Nutzung der Schaltfläche übersprungen.",
+      "Activé par défaut. Ignore les prix modifiés à la main, même avec le bouton.",
+      "Activado por defecto. Omite precios cambiados a mano, también al pulsar el botón.",
+      "По умолчанию включено. Не меняет ваши ручные цены, в том числе при нажатии кнопки.",
+      "默认开启。使用按钮时也会跳过你手动修改的价格。",
+      "初期設定はオン。ボタン使用時も手動で編集した価格は変更しません。",
+      "기본값은 켜짐입니다. 버튼을 눌러도 직접 수정한 가격은 건너뜁니다."
+    ],
+    "pricing_reference_help": [
+      "Uses the current TQ / EVE average reference and its local NPC fallback. No usable quote? Keep the current price. Immediate sales and read-only rows are skipped.",
+      "Verwendet die aktuelle TQ-/EVE-Referenz und lokale NPC-Angebote als Ersatz. Ohne brauchbaren Kurs bleibt der Preis erhalten. Sofortverkäufe und schreibgeschützte Zeilen werden übersprungen.",
+      "Utilise la référence TQ / moyenne EVE et le repli PNJ local. Sans prix utilisable, conserve le prix actuel. Ignore les ventes immédiates et lignes en lecture seule.",
+      "Usa la referencia TQ / media EVE y la oferta NPC local de respaldo. Sin cotización válida, conserva el precio. Omite ventas inmediatas y filas de solo lectura.",
+      "Использует текущий ориентир TQ / средний EVE и резервную локальную цену NPC. Без котировки цена не меняется. Мгновенные продажи и строки только для чтения пропускаются.",
+      "使用当前 TQ / EVE 均价参考及本地 NPC 备用报价。没有可用报价则保留原价。跳过即时出售和只读行。",
+      "現在のTQ価格・EVE平均とローカルNPCの代替価格を使用。見積もりがなければ現在の価格を維持し、即時売却と読み取り専用の行は除外します。",
+      "현재 TQ / EVE 평균 기준과 지역 NPC 대체 견적을 사용합니다. 견적이 없으면 기존 가격을 유지하고 즉시 판매와 읽기 전용 행은 건너뜁니다."
+    ],
+    "pricing_example": [
+      "Example: {reference} recommended → {price} filled",
+      "Beispiel: {reference} empfohlen → {price} ausgefüllt",
+      "Exemple : {reference} recommandé → {price} rempli",
+      "Ejemplo: {reference} recomendado → {price} rellenado",
+      "Пример: {reference} рекомендуется → {price} заполнено",
+      "示例：推荐 {reference} → 填写 {price}",
+      "例：推奨 {reference} → 入力 {price}",
+      "예: 권장 {reference} → 입력 {price}"
+    ],
+    "pricing_saved": [
+      "Personal pricing settings saved.",
+      "Persönliche Preiseinstellungen gespeichert.",
+      "Réglages de prix personnels enregistrés.",
+      "Ajustes personales de precio guardados.",
+      "Личные настройки цен сохранены.",
+      "个人定价设置已保存。",
+      "個人の価格設定を保存しました。",
+      "개인 가격 설정을 저장했습니다."
+    ],
+    "fill_prices_hint": [
+      "Fill recommended prices using your Automatic pricing settings. You still place the orders.",
+      "Empfohlene Preise nach deinen Einstellungen ausfüllen. Aufträge erstellst du weiterhin selbst.",
+      "Remplir les prix selon vos réglages. Vous placez toujours les ordres.",
+      "Rellenar precios según tus ajustes. Tú publicas las órdenes.",
+      "Заполнить цены по вашим настройкам. Ордеры размещаете вы.",
+      "按自动定价设置填写推荐价格。订单仍需由你提交。",
+      "自動価格設定で推奨価格を入力。注文の発行は手動です。",
+      "자동 가격 설정대로 권장 가격을 입력합니다. 주문 등록은 직접 합니다."
+    ],
+    "fill_prices_working": [
+      "Filling prices…",
+      "Preise werden ausgefüllt…",
+      "Remplissage des prix…",
+      "Rellenando precios…",
+      "Заполнение цен…",
+      "正在填写价格…",
+      "価格を入力中…",
+      "가격 입력 중…"
+    ],
+    "fill_prices_result": [
+      "Prices filled: {filled}. Skipped: {skipped}. Review before placing orders.",
+      "Preise ausgefüllt: {filled}. Übersprungen: {skipped}. Vor dem Erstellen prüfen.",
+      "Prix remplis : {filled}. Ignorés : {skipped}. Vérifiez avant de placer les ordres.",
+      "Precios rellenados: {filled}. Omitidos: {skipped}. Revisa antes de publicar.",
+      "Цен заполнено: {filled}. Пропущено: {skipped}. Проверьте перед размещением.",
+      "已填写：{filled}。已跳过：{skipped}。提交前请检查。",
+      "入力：{filled}件、除外：{skipped}件。発行前に確認してください。",
+      "입력: {filled}. 건너뜀: {skipped}. 등록 전에 확인하세요."
     ]
   }
 }

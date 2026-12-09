@@ -286,12 +286,13 @@ def _nmb_make_window(owner):
             Fill(bgParent=self.modeBadge, color=(0.07, 0.12, 0.15, 0.9))
             self.modeLabel = label(self.modeBadge, '', align=C.CENTER, fontsize=14, color=white)
             Fill(parent=self.head, align=C.TOBOTTOM, height=1, color=border, state=C.UI_DISABLED)
-            self.footer = Container(parent=self.content, align=C.TOBOTTOM, height=70, padding=(24, 8, 24, 12))
+            self.footer = Container(parent=self.content, align=C.TOBOTTOM, height=116, padding=(24, 8, 24, 12))
             Fill(parent=self.footer, align=C.TOTOP, height=1, color=border, state=C.UI_DISABLED)
-            self.buttonRow = Container(parent=self.footer, align=C.TOTOP, height=40, padTop=10)
+            self.tabRow = Container(parent=self.footer, align=C.TOTOP, height=40, padTop=8)
+            self.buttonRow = Container(parent=self.footer, align=C.TOTOP, height=40, padTop=8)
             self.tabs, self.tabLines, self.tabBackgrounds = {}, {}, {}
-            for key, text in (('orders', 'orders_tab'), ('configure', 'configure_tab'), ('activity', 'activity_tab'), ('statistics', 'statistics_tab')):
-                tab = button(parent=self.buttonRow, align=C.TOLEFT, minimumWidth=126, padRight=10,
+            for key, text in (('orders', 'orders_tab'), ('configure', 'configure_tab'), ('pricing', 'pricing_tab'), ('activity', 'activity_tab'), ('statistics', 'statistics_tab')):
+                tab = button(parent=self.tabRow, align=C.TOLEFT, minimumWidth=126, padRight=10,
                              label=text, func=self.PageCallback(key))
                 self.tabs[key] = tab
                 self.tabBackgrounds[key] = Fill(bgParent=tab, color=(0.1, 0.65, 0.65, 0.15),
@@ -376,6 +377,8 @@ def _nmb_make_window(owner):
                     if self.Valid() and serial == self._serial:
                         self._activityMeta = dict((k, v) for k, v in result.items() if k != 'activity')
                         self.RenderActivity(result.get('activity') or [])
+                elif self._page == 'pricing':
+                    self.RenderPricing()
                 elif self._page == 'statistics':
                     result = owner.request('NpcMarketStatistics', _nmb_json.dumps({'days': self._statisticsDays}))
                     if self.Valid() and serial == self._serial:
@@ -903,6 +906,86 @@ def _nmb_make_window(owner):
                             if index in (3, 4):
                                 label(cell, info['unitCaption'] if index == 3 else info['netCaption'],
                                     padding=(8, 3, 6, 0), fontsize=12, color=muted, maxLines=1)
+
+        def RenderPricing(self):
+            self.ClearBody()
+            self.Heading('pricing_tab')
+            scroll = ScrollContainer(parent=self.body, align=C.TOALL)
+            self._configScroll = scroll
+            label(scroll, 'pricing_intro', align=C.TOTOP, padding=(18, 8, 18, 18), fontsize=15, color=muted)
+            self._pricingLoading = True
+            preferences = _nmb_pricing_values()
+            self._pricingEditors = {}
+            for key, title, helpKey, choices in (
+                    ('automatic', 'pricing_automatic', 'pricing_automatic_help', [('off', False), ('on', True)]),
+                    ('mode', 'pricing_mode', 'pricing_mode_help', [('pricing_recommended', 'recommended'), ('pricing_below', 'below'), ('pricing_above', 'above')]),
+                    ('percent', 'pricing_percent', 'pricing_percent_help', None),
+                    ('keepManual', 'pricing_keep_manual', 'pricing_keep_manual_help', [('on', True), ('off', False)])):
+                row = Container(parent=scroll, align=C.TOTOP, height=70, padding=(0, 0, 0, 4))
+                self.Help(row, title, _nmb_tr(helpKey), left=18, top=12)
+                label(row, title, align=C.TOPLEFT, left=52, top=15, width=480, fontsize=15)
+                if key == 'mode':
+                    row.height = 108
+                    control = Container(parent=row, align=C.TOPLEFT, left=52, top=48, width=960, height=40)
+                    control._nmb_mode = preferences[key]
+                    control.GetValue = lambda: self._pricingEditors['mode']._nmb_mode
+                    self._pricingModeButtons = {}
+                    for text, value in choices:
+                        modeButton = button(parent=control, align=C.TOLEFT, minimumWidth=148,
+                            padRight=10, label=_nmb_tr(text), func=functools.partial(self.SetPricingMode, value))
+                        highlight = Fill(bgParent=modeButton, color=(0.1, 0.65, 0.65, 0.2), state=C.UI_HIDDEN)
+                        self._pricingModeButtons[value] = highlight
+                elif choices is None:
+                    control = SingleLineEditFloat(parent=row, align=C.TOPRIGHT, left=18, top=8, width=330,
+                        setvalue=preferences[key], minValue=0.0, maxValue=100.0, decimalPlaces=2,
+                        OnChange=self.PricingChanged)
+                else:
+                    control = Combo(parent=row, align=C.TOPRIGHT, left=18, top=8, width=330,
+                        options=[(_nmb_tr(text), value) for text, value in choices], select=preferences[key],
+                        callback=self.PricingChanged)
+                self._pricingEditors[key] = control
+                control.OnMouseWheel = self.ConfigMouseWheel
+            self._pricingExample = label(scroll, '', align=C.TOTOP, padding=(18, 16, 18, 10), fontsize=17, color=teal)
+            label(scroll, 'pricing_reference_help', align=C.TOTOP, padding=(18, 8, 18, 8), fontsize=15, color=muted)
+            self._pricingLoading = False
+            self.UpdatePricingExample(preferences)
+
+        def UpdatePricingExample(self, preferences):
+            self._pricingEditors['percent'].state = C.UI_DISABLED if preferences['mode'] == 'recommended' else C.UI_NORMAL
+            for mode, highlight in self._pricingModeButtons.items():
+                highlight.state = C.UI_DISABLED if mode == preferences['mode'] else C.UI_HIDDEN
+            price = _nmb_price_recommendation({'preview': {'referencePrice': 100000}}, preferences)
+            self._pricingExample.text = _nmb_tr('pricing_example', reference=_nmb_isk(100000), price=_nmb_isk(price))
+
+        def SetPricingMode(self, mode, *args):
+            if mode not in ('recommended', 'below', 'above') or not self.Valid():
+                return
+            self._pricingEditors['mode']._nmb_mode = mode
+            self.PricingChanged()
+
+        def PricingChanged(self, *args):
+            if self._pricingLoading or not self.Valid():
+                return
+            preferences = dict((key, control.GetValue()) for key, control in self._pricingEditors.items())
+            maximum = 95.0 if preferences['mode'] == 'below' else 100.0
+            percent = max(0.0, min(maximum, _nmb_number(preferences['percent'])))
+            self._pricingLoading = True
+            try:
+                if percent != preferences['percent']:
+                    self._pricingEditors['percent'].SetValue(percent)
+                preferences['percent'] = percent
+                settings = _nmb_pricing_settings()
+                for key, value in preferences.items():
+                    settings[key].set(value)
+                self.UpdatePricingExample(preferences)
+                self.SetNotice('pricing_saved')
+                advisor = getattr(owner, 'advisor', None)
+                if preferences['automatic'] and hasattr(advisor, 'rows'):
+                    for row, state in tuple(advisor.rows.items()):
+                        if not state.get('autoFilled'):
+                            advisor.queue(row)
+            finally:
+                self._pricingLoading = False
 
         def RenderConfigure(self):
             self._renderSignature = None

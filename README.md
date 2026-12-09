@@ -1,5 +1,27 @@
 # NPC Market Buyers
 
+**0.1.35 private candidate — additive wallet compatibility and optional sale pricing.**
+
+The wallet guard accepts additive helpers and exports while checking the complete
+original wallet program and its financial wiring against the reviewed host.
+It does not detect mod names or require Docker Compose. Latest PlayerBots Native
+0.2.152.19 is covered by a pinned combined Windows Native GridCheck proof.
+Actual payment, receipt, routing and persistence changes remain guarded; arbitrary
+wallet rewrites require review. See [the wallet contract](WALLET-COMPATIBILITY.md).
+
+**Automatic pricing** is a new personal, per-character tab. Automatic filling is
+**off by default**. Choose Recommended price, Below by X%, or Above by X%.
+The percentage control activates for Below or Above, with a live example.
+The icon button in the normal **Sell Items** window applies the same rule on demand.
+**Keep manually edited prices** is on by default. Missing quotes, immediate sales,
+read-only rows and changed/closed rows are skipped. The normal native price control
+handles the filled value; the player still reviews and places the order.
+These personal preferences do not change the server's buying policy or budgets.
+
+The guarded enabled 0.1.34 update retains existing orders, settings, pending
+settlements and dispatch anchors. No financial tables are reset. This candidate
+is staged for local acceptance; it has not been published.
+
 **0.1.34 — automatic settlement recovery and protected payment receipts.**
 
 On the reviewed 261115.2, 261125.3, 261126.2 and 261130.2 wallet hosts, unfinished Buyers payment receipts are

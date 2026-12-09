@@ -1103,23 +1103,25 @@ class ClientHud(unittest.TestCase):
         self.assertFalse(hasattr(self.hud,'_helpPane'))
         self.assertTrue(all(control.width==330 for control,kind in self.hud._editors.values()))
 
-    def test_native_button_intrinsics_keep_one_footer_row_sized_for_every_page(self):
-        self.assertTrue(NATIVE_BUTTON_CONTRACT,'Extract the shipped native button evidence first')
-        buttons=list(self.hud.tabs.values())+[self.hud.closeButton,self.hud.saveButton,self.hud.reloadButton,self.hud.refreshButton]
-        for page in ('orders','configure','activity'):
+    def test_native_button_intrinsics_keep_navigation_and_actions_on_separate_rows(self):
+        self.assertTrue(NATIVE_BUTTON_CONTRACT)
+        navigation=list(self.hud.tabs.values())
+        actions=[self.hud.closeButton,self.hud.saveButton,self.hud.reloadButton,self.hud.refreshButton]
+        for page in ('orders','configure','pricing','activity','statistics'):
             self.hud._page=page;self.hud.ClearBody()
-            for b in buttons:
-                b.Update_Size_()  # Exact shipped native method, not Widget dimensions.
-                self.assertIs(b.parent,self.hud.buttonRow)
-                self.assertIn(b.align,(C.TOLEFT,C.TORIGHT))
-                self.assertEqual(b.height,40);self.assertGreaterEqual(b.width,120)
-            visible=[b for b in buttons if getattr(b,'state',C.UI_NORMAL)!=C.UI_HIDDEN]
-            self.assertLessEqual(sum(b.width for b in visible),self.Hud.default_minSize[0]-48)
-            boxes=footer_rectangles(buttons,self.Hud.default_minSize[0]-48,self.hud.buttonRow.height)
-            for x,y,w,h in boxes:
-                self.assertEqual(h,40);self.assertGreaterEqual(x,0);self.assertLessEqual(x+w,self.Hud.default_minSize[0]-48)
-            for index,(x,y,w,h) in enumerate(boxes):
-                self.assertTrue(all(x+w<=x2 or x2+w2<=x for x2,y2,w2,h2 in boxes[index+1:]))
+            for parent,buttons in ((self.hud.tabRow,navigation),(self.hud.buttonRow,actions)):
+                for b in buttons:
+                    b.Update_Size_()
+                    self.assertIs(b.parent,parent)
+                    self.assertIn(b.align,(C.TOLEFT,C.TORIGHT))
+                    self.assertEqual(b.height,40);self.assertGreaterEqual(b.width,120)
+                visible=[b for b in buttons if getattr(b,'state',C.UI_NORMAL)!=C.UI_HIDDEN]
+                self.assertLessEqual(sum(b.width for b in visible),self.Hud.default_minSize[0]-48)
+                boxes=footer_rectangles(buttons,self.Hud.default_minSize[0]-48,parent.height)
+                for x,y,w,h in boxes:
+                    self.assertEqual(h,40);self.assertGreaterEqual(x,0);self.assertLessEqual(x+w,self.Hud.default_minSize[0]-48)
+                for index,(x,y,w,h) in enumerate(boxes):
+                    self.assertTrue(all(x+w<=x2 or x2+w2<=x for x2,y2,w2,h2 in boxes[index+1:]))
             self.assertEqual(self.hud.tabLines[page].state,C.UI_DISABLED)
         old=types.SimpleNamespace(padding=(0,0,0,0),pos=(0,0,80,32))
         NativeAlignment.UpdateToAllAlignment(old,False,0,0,144,40)
@@ -1785,9 +1787,12 @@ class ClientLanguages(unittest.TestCase):
                     self.assertTrue(all(text and '{' not in text for text in TOOLTIPS[-1]['texts']))
                 hud.OpenOfflineSettings()
                 self.assertIn(NS['_nmb_tr']('help_offlinePurchases'),TOOLTIPS[-1]['texts'])
-                self.assertLessEqual(sum(b.width for b in list(hud.tabs.values())+[hud.closeButton,hud.saveButton,hud.reloadButton]),Hud.default_minSize[0]-48)
-                boxes=footer_rectangles(list(hud.tabs.values())+[hud.closeButton,hud.saveButton,hud.reloadButton],Hud.default_minSize[0]-48,hud.buttonRow.height)
-                self.assertTrue(all(x>=0 and x+w<=Hud.default_minSize[0]-48 and h==40 for x,y,w,h in boxes))
+                hud._page='pricing';hud.RenderPricing()
+                for buttons in (list(hud.tabs.values()),[hud.closeButton,hud.saveButton,hud.reloadButton]):
+                    self.assertLessEqual(sum(b.width for b in buttons),Hud.default_minSize[0]-48)
+                    boxes=footer_rectangles(buttons,Hud.default_minSize[0]-48,hud.buttonRow.height)
+                    self.assertTrue(all(x>=0 and x+w<=Hud.default_minSize[0]-48 and h==40 for x,y,w,h in boxes))
+                hud._page='configure';hud.RenderConfigure()
                 self.assertNotIn('15',NS['_nmb_tr']('chance_setting'))
                 self.assertEqual(hud._editors['randomBatch'][0].options[0][0], NS['_nmb_tr']('random_batches'))
                 hud.OpenPriceSourceSettings()
@@ -1829,6 +1834,107 @@ class ClientLanguages(unittest.TestCase):
         self.assertGreater(owner.generation,old)
         self.assertFalse(owner.ready)
         owner.close()
+
+
+class ClientAutomaticPricing(unittest.TestCase):
+    def setUp(self):
+        VIEW_PREFS.values.clear();VIEW_PREFS.character=42
+        ClientRows.setUp(self)
+        self.Row.SetPrice=native_method('eve/client/script/ui/shared/market/sellItemEntry.py','SetPrice')
+        self.row.priceEdit=types.SimpleNamespace(SetValue=lambda value:setattr(self.row,'price',value))
+        self.sellWindow=Widget(mainCont=Widget(),itemList=[self.row])
+        self.advisor.buttonFactory=Widget
+        self.advisor.attach_window(self.sellWindow)
+
+    def tearDown(self):
+        self.advisor.close();VIEW_PREFS.values.clear();VIEW_PREFS.character=42
+
+    def preferences(self,**values):
+        for key,value in values.items():NS['_nmb_pricing_settings']()[key].set(value)
+
+    def drain(self):
+        for _ in range(1000):
+            if not self.owner.jobs:return
+            self.owner.run()
+        self.fail('UI work did not finish')
+
+    def test_default_is_off_and_icon_button_fills_only_on_request(self):
+        self.drain();self.assertEqual(self.row.price,110)
+        self.assertFalse(NS['_nmb_pricing_values']()['automatic'])
+        button=self.advisor.buttons[self.sellWindow]
+        self.assertEqual(button.label,'');self.assertIn('market.png',button.texturePath)
+        button.func();self.drain();self.assertEqual(self.row.price,100)
+        self.assertTrue(all(method=='NpcMarketQuote' for method,args in self.owner.requests))
+
+    def test_automatic_below_above_and_recommended_use_native_price_setter(self):
+        for mode,percent,expected in [('below',5,95),('above',12.5,112.5),('recommended',80,100)]:
+            self.preferences(automatic=True,mode=mode,percent=percent)
+            self.advisor.rows[self.row]['autoFilled']=False
+            self.advisor.queue(self.row);self.drain();self.assertEqual(self.row.price,expected)
+
+    def test_manual_price_is_kept_until_user_explicitly_disables_protection(self):
+        self.row.price=77;self.row.OnChange();self.drain()
+        self.advisor.fill_window(self.sellWindow);self.drain();self.assertEqual(self.row.price,77)
+        self.preferences(keepManual=False)
+        self.advisor.fill_window(self.sellWindow);self.drain();self.assertEqual(self.row.price,100)
+
+    def test_missing_quote_immediate_and_read_only_rows_are_skipped(self):
+        self.drain()
+        for name,value in [('missing',None),('immediate',0),('readonly',True)]:
+            if name=='missing':self.owner.response={'success':True,'preview':{'referencePrice':None}}
+            elif name=='immediate':self.row.duration=value
+            else:self.row.duration=90;self.row.isReadOnly=value;self.owner.response={'preview':{'referencePrice':100}}
+            self.advisor.fill_window(self.sellWindow);self.drain();self.assertEqual(self.row.price,110)
+
+    def test_late_quote_never_overwrites_a_new_manual_price(self):
+        self.drain()
+        self.owner.requestHook=lambda:(setattr(self.row,'price',88),self.row.OnChange())
+        self.advisor.fill_window(self.sellWindow);self.drain();self.assertEqual(self.row.price,88)
+
+    def test_closed_window_and_disconnected_session_reject_inflight_fill(self):
+        self.drain();self.owner.requestHook=lambda:setattr(self.sellWindow,'destroyed',True)
+        self.advisor.fill_window(self.sellWindow);self.drain();self.assertEqual(self.row.price,110)
+        self.sellWindow.destroyed=False;self.owner.requestHook=lambda:setattr(self.owner,'active',False)
+        self.advisor.fill_window(self.sellWindow);self.drain();self.assertEqual(self.row.price,110)
+
+    def test_character_preferences_are_separate_and_default_off(self):
+        self.preferences(automatic=True,mode='above',percent=25)
+        VIEW_PREFS.character=43;self.assertFalse(NS['_nmb_pricing_values']()['automatic'])
+        self.assertEqual(NS['_nmb_pricing_values']()['mode'],'recommended')
+        VIEW_PREFS.character=42;self.assertEqual(NS['_nmb_pricing_values']()['percent'],25)
+
+    def test_three_hundred_rows_fill_without_trade_or_order_rpc(self):
+        self.drain();rows=[]
+        for _ in range(300):
+            row=self.Row();row.ApplyAttributes(None)
+            row.priceEdit=types.SimpleNamespace(SetValue=lambda value,row=row:setattr(row,'price',value));rows.append(row)
+        self.sellWindow.itemList=rows;self.drain()
+        self.preferences(mode='below',percent=5)
+        self.advisor.fill_window(self.sellWindow);self.advisor.fill_window(self.sellWindow);self.drain()
+        self.assertTrue(all(row.price==95 for row in rows))
+        self.assertFalse(self.advisor.filling)
+        self.assertTrue(all(method=='NpcMarketQuote' for method,args in self.owner.requests))
+        self.assertIn('300',self.advisor.buttons[self.sellWindow].hint)
+
+
+class ClientPricingSettings(unittest.TestCase):
+    setUp=ClientHud.setUp
+
+    def test_controls_save_personally_without_staff_or_server_policy_changes(self):
+        self.hud._state['canConfigure']=False;self.hud._page='pricing';self.hud.RenderPricing()
+        self.assertIn('pricing',self.hud.tabs)
+        self.assertEqual(self.hud._pricingEditors['percent'].state,C.UI_DISABLED)
+        self.hud.SetPricingMode('below');self.hud._pricingEditors['percent'].SetValue(5);self.hud.PricingChanged()
+        self.assertEqual(self.hud._pricingEditors['percent'].state,C.UI_NORMAL)
+        self.assertIn('95,000.00',self.hud._pricingExample.text)
+        self.assertEqual(NS['_nmb_pricing_values']()['percent'],5)
+        self.hud.SetPricingMode('above');self.assertIn('105,000.00',self.hud._pricingExample.text)
+        self.hud._pricingEditors['automatic'].SetValue(True);self.hud.PricingChanged()
+        self.assertTrue(NS['_nmb_pricing_values']()['automatic'])
+        self.assertFalse(self.owner.requests)
+        self.hud._pricingEditors['percent'].SetValue(100);self.hud.SetPricingMode('below')
+        self.assertEqual(NS['_nmb_pricing_values']()['percent'],95)
+        VIEW_PREFS.values.clear()
 
 
 if __name__ == '__main__':

@@ -22,9 +22,10 @@ function fixture(t,{seedPending=true,fromVersion='0.1.20'}={}){
     write(path.join(mod,'evejs-launcher.mod.json'),JSON.stringify(manifest));write(path.join(mod,'package.json'),JSON.stringify({version}));
     write(path.join(mod,'loader.js'),'// enabled fixture');
     for(const name of ['i18n.py','sell_advisor.py','hud.py','companion.py','wallet_summary.py'])write(path.join(mod,'client',name),'# fixture');
-    for(const name of FINANCIAL){
+    const predecessor=mod===old?require('../lib/financialAbiIdentities.json').predecessors.find(row=>row.versions.includes(fromVersion)):null;
+    for(const name of predecessor?Object.keys(predecessor.files):FINANCIAL){
       const reviewed=mod===old&&['0.1.23','0.1.24'].includes(fromVersion);
-      const file=mod===old&&['0.1.32','0.1.33'].includes(fromVersion)?path.join('fixtures/financial-v133',name):mod===old&&fromVersion==='0.1.31'?path.join('fixtures/financial-v131',name):mod===old&&fromVersion==='0.1.30'?path.join('fixtures/financial-v130',name):mod===old&&fromVersion==='0.1.29'?path.join('fixtures/financial-v129',name):mod===old&&fromVersion==='0.1.28'?path.join('fixtures/financial-v128',name):mod===old&&['0.1.25','0.1.26'].includes(fromVersion)?path.join('fixtures/financial-v125',name):reviewed&&name==='marketAdapter.js'?'fixtures/financial-v123/marketAdapter.js':
+      const file=mod===old&&fromVersion==='0.1.34'?path.join('fixtures/financial-v134',name):mod===old&&['0.1.32','0.1.33'].includes(fromVersion)?path.join('fixtures/financial-v133',name):mod===old&&fromVersion==='0.1.31'?path.join('fixtures/financial-v131',name):mod===old&&fromVersion==='0.1.30'?path.join('fixtures/financial-v130',name):mod===old&&fromVersion==='0.1.29'?path.join('fixtures/financial-v129',name):mod===old&&fromVersion==='0.1.28'?path.join('fixtures/financial-v128',name):mod===old&&['0.1.25','0.1.26'].includes(fromVersion)?path.join('fixtures/financial-v125',name):reviewed&&name==='marketAdapter.js'?'fixtures/financial-v123/marketAdapter.js':
         path.join(mod===old?(reviewed?'fixtures/financial-v125':'fixtures/financial-v1'):'../lib',name);
       write(path.join(mod,'lib',name),fs.readFileSync(path.resolve(__dirname,file)));
     }
@@ -43,7 +44,8 @@ function fixture(t,{seedPending=true,fromVersion='0.1.20'}={}){
   if(seedPending){store.db.prepare(`INSERT INTO nm_operations(operation_key,cycle_id,group_key,day,seller_id,type_id,quantity,cost_cents,state,order_json,created_at,updated_at)
     VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`).run(key,'cycle','2:34:60003760','2026-10-29',2,34,10,10000,'pending',JSON.stringify(order),1,1);
   store.db.prepare('INSERT INTO nm_native_ops VALUES (?,?,?,?,?,?,?,?)').run(key,'fixture','pending',JSON.stringify(order),10,JSON.stringify({operationKey:key,status:'forward'}),null,1);
-  store.db.prepare('INSERT INTO nm_wallet_intents VALUES (?,?,?,?)').run(key+':wallet:tax-debit',2,0,'pending');}
+  store.db.prepare('INSERT INTO nm_wallet_intents VALUES (?,?,?,?)').run(key+':wallet:tax-debit',2,0,'pending');
+  store.db.prepare('INSERT INTO nm_wallet_anchors VALUES (?,?,?,?)').run(key+':wallet:tax-debit',2,0,'a'.repeat(64));}
   const transactionId=crypto.randomUUID();
   const request=action=>({protocol:'evejs-launcher-mod-helper-v1',requestId:'test',action,runtime:{backend:'native',evejsRoot:root},
     update:{protocol:PROTOCOL,transactionId,fromVersion,fromModRoot:old,toVersion:TO_VERSION}});
@@ -68,6 +70,26 @@ function officialReplacement(t,f,{missingExe=false}={}){
   for(let i=1;i<ALLOWED.length;i++)fs.writeFileSync(path.join(f.root,ALLOWED[i]),bytes[i]);
   if(missingExe)fs.unlinkSync(path.join(f.root,ALLOWED[0]));return {bytes,baseline};
 }
+
+test('released 0.1.34 pending settlement and dispatch anchor survive enabled update',async t=>{
+ const f=fixture(t,{fromVersion:'0.1.34'});await f.installOld();const before=f.financial();
+ await f.run('prepare_update');await f.run('apply_update');await f.run('commit_update');
+ assert.equal(f.financial(),before);assert.equal(JSON.parse(fs.readFileSync(f.receipt)).version,TO_VERSION);
+ await assert.rejects(f.run('prepare_disable'),/settlement needs recovery/);
+});
+
+test('released 0.1.34 update rollback restores payload and receipt without changing pending money',async t=>{
+ const f=fixture(t,{fromVersion:'0.1.34'});await f.installOld();const before=f.financial(),receipt=fs.readFileSync(f.receipt);
+ await f.run('prepare_update');await f.run('apply_update');await f.run('rollback_update');
+ assert.deepEqual(f.native(),f.oldBytes);assert.deepEqual(fs.readFileSync(f.receipt),receipt);assert.equal(f.financial(),before);
+});
+
+test('an altered predecessor recovery helper cannot use the 0.1.34 update identity',async t=>{
+ const f=fixture(t,{fromVersion:'0.1.34'});await f.installOld();const before=f.financial();
+ fs.appendFileSync(path.join(f.old,'lib/walletRecovery.js'),'\n// unreviewed');
+ await assert.rejects(f.run('prepare_update'),/unrecognized predecessor source: walletRecovery.js/);
+ assert.equal(f.financial(),before);assert.deepEqual(f.native(),f.oldBytes);
+});
 test('opt-in enabled update retains pending finance and uninstall originals; real disable still refuses',async t=>{
   const f=fixture(t);await f.installOld();const before=f.financial(),receipt=JSON.parse(fs.readFileSync(f.receipt));
   await assert.rejects(f.run('prepare_disable'),/settlement needs recovery/);
