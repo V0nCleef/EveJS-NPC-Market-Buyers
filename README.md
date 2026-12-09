@@ -1,6 +1,6 @@
 # NPC Market Buyers
 
-> **Installing the mod?** Get the [latest public release](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/latest). This README also documents the 0.1.38 work in progress on `main`; those changes are not in public 0.1.34.
+> **Installing the mod?** Get the [latest public release](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/latest).
 
 **0.1.38 — wallet-mod compatibility and easier sell pricing.**
 
