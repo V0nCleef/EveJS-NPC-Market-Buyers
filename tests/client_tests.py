@@ -1920,6 +1920,12 @@ class ClientAutomaticPricing(unittest.TestCase):
 class ClientPricingSettings(unittest.TestCase):
     setUp=ClientHud.setUp
 
+    def test_pricing_choice_buttons_show_their_translated_captions(self):
+        self.hud._page='pricing';self.hud.RenderPricing()
+        buttons=[child for child in self.hud._pricingEditors['mode'].children if hasattr(child,'func')]
+        expected=[NS['_nmb_tr'](key) for key in ('pricing_recommended','pricing_below','pricing_above')]
+        self.assertEqual([button.label for button in buttons],expected)
+
     def test_controls_save_personally_without_staff_or_server_policy_changes(self):
         self.hud._state['canConfigure']=False;self.hud._page='pricing';self.hud.RenderPricing()
         self.assertIn('pricing',self.hud.tabs)

@@ -932,7 +932,7 @@ def _nmb_make_window(owner):
                     self._pricingModeButtons = {}
                     for text, value in choices:
                         modeButton = button(parent=control, align=C.TOLEFT, minimumWidth=148,
-                            padRight=10, label=_nmb_tr(text), func=functools.partial(self.SetPricingMode, value))
+                            padRight=10, label=text, func=functools.partial(self.SetPricingMode, value))
                         highlight = Fill(bgParent=modeButton, color=(0.1, 0.65, 0.65, 0.2), state=C.UI_HIDDEN)
                         self._pricingModeButtons[value] = highlight
                 elif choices is None:
