@@ -1,55 +1,36 @@
 # NPC Market Buyers
 
-**0.1.38 private candidate — clearer adjustment state and a pricing shortcut.**
+**0.1.38 — wallet-mod compatibility and easier sell pricing.**
 
-Recommended price dims and disables the entire Adjustment (%) row. Below and
-Above restore it and retain the saved percentage. Left-clicking the Sell Items
-pricing icon fills prices; right-clicking opens Automatic pricing directly.
-Normal navigation still protects unsaved server-policy drafts. Payment code and
-native payloads remain unchanged from 0.1.37.
+The wallet source guard now recognizes compatible additive helpers and exports,
+including the reviewed PlayerBots extension. The original payment, receipt,
+routing and persistence contracts remain checked. Changed payment logic and
+ambiguous settlement evidence still fail closed; this does not approve arbitrary
+wallet rewrites. See [wallet compatibility](WALLET-COMPATIBILITY.md).
 
-**0.1.37 private candidate — price-fill mouse target fix.**
+**Automatic pricing** is a personal, per-character tab. It is **off by default**.
+Choose **Recommended price**, **Below by X%**, or **Above by X%**. Recommended
+grays out and disables Adjustment (%); the other modes restore your saved value.
 
-The price-fill icon is placed ahead of the native Sell Items drop area so clicks
-and hover hints can reach it. Its progress/result strip sits below the drop
-header rather than moving that header over the icon. Native import, export and
-drag/drop controls retain their targets. The action only fills prices; placing
-orders still requires the player's normal Sell click. Payment code and native
-payloads are unchanged from 0.1.36, whose exact enabled-update identity is retained.
+In the normal **Sell Items** window, **left-click** the pricing icon to fill
+prices using that rule; **right-click** it to open Automatic pricing directly.
+Visible progress and results explain filled, already matching and skipped rows.
+Native price initialization is kept separate from manual edits. **Keep manually
+edited prices** defaults to on. Missing quotes, immediate sales, read-only rows
+and stale replies are skipped. You still review and click **Sell** yourself.
+Personal pricing preferences do not change server buying policy or budgets.
+The shortcut also keeps the dashboard's unsaved-policy protection.
 
-**0.1.36 private candidate — clearer price filling and native initialization fix.**
+**Updating:** stop the client and server stack, back up the paired save/market
+state, then update through the Launcher or install the release ZIP normally.
+Reviewed enabled updates from public 0.1.34 and the intermediate private builds
+retain orders, settings and settlement journals. No relisting or database reset
+is needed. An update cannot invent proof for an ambiguous older payment.
 
-The Sell Items price-fill action uses a neutral native icon control rather than
-a framed button that resembles an enabled toggle. Clicking it shows progress and
-a visible result, including prices already matching and rows skipped for manual
-edits, immediate sales, missing quotes, read-only state, changes or errors.
-Native SetPrice and duration/tick initialization no longer count as manual edits.
-Typed prices and explicit clipboard price imports retain protection. The three
-pricing-rule captions are translated once. The normal sale still requires the
-player's final click. Financial source files and native payloads are unchanged
-from 0.1.35; the exact private 0.1.35 enabled-update identity is included.
-
-**0.1.35 private candidate — additive wallet compatibility and optional sale pricing.**
-
-The wallet guard accepts additive helpers and exports while checking the complete
-original wallet program and its financial wiring against the reviewed host.
-It does not detect mod names or require Docker Compose. Latest PlayerBots Native
-0.2.152.19 is covered by a pinned combined Windows Native GridCheck proof.
-Actual payment, receipt, routing and persistence changes remain guarded; arbitrary
-wallet rewrites require review. See [the wallet contract](WALLET-COMPATIBILITY.md).
-
-**Automatic pricing** is a new personal, per-character tab. Automatic filling is
-**off by default**. Choose Recommended price, Below by X%, or Above by X%.
-The percentage control activates for Below or Above, with a live example.
-The icon button in the normal **Sell Items** window applies the same rule on demand.
-**Keep manually edited prices** is on by default. Missing quotes, immediate sales,
-read-only rows and changed/closed rows are skipped. The normal native price control
-handles the filled value; the player still reviews and places the order.
-These personal preferences do not change the server's buying policy or budgets.
-
-The guarded enabled 0.1.34 update retains existing orders, settings, pending
-settlements and dispatch anchors. No financial tables are reset. This candidate
-is staged for local acceptance; it has not been published.
+Windows Native purchase/restart, interrupted settlement and local-client checks
+cover the new behavior. Existing Windows/Linux Native and Docker packaging and
+version support are retained; no new Linux/Docker purchase proof is claimed.
+See [qualification and limits](VERIFICATION.md).
 
 **0.1.34 — automatic settlement recovery and protected payment receipts.**
 

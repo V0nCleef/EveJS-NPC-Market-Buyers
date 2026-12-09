@@ -1,100 +1,55 @@
-# NPC Market Buyers 0.1.38 private candidate
+# NPC Market Buyers 0.1.38 qualification
 
-The Adjustment row uses 40% opacity and a disabled percentage control for
-Recommended, restoring full opacity and input for Above/Below without clearing
-the saved value. The existing settings checks cover mode changes and personal
-preferences. A new navigation check protects unsaved policy drafts; the client
-suite passes 104 checks and the pointer suite passes six, including separate
-left/right behavior and stale-advisor exclusion.
+The release code is identical to the accepted private 0.1.38 candidate. Only
+README/verification text changes for publication. The user confirmed the local
+Windows client behavior and provided screenshots of five filled prices and a
+repeat click reporting five already matching prices. Earlier local checks also
+confirmed the Above-by-5% action. Physical acceptance is user-reported; the
+automated UI evidence below uses CarbonUI contracts and CPU picking.
 
-The private GridCheck proof switches Recommended/Below/Above/Recommended/Above
-with a saved 5%, checks dimmed/enabled states, and fills from real quotes through
-native OnClick. It also executes the current client's native right-button release
-dispatcher to open the pricing page without filling or asking for another quote.
-Financial snapshots remain unchanged. CPU rendering, native method contracts and
-stubbed CarbonUI widgets are used; physical dimming/right-click acceptance still
-requires the local user check. No new Linux/Docker purchase proof is claimed.
+## Current UI and compatibility evidence
 
-The .37 button was accepted locally by the user, including a five-item fill and
-an Above-by-5% fill. All financial code and native payloads are unchanged in .38;
-its exact .37 enabled-update predecessor is retained. The candidate stays private.
+- 104 client checks and six native-pointer checks pass. They cover default-off
+  pricing, Recommended/Below/Above, manual protection, native initialization,
+  stale replies, row/window cleanup, left/right separation and unsaved drafts.
+- The final isolated GridCheck proof switches Recommended/Below/Above twice with
+  a saved 5%, checks dimmed/enabled states, and fills from 15 real quote RPCs.
+  The current client's native right-button release dispatcher opens the pricing
+  page without a fill or another quote. Financial snapshots stay unchanged.
+- The preceding combined PlayerBots GridCheck proof pins upstream commit
+  e0091d9ee4800eb5815107acabf8f86ee00790b8 (Native 0.2.152.19). An ordinary purchase
+  and restart after a durable buyer debit recover the original operation once;
+  a repeat restart changes no money, inventory, order or journal snapshots.
+  The roster seed/autowork were off; this is not a bot-population scale claim.
+- Generic additive wallet helpers/exports preserve the original AST and wiring.
+  Changed arithmetic, receipt limits, exports, routing and startup execution are
+  refused. Acorn 8.15.0 is vendored with its MIT license and verified provenance.
+- The enabled .34 update/rollback preserves pending settlements and owner anchors.
+  Private .35/.36 update identities and .36 rollback are covered by focused
+  checks; actual stopped .37 -> .38 Launcher update preserved all persistent
+  paired DB/WAL bytes and the client package before relaunch. Its only SHM change
+  was exactly reproduced by a read-only SQLite open on a disposable copy.
+- The pricing purchase proof placed and settled three synthetic orders through
+  the normal native market service, preserved an unlisted/manual unit, and
+  retained snapshots through restart. A separate proof tested five client
+  controls over same-type units which native inventory merged into one stack;
+  one explicit sale settled and the five unlisted units remained.
 
-## Preserved 0.1.37 private qualification
+## Release limits
 
-The paired build 3724492 toolbar, child-insertion and ButtonIcon.OnClick methods
-were selectively extracted into private reference evidence. Three new checks
-failed on .36: the native UI_NORMAL drop area intercepted the icon's mouse
-target and hint, and the result strip pushed the drop header down over the icon.
-All five pointer/layout checks pass after the correction; the 103 existing
-client checks also pass. No proprietary client code is included in this repository
-or the package.
+New end-to-end coverage is Windows Native on EveJS 261130.2 / client 3724492.
+Reviewed 261115.2, 261125.3 and 261126.2 source contracts and older native payloads
+remain supported. Existing Linux Native/Docker packaging routes are retained;
+there is no new .38 Linux or Docker purchase test or GUI claim. The installed
+private .38 has the same runtime code as this release and needs no reset.
+The earlier distinct private .30 still requires its exact guarded offline
+migration preflight; no predecessor or empty-settlement guard is relaxed.
 
-The isolated GridCheck proof used those native methods with a CPU rectangular
-pointer model and real authenticated quote RPCs. The picked icon's native OnClick
-filled one price, a second click reported a match, and a manual edit stayed
-protected. Six quote RPCs and zero order/payment writes were issued. Wallet,
-inventory, orders, receipts and financial journal snapshots were identical before
-and after. All owned QA processes were stopped. This is not a physical Trinity
-mouse or tooltip rendering test; current-client user acceptance remains pending.
-
-The exact .36 financial predecessor is byte-identical to the reviewed .35
-financial profile. Focused enabled-update/rollback checks preserve pending
-settlements and wallet anchors. No new Linux/Docker purchase proof is claimed.
-The candidate remains private.
-
-## Preserved 0.1.36 private qualification
-
-The caption regression reproduced the three generic request-error captions and
-now passes with the three intended translated labels. The client suite passes
-103 checks, including native SetPrice / OnDurationChanged, clipboard imports,
-manual edits, visible progress, empty rows, quote failures and already matching
-prices. A neutral native ButtonIcon replaces the framed action control.
-
-GridCheck exercised five independent price-control contracts after native
-initialization through the real quote RPC. All five filled; a sixth manual price
-stayed unchanged. A second click visibly reported five matches and one protected
-manual price. The native inventory grant merged the five same-type units into
-one stack; this was five client control contracts, not five stock inventory rows.
-One explicit normal sell order settled. The seller retained the other five of
-the six granted units, and a restart changed no wallet, inventory, order or
-journal snapshots. CarbonUI rendering was stubbed; the new icon's physical
-appearance still requires local user acceptance.
-
-Focused financial checks pass 107 tests, including the exact .35 pending-state
-update/rollback and public history recovery. All 12 financial source files and
-native payloads are byte-identical to .35. No new Linux/Docker purchase proof is
-claimed. The corrected candidate remains private.
-
-## Preserved 0.1.35 private qualification
-
-- General additive source contracts cover reviewed 261115.2, 261125.3,
-  261126.2 and 261130.2 hosts. A parser compares the original wallet syntax
-  tree and wiring; synthetic unrelated additions pass while changed arithmetic,
-  receipt limits, existing exports and new startup execution fail closed.
-- Pinned PlayerBots main e0091d9ee4800eb5815107acabf8f86ee00790b8,
-  Native 0.2.152.19: official 342-file Native package installed in a separate
-  synthetic 261130.2 world. Windows Node 26.13.1 GridCheck purchased an item,
-  stopped after a durable buyer debit, recovered the same operation automatically,
-  then restarted again with unchanged wallets, inventory, orders and journals.
-  The prior 1,114 synthetic operation rows remained present. PlayerBots roster
-  seeding and autowork were disabled; this is not a bot-population scale claim.
-- 0.1.34 enabled update and rollback preserve pending rows and dispatch anchors.
-  All nine released predecessor financial files are checked; a changed recovery
-  helper is rejected. Existing older predecessor identities remain distinct.
-- Client contracts exercise native SetPrice, default-off preferences, three
-  adjustment modes, stale replies, disconnect/close, manual-price protection,
-  per-character persistence and a 300-row fill. Eight language catalogues pass.
-- The pricing client contract also used 13 real GridCheck quote RPCs, filled
-  three synthetic sell rows, retained a fourth manually edited price and exercised
-  automatic filling on a newly attached row. The three orders were placed through
-  the normal market service, settled without relisting and restarted with all
-  money, inventory and journal snapshots unchanged. The unlisted unit remained
-  with its seller. CarbonUI rendering was stubbed; this was not a physical client.
-- New end-to-end coverage is Windows Native/headless. The rendered physical EVE
-  window and icon placement require local user acceptance. There is no new
-  Linux/Docker purchase proof; existing platform/backend support is retained.
-  Money receipt/persistence guards are unchanged. Original player files and the
-  played installation were not used or modified in this qualification.
+Original supplied player data and the live installation were not used by the
+release checks. Their copied/synthetic qualification and the explicitly requested
+stopped local installation were separate work. The release includes authored
+source, public stock-derived changes, licensed dependencies and generic fixtures;
+it excludes private saves, market databases, logs and retail client source.
 
 ## Preserved 0.1.34 qualification
 

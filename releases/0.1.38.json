@@ -1,8 +1,8 @@
 {
   "version": "0.1.38",
-  "status": "private-local-acceptance-candidate",
-  "sourceBaseRevision": "71f75536b8385564959352f79feb061283df8104",
-  "sha256": "1893df6cf1c3bbd7c7456fed560a781e173e83fb533359451e88ab691dba599a",
+  "status": "release",
+  "acceptedRuntimeRevision": "559fd2626573581f06ab8d3939428a0572fc03ca",
+  "sha256": "96d9e64f724966ee67e2aa35e70421b21e53c7fef80b1cd25f8364b93960051d",
   "updateMetadataSHA256": "2de06165d097884b0fb452c56a984083189a4801a5d0b25935e1c6654f75661d",
   "sourceMemberMapping": {
     "build-locales.py": {
@@ -351,7 +351,7 @@
     },
     "README.md": {
       "source": "README.md",
-      "sha256": "ece70d5ceb98ccf277469be69eac08d5a7a3ca65caec62ca363d7d17ab405523"
+      "sha256": "3fb6f399a3b9058a6c1ae2c2c226fb209acb8ac9a1f337f9578adf073e772d42"
     },
     "tools/build_linux_payload.py": {
       "source": "tools/build_linux_payload.py",
@@ -363,7 +363,7 @@
     },
     "VERIFICATION.md": {
       "source": "VERIFICATION.md",
-      "sha256": "b32170fd9430a3dab82ba4b84fe433b854e80a1c83977e163a99058de4f5acdf"
+      "sha256": "a7376f29548db08dac196aa64e79010c5f1fe216d39f89c34914695861e3d4f2"
     },
     "WALLET-COMPATIBILITY.md": {
       "source": "WALLET-COMPATIBILITY.md",
@@ -378,22 +378,19 @@
       "sha256": "bb63fd78f0f195fedf3255ac588c3256c94840c0303871e524c02cc3616e2d51"
     }
   },
-  "financialSourceUnchangedFrom": "0.1.37",
-  "nativePayloadUnchangedFrom": "0.1.37",
-  "changedArchiveMembers": [
-    "client/companion.py",
-    "client/hud.py",
-    "client/i18n.py",
-    "client/locales.json",
-    "client/sell_advisor.py",
-    "docker/financial-source-identity.json",
-    "evejs-launcher.mod.json",
-    "lib/activeUpdate.js",
-    "lib/financialAbiIdentities.json",
+  "runtimeIdenticalToAcceptedCandidate": true,
+  "changedFromCandidate": [
     "README.md",
-    "VERIFICATION.md",
-    "package.json"
+    "VERIFICATION.md"
   ],
-  "publicReleaseCreated": false,
-  "privatePlayerDataIncluded": false
+  "privatePlayerDataIncluded": false,
+  "qualification": {
+    "portable": 166,
+    "nativePassed": 294,
+    "nativePlatformSkipped": 9,
+    "legacyPassed": 3,
+    "clientChecks": 104,
+    "nativePointerChecks": 6,
+    "publicHistoryBothSQLitePaths": 31
+  }
 }
