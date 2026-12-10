@@ -1,4 +1,38 @@
-# NPC Market Buyers 0.1.38 qualification
+# NPC Market Buyers 0.1.39 private qualification
+
+The decimal regression reproduces valid 9/10/20-billion-ISK balances being
+rejected by .38. The fix adds exact canonical-decimal validation only after the
+old fixed precision check fails. Previously accepted cent values and persisted
+snapshot hashes remain unchanged. A 2,000-case signed cent-fraction sweep covers
+billion balances through the stock ten-trillion wallet limit. Legacy credits,
+debits and repeated proof restoration pass; malformed amounts, one-cent receipt
+contradictions, capped results and mismatched parties remain refused.
+
+Focused financial/recovery/anchor/compensation/update suites pass with both
+SQLite paths, including all 31 published history recovery regressions. The exact
+public .38 pending-update and rollback path preserves journals and owner anchors.
+Native payloads, wallet-owner source contracts and other monetary guards remain
+unchanged. No live installation or public release is modified by this work.
+
+Windows Native GridCheck first ran exact public .38 against a synthetic
+9,000,000,000.03 ISK seller balance. Two attempts were rejected with the precision
+error before moving money; the original sell order remained open. After the
+stopped candidate swap and next check, .39 bought that same order without
+relisting or rewriting the rejected history.
+
+A second purchase used a 20,000,000,000.01 buyer and 10,000,000,000.04 seller.
+The fixture lost the acknowledgement only after the seller credit was proven
+durable, then stopped. One exact authority receipt was removed only from this
+synthetic stopped database, with matching legacy proof and wallet rows retained.
+Ordinary restart restored that exact receipt as a duplicate, kept its original
+journal transaction ID and finished settlement. Seller gross/tax and buyer debit
+matched exact cents; the buyer was not debited again. A further restart preserved
+operation, funding, intent, sale, wallet, inventory, order and fill snapshots.
+Each seller's pre-existing inventory remained intact and the institutional buyer
+received exactly one granted/sold unit per case. No new Linux/Docker purchase or
+physical client test is claimed. The candidate remains unpublished.
+
+## Preserved 0.1.38 qualification
 
 The release code is identical to the accepted private 0.1.38 candidate. Only
 README/verification text changes for publication. The user confirmed the local

@@ -1,5 +1,15 @@
 # NPC Market Buyers
 
+**0.1.39 private candidate — valid billion-ISK decimal balances.**
+
+The money validator preserves existing cent values and saved owner anchors.
+When binary multiplication noise exceeds the old precision tolerance, it also
+accepts a canonical two-decimal amount only if its exact decimal cents agree
+with the safe rounded integer. Fractional-cent values, unsafe numbers and
+contradictory payment proof remain blocked. No balance, receipt or journal reset
+is part of this fix. The exact public 0.1.38 enabled-update identity is retained.
+This candidate is for isolated qualification; it has not been released.
+
 > **Installing the mod?** Get the [latest public release](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/latest).
 
 **0.1.38 — wallet-mod compatibility and easier sell pricing.**
