@@ -1,6 +1,6 @@
 # Native Linux support
 
-0.1.32 retains the exact reviewed x86_64 Bookworm/glibc payload selectors for
+0.1.39 retains the exact reviewed x86_64 Bookworm/glibc payload selectors for
 261125.3, 261126.2 and 261130.2, plus the separate 261115.2 payload. All stock
 compiler, source, executable, permission, ownership and installation bindings
 remain checked. Unknown versions have no unchecked fallback.
@@ -10,10 +10,14 @@ settings, history, receipts and immutable command fingerprints. Pending work
 blocks removal. Review exact financial identities before enabled updates.
 World schema 35 needs stock offline paired-save migration before 261130.2.
 
-Source/selection/lifecycle evidence does not establish a healthy purchase
-runtime. Linux Native and Docker purchasing/restarts remain unqualified due
-to QA clock/lease/engine faults. Proton/Steam Deck gameplay is not verified.
-No source or financial guard was weakened to force a pass.
+0.1.39 passed actual Native lifecycle, purchase, missing-authority receipt
+recovery and repeat-restart GridCheck checks on Ubuntu 24.04 WSL2 AMD64 with
+Node 26.13.1 / EveJS 261130.2. Billion-ISK buyer/seller balances and exact
+retained legacy proof were checked without another payment or item loss.
+The QA clock conflict from earlier runs was isolated and corrected for testing;
+no stock lease, source or money guard was bypassed. See VERIFICATION.md.
+This is headless backend proof. Physical Linux client, Proton/Steam Deck and
+ARM gameplay are not verified; older targets do not gain new purchase claims.
 
 The unchanged modern binary uses locked rustc 1.95.0 inputs. Shared source
 names retain 2611253 provenance. Rebuild metadata with

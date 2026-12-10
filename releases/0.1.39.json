@@ -1,8 +1,41 @@
 {
   "version": "0.1.39",
-  "status": "private-qualified-candidate",
   "sourceBaseRevision": "74059eb7a0cc7bc414a0ab1c6a39eb21dfb74e4e",
-  "sha256": "afefcb7f4aae1184340656bd72df707d7c559c38290e74adab2d2c72f5d38773",
+  "changedFromPublic0138": [
+    "docker/financial-source-identity.json",
+    "DOCKER-PORT.md",
+    "docs/LINUX_SUPPORT.md",
+    "evejs-launcher.mod.json",
+    "lib/activeUpdate.js",
+    "lib/financialAbiIdentities.json",
+    "lib/walletRecovery.js",
+    "README.md",
+    "VERIFICATION.md",
+    "package.json"
+  ],
+  "nativePayloadUnchangedFrom": "0.1.38",
+  "privatePlayerDataIncluded": false,
+  "liveInstallChanged": false,
+  "qualifiedRuntimeRevision": "b194ab25ccf7feaeb6bb5adc78bd95b3a11cc93c",
+  "qualifiedRuntimeArchiveSHA256": "afefcb7f4aae1184340656bd72df707d7c559c38290e74adab2d2c72f5d38773",
+  "runtimeIdenticalToQualifiedCandidate": true,
+  "publicationOnlyChanges": [
+    "DOCKER-PORT.md",
+    "docs/LINUX_SUPPORT.md",
+    "README.md",
+    "VERIFICATION.md"
+  ],
+  "qualification": {
+    "windowsNativeGridCheck": true,
+    "linuxNativeGridCheck": "Ubuntu 24.04 WSL2 AMD64",
+    "dockerGridCheck": "Debian 12 AMD64, fresh containers and Market restarts",
+    "linuxFinancialTestsEachSQLitePath": 113,
+    "publicHistoryTestsEachSQLitePath": 31,
+    "nativeLinuxLifecycle": 9,
+    "noDuplicateMoneyOrLostItems": true
+  },
+  "status": "release",
+  "sha256": "ec2fa5df1eea7489ef1050cc96bb5882f6ceee059acff58257ef0dde215753f5",
   "updateMetadataSHA256": "dda6cb88295d797505e7d2c5ef542172ce9e5de381d17ff796794d554e029d0f",
   "sourceMemberMapping": {
     "build-locales.py": {
@@ -71,11 +104,11 @@
     },
     "DOCKER-PORT.md": {
       "source": "DOCKER-PORT.md",
-      "sha256": "f60eec7d2e519db8323d4ad260ed7c92566c3995e818dcf24b7ee4e07f72cfd0"
+      "sha256": "09c545132b81adb2e336b882ca69b7875ff281e910df0652d44e91c92500cba5"
     },
     "docs/LINUX_SUPPORT.md": {
       "source": "docs/LINUX_SUPPORT.md",
-      "sha256": "ff2bce481f26958705b59357eeca2a78cc03c9b914f37e389c5acf7b5b53df02"
+      "sha256": "95ccdb668a37994a7fef0e28f75cce3dbeb012b2b461144b1a35395a1d618ecc"
     },
     "evejs-launcher.mod.json": {
       "source": "evejs-launcher.mod.json",
@@ -351,7 +384,7 @@
     },
     "README.md": {
       "source": "README.md",
-      "sha256": "005251be3d11832c691e7254ff447b74035a9ae3bd1544d0dac83ee2fd689934"
+      "sha256": "beb616d5d87084b9f07085103413ca06c64a222fb42eeee374d1324b33afc616"
     },
     "tools/build_linux_payload.py": {
       "source": "tools/build_linux_payload.py",
@@ -363,7 +396,7 @@
     },
     "VERIFICATION.md": {
       "source": "VERIFICATION.md",
-      "sha256": "4b64ce81ac79048111f0ae1f49f2e8a4f661bd76a6bf0c2db8c70a04566e6ff4"
+      "sha256": "2df5e1105503a80ef4b49b1b72ddf98853117a987d22f009d0c4010504caff26"
     },
     "WALLET-COMPATIBILITY.md": {
       "source": "WALLET-COMPATIBILITY.md",
@@ -377,19 +410,5 @@
       "source": "LICENSE",
       "sha256": "bb63fd78f0f195fedf3255ac588c3256c94840c0303871e524c02cc3616e2d51"
     }
-  },
-  "changedFromPublic0138": [
-    "docker/financial-source-identity.json",
-    "evejs-launcher.mod.json",
-    "lib/activeUpdate.js",
-    "lib/financialAbiIdentities.json",
-    "lib/walletRecovery.js",
-    "README.md",
-    "VERIFICATION.md",
-    "package.json"
-  ],
-  "nativePayloadUnchangedFrom": "0.1.38",
-  "privatePlayerDataIncluded": false,
-  "publicReleaseCreated": false,
-  "liveInstallChanged": false
+  }
 }

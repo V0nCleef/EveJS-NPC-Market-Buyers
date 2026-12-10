@@ -1,14 +1,20 @@
 # NPC Market Buyers
 
-**0.1.39 private candidate — valid billion-ISK decimal balances.**
+**0.1.39 — fixes purchases blocked by billion-ISK decimal balances.**
 
-The money validator preserves existing cent values and saved owner anchors.
-When binary multiplication noise exceeds the old precision tolerance, it also
-accepts a canonical two-decimal amount only if its exact decimal cents agree
-with the safe rounded integer. Fractional-cent values, unsafe numbers and
-contradictory payment proof remain blocked. No balance, receipt or journal reset
-is part of this fix. The exact public 0.1.38 enabled-update identity is retained.
-This candidate is for isolated qualification; it has not been released.
+Some valid balances, such as 9,000,000,000.03 ISK, could be rejected because of
+binary rounding noise. The validator now checks their exact decimal cents while
+preserving existing cent values and saved owner anchors. Genuine precision
+errors, unsafe numbers and contradictory payment proof remain blocked.
+
+Existing sell orders, settings and settlement journals survive the update.
+Interrupted purchases recover automatically after restart when the saved records
+prove it is safe; no relisting or database reset is needed. An update cannot
+reconstruct an ambiguous older payment from a current balance alone.
+
+GridCheck purchase, receipt-recovery and repeat-restart checks passed on Windows
+Native, Ubuntu WSL2 Native and Debian Docker for EveJS 261130.2 / Node 26.13.1.
+This is headless server/backend coverage; see [qualification](VERIFICATION.md).
 
 > **Installing the mod?** Get the [latest public release](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/latest).
 
@@ -35,13 +41,14 @@ The shortcut also keeps the dashboard's unsaved-policy protection.
 
 **Updating:** stop the client and server stack, back up the paired save/market
 state, then update through the Launcher or install the release ZIP normally.
-Reviewed enabled updates from public 0.1.34 and the intermediate private builds
+Reviewed enabled updates from public 0.1.34/0.1.38 and the intermediate private builds
 retain orders, settings and settlement journals. No relisting or database reset
 is needed. An update cannot invent proof for an ambiguous older payment.
 
-Windows Native purchase/restart, interrupted settlement and local-client checks
-cover the new behavior. Existing Windows/Linux Native and Docker packaging and
-version support are retained; no new Linux/Docker purchase proof is claimed.
+Current purchase/restart and receipt-recovery evidence covers Windows Native,
+Ubuntu WSL2 Native and Debian Docker. The unchanged pricing UI retains the
+prior Windows local-client acceptance; no physical Linux client or Docker
+Desktop launcher GUI acceptance is claimed.
 See [qualification and limits](VERIFICATION.md).
 
 **0.1.34 — automatic settlement recovery and protected payment receipts.**

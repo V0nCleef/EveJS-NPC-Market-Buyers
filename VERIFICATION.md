@@ -1,4 +1,4 @@
-# NPC Market Buyers 0.1.39 private qualification
+# NPC Market Buyers 0.1.39 qualification
 
 The decimal regression reproduces valid 9/10/20-billion-ISK balances being
 rejected by .38. The fix adds exact canonical-decimal validation only after the
@@ -12,7 +12,7 @@ Focused financial/recovery/anchor/compensation/update suites pass with both
 SQLite paths, including all 31 published history recovery regressions. The exact
 public .38 pending-update and rollback path preserves journals and owner anchors.
 Native payloads, wallet-owner source contracts and other monetary guards remain
-unchanged. No live installation or public release is modified by this work.
+unchanged. The live installation was not changed by qualification.
 
 Windows Native GridCheck first ran exact public .38 against a synthetic
 9,000,000,000.03 ISK seller balance. Two attempts were rejected with the precision
@@ -29,8 +29,44 @@ journal transaction ID and finished settlement. Seller gross/tax and buyer debit
 matched exact cents; the buyer was not debited again. A further restart preserved
 operation, funding, intent, sale, wallet, inventory, order and fill snapshots.
 Each seller's pre-existing inventory remained intact and the institutional buyer
-received exactly one granted/sold unit per case. No new Linux/Docker purchase or
-physical client test is claimed. The candidate remains unpublished.
+received exactly one granted/sold unit per case.
+
+## Linux Native and Docker
+
+The same immutable runtime passed headless GridCheck on Ubuntu 24.04 WSL2
+Native AMD64 and Debian 12 Docker AMD64, both with Node 26.13.1 / EveJS 261130.2.
+Native used the normal guarded install/verify and exact-input ELF Market daemon.
+Docker used persistent data, a separate private Market peer and real
+source/financial/image/peer/physical-database attestation. Recovery and repeat
+ran in fresh server containers, with Market restarts. No published ports were
+used. Each lane's 93 package members matched the qualified archive; this release
+changes only publication documentation from that archive.
+
+Both lanes settled the billion-ISK balances above. The seller's existing
+inventory stayed intact and each buyer received one unit per sale. Following
+a lost acknowledgement and the stopped removal of one exact authority receipt,
+normal startup restored the matching legacy proof with its original journal ID
+and no second payment. A repeat restart changed no wallet, item, order, fill or
+financial-journal snapshot. Each payment leg retained one authority and one
+legacy receipt. All intents were acknowledged, native saga cleared, World
+escrow fills/terminal holds empty, and all paired databases passed quick_check.
+
+Linux focused checks passed 113/113 with Node SQLite and 113/113 with production
+better-sqlite3, including all 31 public history regressions each. Native lifecycle
+checks passed 9/9. Windows focused financial/update checks passed with both
+SQLite paths, plus exact public .38 pending-update/rollback and older-stack
+regressions. Source, payload and release-package checks remain required.
+
+Fixtures used captured quotes, winning draws and Buyers-only due-time jumps;
+World/wallet timers and money/source guards remained real. Early QA attempts
+hit an NTP/VM clock conflict; the isolated QA time service was temporarily
+stopped for a stable clock, then restored. Fixture setup/scheduling and process
+reaping were corrected without changing product code or relaxing guards.
+
+No physical Linux client, Proton, Steam Deck, ARM or Docker Desktop launcher GUI
+acceptance is claimed. Older reviewed targets retain their source/payload
+support; this is not new end-to-end Linux purchase proof for every older target.
+Missing or contradictory payment proof still blocks unsafe recovery.
 
 ## Preserved 0.1.38 qualification
 
@@ -69,7 +105,7 @@ automated UI evidence below uses CarbonUI contracts and CPU picking.
   controls over same-type units which native inventory merged into one stack;
   one explicit sale settled and the five unlisted units remained.
 
-## Release limits
+## Preserved 0.1.38 release limits
 
 New end-to-end coverage is Windows Native on EveJS 261130.2 / client 3724492.
 Reviewed 261115.2, 261125.3 and 261126.2 source contracts and older native payloads
