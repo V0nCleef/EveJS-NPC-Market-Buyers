@@ -28,7 +28,7 @@ test('real sub-cent and unsafe/non-finite amounts remain blocked',()=>{
   assert.throws(()=>current.ownerSnapshotSHA(owner(value),target),/invalid receipt money precision/);
 });
 test('large-balance legacy credits and debits retain exact receipt arithmetic',()=>{
- for(const balance of [9000000000.03,10000000000.04,20000000000.01])for(const amount of [1,-1,100.01,-100.01]){
+ for(const balance of [9000000000.03,10000000000.04,20000000000.01])for(const amount of [1,-1,100.01,-100.01,9000000000.03,-9000000000.03]){
   const f=legacy(balance,amount),before=structuredClone(f.owner);
   assert.equal(current.matchingLegacy(f.owner,f.payload,f.key).delta,amount);assert.deepEqual(f.owner,before);
  }
