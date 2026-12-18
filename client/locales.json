@@ -3049,6 +3049,86 @@
       "价格查询失败：{count}。",
       "価格取得に失敗：{count}件。",
       "가격 조회 실패: {count}."
+    ],
+    "over_cap": [
+      "Over limit",
+      "Über Limit",
+      "Hors limite",
+      "Sobre el límite",
+      "Выше лимита",
+      "超出上限",
+      "上限超過",
+      "한도 초과"
+    ],
+    "not_eligible": [
+      "Ineligible",
+      "Nicht möglich",
+      "Non éligible",
+      "No apto",
+      "Недоступно",
+      "不符合条件",
+      "対象外",
+      "구매 불가"
+    ],
+    "budgets": [
+      "Budgets",
+      "Budgets",
+      "Budgets",
+      "Presupuestos",
+      "Бюджеты",
+      "预算",
+      "予算",
+      "예산"
+    ],
+    "price_preview": [
+      "PRICE PREVIEW",
+      "PREISVORSCHAU",
+      "APERÇU DU PRIX",
+      "VISTA PREVIA DEL PRECIO",
+      "ПРЕДПРОСМОТР ЦЕНЫ",
+      "价格预览",
+      "価格プレビュー",
+      "가격 미리보기"
+    ],
+    "price_shortcuts": [
+      "Sell Items\nLeft-click the price button to fill prices.\nRight-click to open these settings.",
+      "Verkauf\nLinksklick auf die Preistaste füllt die Preise aus.\nRechtsklick öffnet diese Einstellungen.",
+      "Vente\nClic gauche pour remplir les prix.\nClic droit pour ouvrir ces paramètres.",
+      "Venta\nClic izquierdo para rellenar los precios.\nClic derecho para abrir estos ajustes.",
+      "Продажа\nЛевая кнопка мыши заполняет цены.\nПравая кнопка открывает эти настройки.",
+      "出售物品\n左键点击价格按钮可填写价格。\n右键点击可打开这些设置。",
+      "アイテム売却\n価格ボタンを左クリックして価格を入力。\n右クリックで設定を開きます。",
+      "아이템 판매\n가격 버튼을 왼쪽 클릭하면 가격이 입력됩니다.\n오른쪽 클릭하면 이 설정이 열립니다."
+    ],
+    "purchase_settings": [
+      "Buying",
+      "Einkauf",
+      "Achats",
+      "Compras",
+      "Покупки",
+      "采购",
+      "購入",
+      "구매"
+    ],
+    "price_rules": [
+      "Price rules",
+      "Preisregeln",
+      "Règles de prix",
+      "Reglas de precio",
+      "Правила цен",
+      "价格规则",
+      "価格ルール",
+      "가격 규칙"
+    ],
+    "price_source_tab": [
+      "Price source",
+      "Preisquelle",
+      "Source des prix",
+      "Origen del precio",
+      "Источник цен",
+      "价格来源",
+      "価格ソース",
+      "가격 출처"
     ]
   }
 }

@@ -1,0 +1,12 @@
+{
+  "version": "0.1.40",
+  "sourceBaseRevision": "6a883e6fa5732e1b85d150419dfdef45a8870f9b",
+  "nativePayloadUnchangedFrom": "0.1.39",
+  "assets": {
+    "NPC-Market-Buyers-0.1.40.managed-update.json": "839376fb94adeaab1f9d115b50251e32dc3e4324515fea302bfa4ae7a9fa30d3",
+    "NPC-Market-Buyers-0.1.40.update.json": "a87272a2e66b23bf9c008efffb8378aaebd878b575dc06188083951e894a8463",
+    "NPC-Market-Buyers-0.1.40.zip": "a16ed3e35acac4f42fd717f026532324e1f1778d22dcbbea942bd0a19874b702",
+    "NPC-Market-Buyers-0.1.40.zip.sha256": "8fc94acab8481d6ced68f51564f609a3f85348215f6c5998d9c8df0b6fb36ca5",
+    "SHA256SUMS": "6bbd5253fa7b44076188d79920595d484c80af662c8c9f8ec103d770ddd15b3d"
+  }
+}

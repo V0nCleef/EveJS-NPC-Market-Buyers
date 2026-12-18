@@ -83,6 +83,19 @@ def _nmb_make_window(owner):
     red = (1.0, 0.32, 0.36, 1.0)
     border = (0.24, 0.39, 0.43, 0.5)
 
+    def stripe(parent, color, top=0):
+        return Fill(parent=parent, align=C.TOPLEFT, left=0, top=top, width=3, height=18,
+                    color=color, state=C.UI_DISABLED)
+
+    def caption(parent, text, **kwargs):
+        kwargs.setdefault('color', muted)
+        kwargs.setdefault('fontsize', 13)
+        kwargs.setdefault('maxLines', 1)
+        kwargs.setdefault('state', C.UI_NORMAL)
+        widget = label(parent, text, **kwargs)
+        widget.hint = widget.text
+        return widget
+
     class FooterButton(Button):
         # Native Button.Update_Size_ replaces width/height with its intrinsic
         # size. Give it a real size contract rather than stretching TOALL.
@@ -254,18 +267,27 @@ def _nmb_make_window(owner):
             self._sourceStatusKey = None
             self._focusOffline = False
             self._focusPriceSource = False
-            Fill(bgParent=self.content, color=(0.025, 0.043, 0.055, 0.98))
+            self._orderCount = None
+            self._phase = None
+            self._pose = 'awake'
+            self._configurePanel = 'policy'
+            Fill(bgParent=self.content, color=(.031, .059, .082, .99))
             Frame(bgParent=self.content, color=border)
-            self.head = Container(parent=self.content, align=C.TOTOP, height=138, padding=(24, 16, 24, 12))
-            brand = Container(parent=self.head, align=C.TOPLEFT, top=3, width=48, height=50)
+            self.head = Container(parent=self.content, align=C.TOTOP, height=112)
+            Fill(bgParent=self.head, color=(.048, .098, .14, 1.))
+            portrait = Container(parent=self.head, align=C.TOPLEFT, left=15, width=114, height=111)
+            brand = Container(parent=portrait, align=C.CENTER, width=48, height=50)
             Frame(bgParent=brand, color=border)
             for index, height in enumerate((25, 44, 33, 18)):
                 Fill(parent=brand, align=C.BOTTOMLEFT, left=index * 12, width=9, height=height,
-                     color=(0.6, 0.75, 0.79, 0.85), state=C.UI_DISABLED)
-            title = Container(parent=self.head, align=C.TOTOP, height=72, padding=(68, 0, 360, 0))
-            label(title, _nmb_tr('app_name').upper(), fontsize=27, bold=True, color=teal)
-            label(title, 'dashboard_subtitle', fontsize=15, color=muted, padTop=5)
-            self.statusRail = Container(parent=self.head, align=C.TOPRIGHT, width=340, height=102, top=5)
+                     color=(.55,.74,.83,.85), state=C.UI_DISABLED)
+            self._lyra = _NmbLyra(self, portrait, brand)
+            self.accent = self._lyra.color
+            Fill(parent=self.head, align=C.TOTOP, height=1, color=self.accent, state=C.UI_DISABLED)
+            title = Container(parent=self.head, align=C.TOTOP, height=73, padding=(150, 11, 398, 0))
+            caption(title, _nmb_tr('app_name').upper(), fontsize=25, bold=True, color=white)
+            self._lyraHint = caption(title, 'loading', fontsize=15, color=self.accent, padTop=6)
+            self.statusRail = Container(parent=self.head, align=C.TOPRIGHT, width=375, height=102, top=5)
             self.engineStatus = Container(parent=self.statusRail, align=C.TOPLEFT, width=340, height=30)
             self.engineDot = Container(parent=self.engineStatus, align=C.TOPLEFT, top=3, width=22, height=22, state=C.UI_DISABLED)
             self.statusLabel = label(self.engineStatus, 'loading', align=C.TOPLEFT, left=36, top=4, width=304, fontsize=16)
@@ -279,16 +301,16 @@ def _nmb_make_window(owner):
             self.priceStatus.OnClick = self.OpenPriceSourceSettings
             self.priceDot = Container(parent=self.priceStatus, align=C.TOPLEFT, top=3, width=22, height=22, state=C.UI_DISABLED)
             self.priceLabel = label(self.priceStatus, '', align=C.TOPLEFT, left=36, top=4, width=304, fontsize=16)
-            meta = Container(parent=self.head, align=C.TOTOP, height=30)
+            meta = Container(parent=self.head, align=C.TOTOP, height=30, padding=(150,0,382,0))
             self.referenceLabel = label(meta, 'loading', align=C.TOPLEFT, fontsize=15, color=muted)
             self.modeBadge = Container(parent=meta, align=C.TOPLEFT, top=-3, width=150, height=28)
             Frame(bgParent=self.modeBadge, color=border)
             Fill(bgParent=self.modeBadge, color=(0.07, 0.12, 0.15, 0.9))
             self.modeLabel = label(self.modeBadge, '', align=C.CENTER, fontsize=14, color=white)
             Fill(parent=self.head, align=C.TOBOTTOM, height=1, color=border, state=C.UI_DISABLED)
-            self.footer = Container(parent=self.content, align=C.TOBOTTOM, height=116, padding=(24, 8, 24, 12))
+            self.tabRow = Container(parent=self.content, align=C.TOTOP, height=40, padding=(18,5,18,8))
+            self.footer = Container(parent=self.content, align=C.TOBOTTOM, height=59, padding=(19,5,19,7))
             Fill(parent=self.footer, align=C.TOTOP, height=1, color=border, state=C.UI_DISABLED)
-            self.tabRow = Container(parent=self.footer, align=C.TOTOP, height=40, padTop=8)
             self.buttonRow = Container(parent=self.footer, align=C.TOTOP, height=40, padTop=8)
             self.tabs, self.tabLines, self.tabBackgrounds = {}, {}, {}
             for key, text in (('orders', 'orders_tab'), ('configure', 'configure_tab'), ('pricing', 'pricing_tab'), ('activity', 'activity_tab'), ('statistics', 'statistics_tab')):
@@ -297,7 +319,7 @@ def _nmb_make_window(owner):
                 self.tabs[key] = tab
                 self.tabBackgrounds[key] = Fill(bgParent=tab, color=(0.1, 0.65, 0.65, 0.15),
                                                state=C.UI_DISABLED if key == self._page else C.UI_HIDDEN)
-                self.tabLines[key] = Fill(parent=tab, align=C.TOBOTTOM, height=2, color=teal,
+                self.tabLines[key] = Fill(parent=tab, align=C.TOBOTTOM, height=2, color=self.accent,
                                            state=C.UI_DISABLED if key == self._page else C.UI_HIDDEN)
             self.closeButton = button(parent=self.buttonRow, align=C.TORIGHT,
                                       label='close', func=self.CloseByUser, padLeft=10)
@@ -307,13 +329,67 @@ def _nmb_make_window(owner):
                                        label='reload', func=self.ReloadPolicy, padLeft=10, state=C.UI_HIDDEN)
             self.refreshButton = button(parent=self.buttonRow, align=C.TORIGHT,
                                         label='refresh', func=self.Refresh, padLeft=10)
-            self.recoveryButton = button(parent=meta, align=C.TOPRIGHT,
+            self.recoveryButton = button(parent=self.tabRow, align=C.TORIGHT,
                                          label='check_recovery', func=self.CheckRecovery, state=C.UI_HIDDEN)
-            self.notice = label(self.content, '', align=C.TOBOTTOM, height=54, padding=(24, 6, 24, 6), color=muted, fontsize=13, maxLines=2)
+            self.notice = label(self.buttonRow, '', align=C.TOALL, padding=(4, 1, 8, 0), color=muted, fontsize=13, maxLines=2, state=C.UI_NORMAL)
             self.body = Container(parent=self.content, align=C.TOALL, padding=(24, 0, 24, 0))
             self._loading = False
+            self._intro = None
+            if getattr(owner, 'session', None):
+                self.PrepareFirstPaint()
             self.Refresh()
+            if self._intro is not None:
+                owner.spawn(self.FirstPaint)
             owner.spawn(self.Poll)
+
+        def PrepareFirstPaint(self):
+            # The native frame and its close control stay usable throughout.
+            self._intro = Container(parent=self.content, idx=0, align=C.TOALL, state=C.UI_NORMAL)
+            Fill(bgParent=self._intro, color=(.031, .059, .082, 1.))
+            center = Container(parent=self._intro, align=C.CENTER, width=360, height=118)
+            mark = Container(parent=center, align=C.CENTER, width=40, height=36, top=-40)
+            for index, height in enumerate((18, 32, 23, 13)):
+                Fill(parent=mark, align=C.BOTTOMLEFT, left=index * 11, width=7, height=height,
+                     color=self.accent, state=C.UI_DISABLED)
+            label(center, _nmb_tr('app_name').upper(), align=C.CENTER, top=9, bold=True, fontsize=19, color=white)
+            label(center, 'loading', align=C.CENTER, top=40, fontsize=15, color=self.accent)
+
+        def Reveal(self):
+            intro, self._intro = self._intro, None
+            if intro is not None and not intro.destroyed:
+                intro.Close()
+
+        def FirstPaint(self):
+            # Local presentation only. Never wait on another market request.
+            started = time.time()
+            portraitStart = None
+            try:
+                for step in range(300):
+                    if not self.Valid() or self._intro is None:
+                        return
+                    if self._busy:
+                        if time.time()-started >= 4.:
+                            return
+                    else:
+                        if portraitStart is None:
+                            portraitStart = time.time()
+                        if self._lyra.failure or self._lyra.closed:
+                            return
+                        if self._lyra.sprite is not None:
+                            texture = getattr(self._lyra.sprite, 'texture', None)
+                            atlas = getattr(texture, 'atlasTexture', None)
+                            if atlas is None or getattr(atlas, 'isGood', True):
+                                owner.sleep(16)
+                                return
+                        elif not self._lyra.loading:
+                            return
+                        if time.time()-portraitStart >= .9:
+                            self._lyra.close()
+                            return
+                    owner.sleep(16)
+            finally:
+                if self.Valid():
+                    self.Reveal()
 
         def PageCallback(self, key):
             return lambda *args: self.SelectPage(key)
@@ -324,6 +400,8 @@ def _nmb_make_window(owner):
 
         def SetNotice(self, text, error=False):
             if self.Valid():
+                if text == 'dashboard_notice' and not error:
+                    text = {'configure':'policy_scope','pricing':'pricing_intro'}.get(self._page, '')
                 self.notice.text = _nmb_text(_nmb_tr(text) if text in _NMB_TRANSLATIONS['en'] else text)
                 self.notice.hint = self.notice.text
                 self.notice.color = amber if error else muted
@@ -339,7 +417,9 @@ def _nmb_make_window(owner):
             if self._dirty:
                 self.SetNotice('save_before_tab', True)
                 return
+            self._orderCount = None
             self._page = key
+            self.UpdateLyra()
             self._renderSignature = None
             if self._busy:
                 self._serial += 1
@@ -365,12 +445,18 @@ def _nmb_make_window(owner):
                 self._state = state
                 self._config = dict(state.get('config') or {})
                 self._revision = state.get('revision')
-                self.RenderSummary()
+                self.RenderSummary(deferPortrait=self._intro is not None and self._page == 'orders')
                 if self._page == 'orders':
                     result = owner.request('NpcMarketGetOrders')
                     if self.Valid() and serial == self._serial:
                         self._orderSummary = result.get('summary') or {}
-                        self.RenderOrders(result.get('orders') or [])
+                        rows = result.get('orders')
+                        if not isinstance(rows, list):
+                            raise _NmbUiError(_nmb_tr('invalid_response'))
+                        count = self._orderSummary.get('activeCount')
+                        self._orderCount = count if type(count) in (int, long) and count >= len(rows) else None
+                        self.UpdateLyra()
+                        self.RenderOrders(rows)
                 elif self._page == 'activity':
                     result = owner.request('NpcMarketActivity', _nmb_json.dumps({'scope': self._activityScope,
                         'cursor': self._activityCursors[self._activityPage]}))
@@ -386,14 +472,19 @@ def _nmb_make_window(owner):
                 else:
                     self.RenderConfigure()
             except Exception as error:
-                self.SetNotice(_nmb_error_text(error), True)
+                if self.Valid() and serial == self._serial:
+                    self.Reveal()
+                    self._orderCount = None
+                    self._phase = 'unavailable'
+                    self.UpdateLyra()
+                    self.SetNotice(_nmb_error_text(error), True)
             finally:
                 self._busy = False
                 if self._refreshQueued and self.Valid():
                     self._refreshQueued = False
                     self.Refresh()
 
-        def RenderSummary(self):
+        def RenderSummary(self, deferPortrait=False):
             config = self._config
             status = self._state.get('status') or {}
             reference = _nmb_reference_name(config)
@@ -412,6 +503,7 @@ def _nmb_make_window(owner):
                 state = ('active' if status.get('running') else 'stopped') if config.get('enabled') else 'paused'
                 if status.get('ready') is False:
                     state = 'unavailable'
+            self._phase = state
             self.statusLabel.text = _nmb_tr(state)
             offline = bool(config.get('offlinePurchases'))
             offlineState = ('catching_up' if status.get('catchingUp') else 'on') if offline else 'off'
@@ -443,6 +535,27 @@ def _nmb_make_window(owner):
             else:
                 self.SetNotice('dashboard_notice', owner.advisor is None)
 
+            if state not in ('active', 'paused') or status.get('lastError') or status.get('pending'):
+                self.Reveal()
+            if not deferPortrait or self._intro is None:
+                self.UpdateLyra()
+
+        def UpdateLyra(self):
+            status = self._state.get('status') or {}
+            self._pose = _nmb_pose(status, self._orderCount, self._page == 'orders', self._phase)
+            text = _nmb_tr({'configure':'buyer_policy', 'pricing':'pricing_tab',
+                            'activity':'market_activity', 'statistics':'earnings_over_time'}.get(self._page, 'orders_tab'))
+            if self._pose == 'snooze':
+                text = _nmb_tr('no_orders')
+            elif self._phase in ('unavailable', 'recovery_pending', 'recovery_blocked', 'recovering',
+                                  'retrying', 'settling', 'buying_error', 'paused', 'stopped'):
+                text = _nmb_tr(self._phase)
+            elif self._page == 'orders' and self._orderCount is not None:
+                text = _nmb_tr('order_count', count=units(self._orderCount))
+            self._lyraHint.text = self._lyraHint.hint = _nmb_text(u'LYRA   /   ' + text)
+            self._lyraHint.color = amber if self._pose == 'alert' else self.accent
+            self._lyra.show(self._pose)
+
         def CheckRecovery(self, *args):
             if not self.Valid() or getattr(self, '_checkingRecovery', False):
                 return
@@ -450,6 +563,8 @@ def _nmb_make_window(owner):
                 self.SetNotice('draft_kept', True)
                 return
             self._checkingRecovery = True
+            self._orderCount = None
+            self.UpdateLyra()
             self.SetNotice('checking_recovery')
             owner.spawn(self.CheckRecoveryWork)
 
@@ -559,12 +674,13 @@ def _nmb_make_window(owner):
                 owner.diagnostic('NPC market help popup unavailable')
 
         def Heading(self, key, count=None):
-            strip = Container(parent=self.body, align=C.TOTOP, height=88 if key == 'my_sell_orders' else 58, padBottom=10)
-            title = label(strip, key, align=C.TOPLEFT, top=8, fontsize=20, bold=True)
+            strip = Container(parent=self.body, align=C.TOTOP, height=70 if key == 'my_sell_orders' else 41, padBottom=6)
+            stripe(strip, self.accent, 11)
+            title = label(strip, key, align=C.TOPLEFT, left=12, top=8, fontsize=18, bold=True)
             Fill(parent=strip, align=C.TOBOTTOM, height=1, color=border, state=C.UI_DISABLED)
             if count is not None:
                 text = _nmb_tr('order_count' if key == 'my_sell_orders' else 'activity_count', count=count)
-                badge = Container(parent=strip, align=C.TOPLEFT, left=title.textwidth+18, top=7, height=28, state=C.UI_DISABLED)
+                badge = Container(parent=strip, align=C.TOPLEFT, left=title.textwidth+28, top=7, height=28, state=C.UI_DISABLED)
                 Frame(bgParent=badge, color=border)
                 Fill(bgParent=badge, color=(0.1, 0.65, 0.65, 0.08))
                 badgeText = label(badge, text, align=C.CENTER, color=teal, fontsize=14)
@@ -581,6 +697,16 @@ def _nmb_make_window(owner):
             page = {'my_sell_orders': 'orders', 'market_activity': 'activity'}.get(key)
             if page:
                 mode = self.ViewMode(page)
+                views = Container(parent=self.body, align=C.TOTOP, height=34, padBottom=6)
+                for option in ('icons', 'list', 'details'):
+                    control = Button(parent=views, align=C.TORIGHT, label=_nmb_tr('view_' + option),
+                                     padLeft=6, func=functools.partial(self.SetViewMode, page, option))
+                    if option == mode:
+                        Fill(parent=control, align=C.TOBOTTOM, height=2, color=self.accent, state=C.UI_DISABLED)
+                if page == 'orders':
+                    caption(views, 'dashboard_notice', align=C.TOPLEFT, top=8, width=510)
+                else:
+                    caption(views, 'help_net', align=C.TOPLEFT, top=8, width=510)
                 self._viewButton = MenuButtonIcon(parent=strip, align=C.TOPRIGHT, top=7,
                     width=28, height=28, iconSize=16, texturePath=self.ViewIcon(mode),
                     get_menu_func=functools.partial(self.ViewMenu, page),
@@ -616,6 +742,7 @@ def _nmb_make_window(owner):
             mode = self.ViewMode('orders')
             signature = _nmb_json.dumps(self._orderSummary, sort_keys=True) + _nmb_json.dumps([(o.get('orderID'), o.get('quantity'), o.get('volRemaining'), o.get('volEntered'), o.get('originalQuantity'), o.get('price'),
                 [(o.get('preview') or {}).get(k) for k in ('referencePrice','referenceKind','pricePercent','chancePercent','reason','warning','minQuantity','maxQuantity')]) for o in rows], sort_keys=True)
+            signature = unicode(self._phase) + signature
             if self._renderSignature == ('orders', mode, signature):
                 return
             self._renderSignature = ('orders', mode, signature)
@@ -623,74 +750,7 @@ def _nmb_make_window(owner):
             self._orderQuantities = {}
             self.ClearBody()
             self.Heading('my_sell_orders', self._orderSummary.get('activeCount', len(rows)))
-            if mode != 'details':
-                self.RenderCompactOrders(rows, mode, previous)
-                return
-            columns = [('item_order', .225), ('original', .11), ('remaining', .11),
-                       ('unit_price', .165), ('tq_price', .165), ('your_price', .105), ('npc_chance', .12)]
-            header = Container(parent=self.body, align=C.TOTOP, height=34)
-            for key, fraction in columns:
-                cell = Container(parent=header, align=C.TOLEFT_PROP, width=fraction)
-                label(cell, key, fontsize=13, color=muted, padding=(8, 0, 6, 0))
-            scroll = ScrollContainer(parent=self.body, align=C.TOALL)
-            if not rows:
-                label(scroll, 'no_orders', padding=18, color=muted)
-            for order in rows[:200]:
-                panel = Container(parent=scroll, align=C.TOTOP, height=138, padBottom=5)
-                Fill(bgParent=panel, color=(0.045, 0.073, 0.089, 0.8))
-                Fill(parent=panel, align=C.TOBOTTOM, height=1, color=border, state=C.UI_DISABLED)
-                preview = order.get('preview') or order.get('evaluation') or {}
-                orderID = field(order, ('orderID', 'id'), '?')
-                remaining = int(field(order, ('volRemaining', 'volumeRemaining', 'quantity'), 0))
-                original = field(order, ('volEntered', 'originalQuantity', 'vol_entered'))
-                validOriginal = isinstance(original, (int, long)) and original >= remaining and original > 0
-                sold = original - remaining if validOriginal else None
-                self._orderQuantities[unicode(orderID)] = remaining
-                if unicode(orderID) in previous and previous[unicode(orderID)] != remaining:
-                    flash = Fill(bgParent=panel, color=(0.32, 0.88, 0.86, 0.16))
-                    motion(flash, 1.0, 0.0)
-                values = [None, units(original) if validOriginal else _nmb_tr('unknown'), units(remaining), _nmb_isk(order.get('price')),
-                    _nmb_isk(preview['referencePrice']) if preview.get('referencePrice') else _nmb_tr('no_quote'),
-                    '{:.1f}%'.format(_nmb_number(preview.get('pricePercent'))) if preview.get('pricePercent') is not None else '-',
-                    _nmb_tr('chance', chance=_nmb_number(preview.get('chancePercent'))) if preview else _nmb_tr('not_quoted')]
-                top = Container(parent=panel, align=C.TOTOP, height=80)
-                for index, ((key, fraction), value) in enumerate(zip(columns, values)):
-                    cell = Container(parent=top, align=C.TOLEFT_PROP, width=fraction)
-                    if index == 0:
-                        item_icon(cell, order.get('typeID'))
-                        names = Container(parent=cell, align=C.TOALL, padding=(84, 10, 8, 0))
-                        label(names, type_name(order.get('typeID')), bold=True, maxLines=2)
-                        label(names, _nmb_tr('order', order=orderID), color=muted, fontsize=13, padTop=4)
-                    else:
-                        label(cell, value, padding=(8, 17, 6, 0), fontsize=16,
-                              color=teal if index == 6 else white, bold=index in (2, 6), maxLines=2)
-                        if index == 3 or index == 4 and preview.get('referencePrice'):
-                            label(cell, _nmb_readable_isk(order.get('price') if index == 3 else preview['referencePrice']),
-                                padding=(8, 3, 6, 0), fontsize=12, color=muted, maxLines=1)
-                        if index == 4 and preview.get('referencePrice') and preview.get('referenceKind') in ('eve_average', 'local_buy_order'):
-                            label(cell, 'local_buy_offer' if preview.get('referenceKind') == 'local_buy_order' else 'eve_average', padding=(8, 3, 6, 0), fontsize=13, color=amber)
-                progress = Container(parent=panel, align=C.TOTOP, height=48)
-                actions = Container(parent=progress, align=C.TOLEFT_PROP, width=columns[0][1])
-                self.CancelButton(actions, orderID, type_name(order.get('typeID')), align=C.TOPLEFT, left=8, top=2)
-                trackGroup = Container(parent=progress, align=C.TOLEFT_PROP, width=.275)
-                explanation = _nmb_tr('help_sold', original=units(original), sold=units(sold), remaining=units(remaining)) if validOriginal else _nmb_tr('help_original_unknown')
-                self.Help(trackGroup, 'help_sold_title', explanation, left=6, top=1)
-                trackParent = Container(parent=trackGroup, align=C.TOTOP, height=14, padding=(38, 5, 12, 0))
-                Frame(bgParent=trackParent, color=border)
-                Fill(bgParent=trackParent, color=(0.09, 0.14, 0.17, 1.0))
-                fraction = float(remaining) / original if validOriginal else 0.0
-                Fill(parent=trackParent, align=C.TOLEFT_PROP, width=fraction, color=teal,
-                     state=C.UI_DISABLED if fraction > 0 else C.UI_HIDDEN)
-                detail = _nmb_tr('remaining_progress', remaining=units(remaining), original=units(original)) if validOriginal else _nmb_tr('original_unknown')
-                detailCell = Container(parent=progress, align=C.TOLEFT_PROP, width=.29, padding=(10, 3, 12, 0))
-                label(detailCell, detail, fontsize=14, color=muted, maxLines=2)
-                fairCell = Container(parent=progress, align=C.TOALL, padding=(12, 3, 12, 0))
-                message = _nmb_preview_message(preview, self._config)
-                if preview.get('reason') == 'eligible':
-                    message = _nmb_tr({'high':'high_short','low':'low_short'}.get(preview.get('warning'), 'fair_short'))
-                label(fairCell, message, fontsize=13, color=amber if preview.get('warning') in ('high', 'low', 'unavailable') else muted, maxLines=3)
-            if len(rows) >= 200:
-                label(scroll, 'first_orders', color=muted)
+            self.RenderCompactOrders(rows, mode, previous)
 
         def OrderPresentation(self, order):
             preview = order.get('preview') or order.get('evaluation') or {}
@@ -706,10 +766,13 @@ def _nmb_make_window(owner):
             message = _nmb_preview_message(preview, self._config)
             values = [None, units(original) if validOriginal else _nmb_tr('unknown'), units(remaining),
                 _nmb_isk(order.get('price')), reference, percent, chance]
+            if self._phase in ('recovery_blocked','recovery_pending','recovering','unavailable','paused','stopped','buying_error'):
+                values[6] = u'—'
+                message = _nmb_tr(self._phase) + u'  /  ' + message
             helpText = u'{}\n{}: {}\n{}: {} ({})\n{}: {}\n{}: {}\n{}\n{}'.format(
                 _nmb_tr('order', order=orderID), _nmb_tr('unit_price'), _nmb_isk_explained(order.get('price')), _nmb_tr('tq_price'),
                 _nmb_isk_explained(preview['referencePrice']) if preview.get('referencePrice') else reference,
-                _nmb_tr(source), _nmb_tr('your_price'), percent, _nmb_tr('npc_chance'), chance, progress, message)
+                _nmb_tr(source), _nmb_tr('your_price'), percent, _nmb_tr('npc_chance'), values[6], progress, message)
             if preview.get('minQuantity') is not None and preview.get('maxQuantity') is not None:
                 helpText += u'\n' + _nmb_tr('batch_preview', minimum=units(preview['minQuantity']), maximum=units(preview['maxQuantity']))
             return dict(preview=preview, orderID=orderID, remaining=remaining, original=original,
@@ -717,74 +780,107 @@ def _nmb_make_window(owner):
                 unitCaption=_nmb_readable_isk(order.get('price')),
                 referenceCaption=_nmb_readable_isk(preview['referencePrice']) if preview.get('referencePrice') else '')
 
+        def StockBar(self, parent, info):
+            track = Container(parent=parent, align=C.TOBOTTOM, height=4, padding=(8,0,8,5), state=C.UI_DISABLED)
+            Fill(bgParent=track, color=border)
+            ratio = float(info['remaining']) / info['original'] if info['validOriginal'] else 0.
+            if ratio > 0:
+                Fill(parent=track, align=C.TOLEFT_PROP, width=ratio, color=self.accent, state=C.UI_DISABLED)
+
         def RenderCompactOrders(self, rows, mode, previous):
-            columns = [('item_order', .225), ('original', .11), ('remaining', .11),
-                ('unit_price', .165), ('tq_price', .165), ('your_price', .105), ('npc_chance', .12)]
-            if mode == 'list':
-                header = Container(parent=self.body, align=C.TOTOP, height=34)
+            gridMode = mode == 'icons'
+            dense = mode == 'list'
+            columns = (('item_order', .222), ('remaining', .183), ('unit_price', .143),
+                       ('tq_price', .142), ('your_price', .089), ('npc_chance', .089))
+            if not gridMode:
+                header = Container(parent=self.body, align=C.TOTOP, height=29)
+                Fill(bgParent=header, color=(.065, .115, .15, 1.))
                 for key, fraction in columns:
                     cell = Container(parent=header, align=C.TOLEFT_PROP, width=fraction)
-                    label(cell, key, fontsize=13, color=muted, padding=(8, 0, 6, 0))
+                    text = _nmb_tr('remaining') + u' / ' + _nmb_tr('original') if key == 'remaining' else _nmb_tr(key)
+                    caption(cell, text, fontsize=12, padding=(8, 5, 1, 0))
             scroll = ScrollContainer(parent=self.body, align=C.TOALL)
-            grid = FlowContainer(parent=scroll, align=C.TOTOP, contentSpacing=(10, 10), autoHeight=True) if mode == 'icons' else None
             if not rows:
-                label(scroll, 'no_orders', padding=18, color=muted)
-            for order in rows[:200]:
+                empty = Container(parent=scroll, align=C.TOTOP, height=134)
+                label(empty, 'no_orders', align=C.CENTER, fontsize=18, color=muted)
+                return
+            grid = FlowContainer(parent=scroll, align=C.TOTOP, contentSpacing=(10, 10), autoHeight=True) if gridMode else None
+            for index, order in enumerate(rows[:200]):
                 info = self.OrderPresentation(order)
-                self._orderQuantities[unicode(info['orderID'])] = info['remaining']
-                panel = Container(parent=grid if grid is not None else scroll, align=C.TOPLEFT if grid is not None else C.TOTOP,
-                    width=252 if grid is not None else 0, height=316 if grid is not None else 112,
-                    padBottom=0 if grid is not None else 4)
-                Fill(bgParent=panel, color=(0.045, 0.073, 0.089, .85))
-                Frame(bgParent=panel, color=border)
-                self.CancelButton(panel, info['orderID'], type_name(order.get('typeID')),
-                    align=C.TOPLEFT, left=12, top=278 if grid is not None else 80)
-                if unicode(info['orderID']) in previous and previous[unicode(info['orderID'])] != info['remaining']:
-                    motion(Fill(bgParent=panel, color=(.32, .88, .86, .16)), 1.0, 0.0)
-                if grid is not None:
-                    item_icon(panel, order.get('typeID'))
-                    names = Container(parent=panel, align=C.TOPLEFT, left=84, top=12, width=156, height=62)
-                    label(names, type_name(order.get('typeID')), bold=True, maxLines=2)
-                    label(names, _nmb_tr('order', order=info['orderID']), fontsize=13, color=muted, padTop=4)
-                    for index, key in ((1, 'original'), (2, 'remaining')):
-                        cell = Container(parent=panel, align=C.TOPLEFT, left=12+(index-1)*120, top=82, width=108, height=43)
-                        label(cell, key, fontsize=12, color=muted, maxLines=1)
-                        label(cell, info['values'][index], fontsize=15, bold=index == 2, padTop=4, maxLines=1)
-                    label(panel, info['values'][3], align=C.TOPLEFT, left=12, top=131, width=228, fontsize=16, bold=True, maxLines=1)
-                    label(panel, info['unitCaption'], align=C.TOPLEFT, left=12, top=152, width=228, fontsize=12, color=muted, maxLines=1)
-                    label(panel, u'{}: {} ({})'.format(_nmb_tr(info['source']), info['values'][4], info['values'][5]),
-                        align=C.TOPLEFT, left=12, top=176, width=228, fontsize=12, color=muted, maxLines=2)
-                    label(panel, info['referenceCaption'], align=C.TOPLEFT, left=12, top=210, width=228, fontsize=12, color=muted, maxLines=1)
-                    label(panel, u'{}: {}'.format(_nmb_tr('npc_chance'), info['values'][6]),
-                        align=C.TOPLEFT, left=12, top=245, width=196, fontsize=14,
-                        color=teal if info['preview'].get('reason') == 'eligible' else amber, bold=True, maxLines=1)
-                    self.Help(panel, type_name(order.get('typeID')), info['helpText'], left=216, top=242)
-                    fraction = float(info['remaining']) / info['original'] if info['validOriginal'] else 0.0
-                    track = Container(parent=panel, align=C.TOBOTTOM, height=3, state=C.UI_DISABLED)
-                    Fill(bgParent=track, color=border)
-                    Fill(parent=track, align=C.TOLEFT_PROP, width=fraction, color=teal,
-                        state=C.UI_DISABLED if fraction > 0 else C.UI_HIDDEN)
-                    panel.hint = info['helpText']
-                    panel.state = C.UI_NORMAL
-                else:
-                    for index, ((key, fraction), value) in enumerate(zip(columns, info['values'])):
-                        cell = Container(parent=panel, align=C.TOLEFT_PROP, width=fraction)
-                        if index == 0:
-                            item_icon(cell, order.get('typeID'), size=36)
-                            names = Container(parent=cell, align=C.TOALL, padding=(54, 8, 8, 0))
-                            label(names, type_name(order.get('typeID')), bold=True, fontsize=14, maxLines=1)
-                            label(names, _nmb_tr('order', order=info['orderID']), fontsize=12, color=muted, padTop=4)
-                        elif index == 6:
-                            self.Help(cell, type_name(order.get('typeID')), info['helpText'], left=6, top=12)
-                            label(cell, value, padding=(36, 16, 4, 0), fontsize=14, bold=True,
-                                color=teal if info['preview'].get('reason') == 'eligible' else amber, maxLines=1)
-                        else:
-                            label(cell, value, padding=(8, 12, 6, 0), fontsize=14, bold=index == 2, maxLines=1)
-                            if index in (3, 4):
-                                label(cell, info['unitCaption'] if index == 3 else info['referenceCaption'],
-                                    padding=(8, 3, 6, 0), fontsize=12, color=muted, maxLines=1)
-                            if index == 4 and info['preview'].get('referencePrice') and info['source'] != 'tq_trade_hub':
-                                label(cell, info['source'], padding=(8, 4, 6, 0), fontsize=12, color=amber, maxLines=1)
+                vals, preview = info['values'], info['preview']
+                name = type_name(order.get('typeID'))
+                key = unicode(info['orderID'])
+                remaining = info['remaining']
+                self._orderQuantities[key] = remaining
+                blocked = vals[6] == u'—'
+                tone = amber if blocked or preview.get('reason') != 'eligible' or preview.get('warning') in ('high','low') else teal
+                panel = Container(parent=grid if gridMode else scroll, align=C.TOPLEFT if gridMode else C.TOTOP,
+                    width=300 if gridMode else 0, height=154 if gridMode else (43 if dense else 67), state=C.UI_NORMAL)
+                panel.hint = info['helpText']
+                if key in previous and previous[key] != remaining:
+                    motion(Fill(bgParent=panel, color=(.35, .85, .92, .22)), 1., 0.)
+                Fill(bgParent=panel, color=(.064,.114,.145,.9) if gridMode or index%2 else (.045,.079,.106,.95))
+                if tone == amber:
+                    stripe(panel, amber, 10)
+                detail = _nmb_tr('remaining_progress', remaining=vals[2], original=vals[1]) if info['validOriginal'] else _nmb_tr('original_unknown')
+                if gridMode:
+                    item_icon(panel, order.get('typeID'), size=42)
+                    caption(panel, name, align=C.TOPLEFT, left=60, top=8, width=136, color=white, bold=True, fontsize=15)
+                    caption(panel, _nmb_tr('order', order=key), align=C.TOPLEFT, left=60, top=30, width=137)
+                    caption(panel, vals[6], align=C.TOPRIGHT, left=5, top=10, width=81, color=tone, fontsize=15, bold=True)
+                    caption(panel, vals[3], align=C.TOPLEFT, left=10, top=57, width=154, color=white, fontsize=15, bold=True)
+                    caption(panel, info['unitCaption'], align=C.TOPLEFT, left=10, top=79, width=139)
+                    caption(panel, _nmb_tr(info['source']), align=C.TOPLEFT, left=155, top=57, width=138, color=muted)
+                    caption(panel, vals[4], align=C.TOPLEFT, left=155, top=79, width=139, color=white if preview.get('referencePrice') else amber)
+                    caption(panel, vals[2]+u' / '+vals[1], align=C.TOPLEFT, left=10, top=110, width=141)
+                    self.Help(panel, name, info['helpText'], left=154, top=106)
+                    self.CancelButton(panel, key, name, align=C.TOPRIGHT, left=7, top=101)
+                    self.StockBar(panel, info)
+                    continue
+                Fill(parent=panel, align=C.TOBOTTOM, height=1, color=border, state=C.UI_DISABLED)
+                for j, (title, fraction) in enumerate(columns):
+                    cell = Container(parent=panel, align=C.TOLEFT_PROP, width=fraction)
+                    if j == 0:
+                        icon = item_icon(cell, order.get('typeID'), size=28 if dense else 43)
+                        icon.top = 6 if dense else 10
+                        self.Help(cell, name, info['helpText'], left=42 if dense else 58, top=10 if dense else 20)
+                        names = Container(parent=cell, align=C.TOALL, padding=(69 if dense else 88, 3 if dense else 9, 3, 0))
+                        caption(names, name, bold=True, color=white, fontsize=14 if dense else 15)
+                        caption(names, _nmb_tr('order', order=key), fontsize=12, padTop=1 if dense else 4)
+                    elif j == 1:
+                        caption(cell, vals[2]+u' / '+vals[1], fontsize=14, color=white, padding=(8,9,3,0))
+                        if not dense:
+                            caption(cell, detail, fontsize=12, padding=(8,3,3,0))
+                        self.StockBar(cell, info)
+                    else:
+                        value = vals[j+1]
+                        main = caption(cell, value, padding=(8,4 if dense else 9,2,0), fontsize=14 if dense else 15,
+                            color=tone if j == 5 else white, bold=j in (2,5))
+                        if j in (2,3):
+                            main.hint = _nmb_isk_explained(order.get('price')) if j == 2 else info['helpText']
+                            extra = info['unitCaption'] if j == 2 else _nmb_tr(info['source'])
+                            if j == 3 and not preview.get('referencePrice'):
+                                extra = ''
+                            caption(cell, extra, padding=(8,1 if dense else 3,0,0), fontsize=12,
+                                color=amber if j == 3 and info['source'] != 'tq_trade_hub' else muted)
+                        if j == 4 and not dense:
+                            caption(cell, info['referenceCaption'], fontsize=12, padding=(8,4,0,0))
+                        if j == 5:
+                            warning = preview.get('warning')
+                            note = 'over_cap' if preview.get('reason') == 'price_cap' else ('no_quote' if not preview.get('referencePrice') else 'fair_short')
+                            if blocked:
+                                note = 'paused'
+                            elif preview.get('reason') in ('quote_pending','quote_error','thin_market','stale_quote','budget_limit','demand_limit'):
+                                note = 'not_quoted' if not preview.get('referencePrice') else 'not_eligible'
+                            elif preview.get('reason') == 'eligible':
+                                note = {'high':'high_short','low':'low_short'}.get(warning,'fair_short')
+                            elif preview.get('referencePrice') and preview.get('reason') != 'price_cap':
+                                note = 'not_eligible'
+                            noteLabel = caption(cell, note, padding=(8,0 if dense else 3,1,0), fontsize=12,
+                                color=amber if tone == amber else muted)
+                            noteLabel.hint = info['helpText']
+                actions = Container(parent=panel, align=C.TOALL)
+                self.CancelButton(actions, key, name, align=C.TOPRIGHT, left=4, top=5 if dense else 17)
             if len(rows) >= 200:
                 label(scroll, 'first_orders', color=muted)
 
@@ -834,8 +930,8 @@ def _nmb_make_window(owner):
         def RenderCompactActivity(self, rows, mode):
             columns = [('activity_time', .09), ('activity_event', .32), ('quantity', .09),
                 ('unit_price', .17), ('net_received', .20), ('activity_state', .13)]
-            if mode == 'list':
-                header = Container(parent=self.body, align=C.TOTOP, height=32)
+            if mode != 'icons':
+                header = Container(parent=self.body, align=C.TOTOP, height=26)
                 for key, fraction in columns:
                     cell = Container(parent=header, align=C.TOLEFT_PROP, width=fraction)
                     label(cell, key, fontsize=13, color=muted, padding=(8, 0, 6, 0))
@@ -851,38 +947,33 @@ def _nmb_make_window(owner):
                     if mode == 'icons':
                         grid = FlowContainer(parent=scroll, align=C.TOTOP, contentSpacing=(10, 10), autoHeight=True)
                 panel = Container(parent=grid if grid is not None else scroll, align=C.TOPLEFT if grid is not None else C.TOTOP,
-                    width=304 if grid is not None else 0, height=340 if grid is not None else 80,
+                    width=304 if grid is not None else 0, height=203 if grid is not None else (87 if mode == 'details' else 59),
                     padBottom=0 if grid is not None else 4, state=C.UI_NORMAL)
                 Fill(bgParent=panel, color=(.045, .073, .089, .85))
                 Frame(bgParent=panel, color=border)
                 panel.hint = info['helpText']
                 if grid is not None:
-                    clock = label(panel, info['clock'], align=C.TOPLEFT, left=12, top=10, fontsize=13, color=muted)
-                    if info['details'].get('offlinePurchase'):
-                        clock.state = C.UI_NORMAL; clock.hint = _nmb_tr('offline_time_hint')
-                    self.Help(panel, info['title'], info['helpText'], left=268, top=7)
-                    image = Container(parent=panel, align=C.TOPLEFT, left=4, top=30, width=78, height=78)
                     if info['purchase']:
-                        item_icon(image, info['details'].get('typeID'))
+                        item_icon(panel, info['details'].get('typeID'), size=43)
                     else:
-                        event_icon(image, info['kind'], info['resolved'], info['rejected'], info['color'])
-                    titleBox = Container(parent=panel, align=C.TOPLEFT, left=88, top=42, width=204, height=64)
-                    label(titleBox, info['title'], fontsize=15, bold=True, maxLines=3)
+                        event_icon(panel, info['kind'], info['resolved'], info['rejected'], info['color'])
+                    self.Help(panel, info['title'], info['helpText'], left=272, top=10)
+                    caption(panel, info['title'], align=C.TOPLEFT, left=71, top=10, width=195, color=white, bold=True, maxLines=2)
+                    caption(panel, info['clock'], align=C.TOPLEFT, left=71, top=50, width=190)
+                    caption(panel, info['status'], align=C.TOPLEFT, left=12, top=75, width=281, color=info['color'])
                     if info['purchase']:
-                        label(panel, _nmb_tr('purchase_detail', quantity=units(info['quantity']), price=info['unit']),
-                            align=C.TOPLEFT, left=12, top=116, width=280, fontsize=14, maxLines=2)
-                        label(panel, info['unitCaption'], align=C.TOPLEFT, left=12, top=153, width=280, fontsize=12, color=muted, maxLines=1)
-                        label(panel, info['breakdown'], align=C.TOPLEFT, left=12, top=176, width=280, fontsize=12, color=muted, maxLines=4)
-                        label(panel, info['order'], align=C.TOPLEFT, left=12, top=244, width=280, fontsize=12, color=muted, maxLines=1)
-                        label(panel, info['net'], align=C.TOPLEFT, left=12, top=267, width=280, fontsize=17, color=teal, bold=True, maxLines=1)
-                        label(panel, info['netCaption'], align=C.TOPLEFT, left=12, top=290, width=280, fontsize=12, color=muted, maxLines=1)
+                        caption(panel, info['net'], align=C.TOPLEFT, left=12, top=99, width=280, fontsize=18, color=teal, bold=True)
+                        caption(panel, info['netCaption'], align=C.TOPLEFT, left=12, top=123, width=280)
+                        caption(panel, info['breakdown'], align=C.TOPLEFT, left=12, top=142, width=280, fontsize=12, maxLines=2)
+                        caption(panel, info['order'], align=C.TOPLEFT, left=12, top=180, width=280)
                     else:
-                        label(panel, info['message'], align=C.TOPLEFT, left=12, top=116, width=280, fontsize=14, color=muted, maxLines=4)
-                    label(panel, info['status'], align=C.TOPLEFT, left=12, top=317 if info['purchase'] else 218,
-                        width=280, fontsize=11, color=info['color'], maxLines=1)
+                        caption(panel, info['message'], align=C.TOPLEFT, left=12, top=105, width=278, maxLines=4)
                 else:
                     values = [info['clock'], info['title'], units(info['quantity']) if info['purchase'] else u'—',
                         info['unit'], info['net'], _nmb_tr(info['status'])]
+                    if mode == 'details':
+                        meta = Container(parent=panel, align=C.TOBOTTOM, height=27, padding=(12,0,6,0))
+                        caption(meta, info['breakdown'] if info['purchase'] else info['message'], color=muted, fontsize=13)
                     for index, ((key, fraction), value) in enumerate(zip(columns, values)):
                         cell = Container(parent=panel, align=C.TOLEFT_PROP, width=fraction)
                         if index == 1:
@@ -894,7 +985,7 @@ def _nmb_make_window(owner):
                                 thumbnail.top = 7
                             self.Help(cell, info['title'], info['helpText'], left=68, top=21)
                             content = Container(parent=cell, align=C.TOALL, padding=(100, 9, 8, 0))
-                            label(content, value, fontsize=14, bold=True, maxLines=2)
+                            caption(content, value, fontsize=14, bold=True, color=white)
                             if info['purchase']:
                                 label(content, info['order'], fontsize=12, color=muted, padTop=3, maxLines=1)
                         else:
@@ -909,10 +1000,14 @@ def _nmb_make_window(owner):
 
         def RenderPricing(self):
             self.ClearBody()
-            self.Heading('pricing_tab')
             scroll = ScrollContainer(parent=self.body, align=C.TOALL)
             self._configScroll = scroll
-            label(scroll, 'pricing_intro', align=C.TOTOP, padding=(18, 8, 18, 18), fontsize=15, color=muted)
+            grid = Container(parent=scroll, align=C.TOTOP, height=370, padTop=24)
+            form = Container(parent=grid, align=C.TOLEFT_PROP, width=.56, padRight=14)
+            preview = Container(parent=grid, align=C.TOALL, padding=(14,4,10,24))
+            Fill(bgParent=preview, color=(.06,.115,.15,1.))
+            Fill(parent=preview, align=C.TOTOP, height=2, color=self.accent)
+            caption(preview, 'price_preview', padding=(22,22,18,20), fontsize=16, color=self.accent, bold=True)
             self._pricingLoading = True
             preferences = _nmb_pricing_values()
             self._pricingEditors = {}
@@ -921,33 +1016,37 @@ def _nmb_make_window(owner):
                     ('mode', 'pricing_mode', 'pricing_mode_help', [('pricing_recommended', 'recommended'), ('pricing_below', 'below'), ('pricing_above', 'above')]),
                     ('percent', 'pricing_percent', 'pricing_percent_help', None),
                     ('keepManual', 'pricing_keep_manual', 'pricing_keep_manual_help', [('on', True), ('off', False)])):
-                row = Container(parent=scroll, align=C.TOTOP, height=70, padding=(0, 0, 0, 4))
+                row = Container(parent=form, align=C.TOTOP, height=70, padding=(0, 0, 0, 4))
                 self.Help(row, title, _nmb_tr(helpKey), left=18, top=12)
-                label(row, title, align=C.TOPLEFT, left=52, top=15, width=480, fontsize=15)
+                caption(row, title, align=C.TOPLEFT, left=52, top=12, width=295, fontsize=15, color=white, maxLines=2)
                 if key == 'mode':
                     row.height = 108
-                    control = Container(parent=row, align=C.TOPLEFT, left=52, top=48, width=960, height=40)
+                    control = Container(parent=row, align=C.TOPLEFT, left=14, top=48, width=532, height=40)
                     control._nmb_mode = preferences[key]
                     control.GetValue = lambda: self._pricingEditors['mode']._nmb_mode
                     self._pricingModeButtons = {}
                     for text, value in choices:
-                        modeButton = button(parent=control, align=C.TOLEFT, minimumWidth=148,
+                        modeButton = button(parent=control, align=C.TOLEFT, minimumWidth=131,
                             padRight=10, label=text, func=functools.partial(self.SetPricingMode, value))
                         highlight = Fill(bgParent=modeButton, color=(0.1, 0.65, 0.65, 0.2), state=C.UI_HIDDEN)
                         self._pricingModeButtons[value] = highlight
                 elif choices is None:
                     self._pricingPercentRow = row
-                    control = SingleLineEditFloat(parent=row, align=C.TOPRIGHT, left=18, top=8, width=330,
+                    control = SingleLineEditFloat(parent=row, align=C.TOPRIGHT, left=10, top=8, width=192,
                         setvalue=preferences[key], minValue=0.0, maxValue=100.0, decimalPlaces=2,
                         OnChange=self.PricingChanged)
                 else:
-                    control = Combo(parent=row, align=C.TOPRIGHT, left=18, top=8, width=330,
+                    control = Combo(parent=row, align=C.TOPRIGHT, left=10, top=8, width=192,
                         options=[(_nmb_tr(text), value) for text, value in choices], select=preferences[key],
                         callback=self.PricingChanged)
                 self._pricingEditors[key] = control
                 control.OnMouseWheel = self.ConfigMouseWheel
-            self._pricingExample = label(scroll, '', align=C.TOTOP, padding=(18, 16, 18, 10), fontsize=17, color=teal)
-            label(scroll, 'pricing_reference_help', align=C.TOTOP, padding=(18, 8, 18, 8), fontsize=15, color=muted)
+            reference = caption(preview, _nmb_tr('tq_price') + u'    ' + _nmb_isk(100000),
+                padding=(22,4,18,8), fontsize=16, color=muted)
+            reference.hint = _nmb_tr('pricing_reference_help')
+            self._pricingExample = caption(preview, '', padding=(22,4,16,24), fontsize=29, color=teal, bold=True)
+            Fill(parent=preview, align=C.TOTOP, height=1, color=border, state=C.UI_DISABLED)
+            label(preview, 'price_shortcuts', padding=(22,22,18,4), fontsize=15, color=white)
             self._pricingLoading = False
             self.UpdatePricingExample(preferences)
 
@@ -958,7 +1057,8 @@ def _nmb_make_window(owner):
             for mode, highlight in self._pricingModeButtons.items():
                 highlight.state = C.UI_DISABLED if mode == preferences['mode'] else C.UI_HIDDEN
             price = _nmb_price_recommendation({'preview': {'referencePrice': 100000}}, preferences)
-            self._pricingExample.text = _nmb_tr('pricing_example', reference=_nmb_isk(100000), price=_nmb_isk(price))
+            self._pricingExample.text = _nmb_isk(price)
+            self._pricingExample.hint = _nmb_tr('pricing_example', reference=_nmb_isk(100000), price=_nmb_isk(price))
 
         def SetPricingMode(self, mode, *args):
             if mode not in ('recommended', 'below', 'above') or not self.Valid():
@@ -993,7 +1093,6 @@ def _nmb_make_window(owner):
         def RenderConfigure(self):
             self._renderSignature = None
             self.ClearBody()
-            self.Heading('configure_tab')
             scroll = ScrollContainer(parent=self.body, align=C.TOALL)
             allowed = bool(self._state.get('canConfigure'))
             self._loading = True
@@ -1005,12 +1104,28 @@ def _nmb_make_window(owner):
             self._resetButtons = {}
             self._defaultConfig = dict(self._state.get('defaultConfig') or {})
             self._moneyCaptions = {}
-            self.Section(scroll, 'buying_group')
-            self.Choice(scroll, 'enabled', [('paused', False), ('enabled', True)])
-            self.Choice(scroll, 'ironMode', [('iron_mode', True), ('limited_mode', False)])
-            self.Choice(scroll, 'offlinePurchases', [('off', False), ('on', True)])
-            self.Section(scroll, 'batch_group')
-            self.Choice(scroll, 'randomBatch', [('random_batches', True), ('fixed_batches', False)])
+            self._settingsLayout = Container(parent=scroll, align=C.TOTOP, height=422, padTop=16)
+            rail = Container(parent=self._settingsLayout, align=C.TOLEFT, width=234)
+            Fill(parent=rail, align=C.TORIGHT, width=1, color=border, state=C.UI_DISABLED)
+            caption(rail, 'buyer_policy', padding=(4,10,6,20), bold=True, fontsize=15, color=muted)
+            host = Container(parent=self._settingsLayout, align=C.TOALL, padding=(34,0,15,0))
+            self._panels, self._panelMarks = {}, {}
+            for name, title in (('policy','purchase_settings'), ('rules','price_rules'),
+                                ('source','price_source_tab'), ('budget','budgets')):
+                slot = Container(parent=rail, align=C.TOTOP, height=52)
+                control = button(parent=slot, align=C.TOPLEFT, minimumWidth=206, label=title,
+                                 func=functools.partial(self.ShowPolicyPanel, name))
+                self._panelMarks[name] = stripe(control, self.accent, 11)
+                self._panels[name] = Container(parent=host, align=C.TOALL, state=C.UI_HIDDEN)
+                if name == 'budget':
+                    self._budgetTab = slot
+            left = self._panels['policy']
+            self.Section(left, 'buying_group')
+            self.Choice(left, 'enabled', [('paused', False), ('enabled', True)])
+            self.Choice(left, 'ironMode', [('iron_mode', True), ('limited_mode', False)])
+            self.Choice(left, 'offlinePurchases', [('off', False), ('on', True)])
+            self.Section(left, 'batch_group')
+            self.Choice(left, 'randomBatch', [('random_batches', True), ('fixed_batches', False)])
             groups = [('batch_fields', [('minimumBatchPercent', 'number'), ('batchPercent', 'number')]),
                 ('pricing_group', [('chanceAtReference', 'number'), ('maxPricePercent', 'number'),
                     ('warnAbovePercent', 'number'), ('warnBelowPercent', 'number')]),
@@ -1018,22 +1133,24 @@ def _nmb_make_window(owner):
                 ('limits_group', [('dailyBudgetISK', 'money'), ('sellerDailyBudgetISK', 'money'),
                     ('cycleBudgetISK', 'money'), ('tqDailyVolumePercent', 'number')])]
             for title, fields in groups:
+                target = {'batch_fields':'policy', 'pricing_group':'rules', 'quote_group':'source', 'limits_group':'budget'}[title]
+                host = self._panels[target]
                 if title != 'batch_fields':
-                    self._configSections[title] = self.Section(scroll, title)
+                    self._configSections[title] = self.Section(host, title)
                 if title == 'quote_group':
-                    self.Choice(scroll, 'useEveAveragePrices', [('tq_trade_hub', False), ('eve_average', True)])
-                    self.ReferenceChoices(scroll)
+                    self.Choice(host, 'useEveAveragePrices', [('tq_trade_hub', False), ('eve_average', True)])
+                    self.ReferenceChoices(host)
                 for key, kind in fields:
-                    row = self.ConfigRow(scroll, key)
+                    row = self.ConfigRow(host, key)
                     if kind == 'integer':
-                        control = SingleLineEditInteger(parent=row, align=C.TOPRIGHT, left=row._nmb_control_offset, width=330, top=8,
+                        control = SingleLineEditInteger(parent=row, align=C.TOPRIGHT, left=row._nmb_control_offset, width=row._nmb_width, top=8,
                             fontsize=15, setvalue=int(self._config.get(key) or 0), minValue=0,
                             maxValue=2147483647, OnChange=self.Changed)
                     elif kind == 'money':
                         # Same native control/precision as Wallet -> Transfer.
                         # GetValue returns a number; display separators never
                         # enter the policy payload or dirty-value comparison.
-                        control = SingleLineEditFloat(parent=row, align=C.TOPRIGHT, left=row._nmb_control_offset, width=330, top=8,
+                        control = SingleLineEditFloat(parent=row, align=C.TOPRIGHT, left=row._nmb_control_offset, width=row._nmb_width, top=8,
                             fontsize=15, setvalue=self._config.get(key, 0), minValue=0.0,
                             maxValue=1e12, decimalPlaces=2, OnChange=self.Changed)
                         row.height = 82
@@ -1041,7 +1158,7 @@ def _nmb_make_window(owner):
                             width=330, fontsize=14, color=muted, maxLines=1)
                     else:
                         value = _nmb_numeric_text(self._config.get(key, 0)) if kind == 'number' else unicode(self._config.get(key, 0))
-                        control = SingleLineEditText(parent=row, align=C.TOPRIGHT, left=row._nmb_control_offset, width=330, top=8,
+                        control = SingleLineEditText(parent=row, align=C.TOPRIGHT, left=row._nmb_control_offset, width=row._nmb_width, top=8,
                             fontsize=15, setvalue=value, OnChange=self.Changed)
                     self._editors[key] = (control, kind)
                     control.OnMouseWheel = self.ConfigMouseWheel
@@ -1063,7 +1180,7 @@ def _nmb_make_window(owner):
                 ('referenceRegionID', _nmb_region_choices(self._config), self._referenceRegion, self.ReferenceRegionChanged),
                 ('referenceStationID', choices, station, self.Changed)):
                 row = self.ConfigRow(parent, key)
-                control = Combo(parent=row, align=C.TOPRIGHT, left=row._nmb_control_offset, top=8, width=330, fontsize=15,
+                control = Combo(parent=row, align=C.TOPRIGHT, left=row._nmb_control_offset, top=8, width=row._nmb_width, fontsize=15,
                                 options=options, select=selected, callback=callback)
                 self._editors[key] = (control, 'choice')
                 control.OnMouseWheel = self.ConfigMouseWheel
@@ -1106,7 +1223,19 @@ def _nmb_make_window(owner):
             self._focusPriceSource = False
             self.FocusSetting('useEveAveragePrices')
 
+        def ShowPolicyPanel(self, which, *args):
+            if not self.Valid() or which not in self._panels:
+                return
+            if which == 'budget' and self._editors['ironMode'][0].GetValue():
+                which = 'policy'
+            self._configurePanel = which
+            for name, panel in self._panels.items():
+                panel.state = C.UI_NORMAL if name == which else C.UI_HIDDEN
+                self._panelMarks[name].state = C.UI_DISABLED if name == which else C.UI_HIDDEN
+                self._panelMarks[name].parent.opacity = 1. if name == which else .68
+
         def FocusSetting(self, key):
+            self.ShowPolicyPanel('source' if key == 'useEveAveragePrices' else 'policy')
             row = self._configRows.get(key)
             if row is None:
                 return
@@ -1120,14 +1249,14 @@ def _nmb_make_window(owner):
             self.ShowHelp(self._configHelpIcons[key])
 
         def Section(self, parent, text):
-            row = Container(parent=parent, align=C.TOTOP, height=44, padTop=8)
+            row = Container(parent=parent, align=C.TOTOP, height=36, padTop=3)
             Fill(parent=row, align=C.TOTOP, height=1, color=border, state=C.UI_DISABLED)
             label(row, text, fontsize=15, color=teal, padTop=9)
             return row
 
         def Choice(self, parent, key, choices):
             row = self.ConfigRow(parent, key)
-            control = Combo(parent=row, align=C.TOPRIGHT, left=row._nmb_control_offset, top=8, width=330, fontsize=15,
+            control = Combo(parent=row, align=C.TOPRIGHT, left=row._nmb_control_offset, top=8, width=row._nmb_width, fontsize=15,
                 options=[(_nmb_tr(text), value) for text, value in choices],
                 select=self._config.get(key), callback=self.Changed)
             self._editors[key] = (control, 'choice')
@@ -1135,7 +1264,7 @@ def _nmb_make_window(owner):
             control.state = C.UI_NORMAL if self._state.get('canConfigure') else C.UI_DISABLED
 
         def ConfigRow(self, parent, key):
-            row = Container(parent=parent, align=C.TOTOP, height=60, padBottom=4, state=C.UI_NORMAL)
+            row = Container(parent=parent, align=C.TOTOP, height=51, padBottom=2, state=C.UI_NORMAL)
             self._configRows[key] = row
             self._configHelpIcons[key] = self.Help(row, lambda: self.ConfigTitle(key), lambda: self.ConfigHelp(key), top=10)
             reset = SettingResetButton(parent=row, align=C.TOPRIGHT, top=8,
@@ -1146,8 +1275,9 @@ def _nmb_make_window(owner):
             reset.state = C.UI_NORMAL if self._state.get('canConfigure') and key in self._defaultConfig else C.UI_DISABLED
             self._resetButtons[key] = reset
             row._nmb_control_offset = reset.get_intrinsic_width() + 8
-            names = Container(parent=row, align=C.TOALL, padding=(36, 10, 350 + row._nmb_control_offset, 0))
-            self._configLabels[key] = label(names, _NMB_CONFIG_LABELS[key], fontsize=15, maxLines=3)
+            row._nmb_width = 330
+            names = Container(parent=row, align=C.TOALL, padding=(36, 10, row._nmb_width + row._nmb_control_offset + 6, 0))
+            self._configLabels[key] = caption(names, _NMB_CONFIG_LABELS[key], fontsize=15, maxLines=2, color=white)
             return row
 
         def ConfigMouseWheel(self, *args):
@@ -1200,6 +1330,8 @@ def _nmb_make_window(owner):
 
         def ConfigHelp(self, key):
             text = _nmb_tr(_NMB_HELP_KEYS[key])
+            if key == 'randomBatch':
+                text += u'\n' + _nmb_tr('batch_help')
             average = self._editors.get('useEveAveragePrices')
             iron = self._editors.get('ironMode')
             if key == 'referenceRegionID' and average and iron and average[0].GetValue() and not iron[0].GetValue():
@@ -1216,6 +1348,9 @@ def _nmb_make_window(owner):
             mode = self._editors.get('ironMode')
             ironMode = bool(mode[0].GetValue()) if mode else bool(self._config.get('ironMode'))
             enabled = bool(self._state.get('canConfigure')) and not ironMode
+            if hasattr(self, '_budgetTab'):
+                self._budgetTab.state = C.UI_HIDDEN if ironMode else C.UI_NORMAL
+                self.ShowPolicyPanel(self._configurePanel)
             section = getattr(self, '_configSections', {}).get('limits_group')
             if section is not None:
                 section.state = C.UI_HIDDEN if ironMode else C.UI_NORMAL
@@ -1450,7 +1585,7 @@ def _nmb_make_window(owner):
             self.Help(bar, 'statistics_tab', _nmb_tr('statistics_help'), left=622, top=6)
             scroll = ScrollContainer(parent=self.body, align=C.TOALL)
             totals = data.get('totals') or {}
-            cards = Container(parent=scroll, align=C.TOTOP, height=116, padBottom=12)
+            cards = Container(parent=scroll, align=C.TOTOP, height=93, padBottom=10)
             for title, key, color in (('net_earned', 'netISK', teal), ('gross_sales', 'grossISK', white), ('tax_paid', 'taxISK', amber), ('purchase_batches', 'purchases', white)):
                 cell = Container(parent=cards, align=C.TOLEFT_PROP, width=.25, padRight=10)
                 Fill(bgParent=cell, color=(.045, .073, .089, .85))
@@ -1464,9 +1599,11 @@ def _nmb_make_window(owner):
                     label(cell, _nmb_tr('units_sold', units=units(totals.get('units', 0))), padding=(14, 7, 12, 0), fontsize=12, color=muted)
                 else:
                     label(cell, _nmb_readable_isk(totals.get(key, 0)), padding=(14, 7, 12, 0), fontsize=13, color=muted, maxLines=1)
-            label(scroll, 'earnings_over_time', fontsize=17, bold=True, padBottom=6)
-            label(scroll, _nmb_tr('chart_caption', days=data.get('bucketDays', 1)), fontsize=12, color=muted, padBottom=10)
-            chart = Container(parent=scroll, align=C.TOTOP, height=214, padBottom=12)
+            overview = Container(parent=scroll, align=C.TOTOP, height=355)
+            chartHost = Container(parent=overview, align=C.TOLEFT_PROP, width=.55, padRight=17)
+            label(chartHost, 'earnings_over_time', fontsize=17, bold=True, padBottom=6)
+            label(chartHost, _nmb_tr('chart_caption', days=data.get('bucketDays', 1)), fontsize=12, color=muted, padBottom=10)
+            chart = Container(parent=chartHost, align=C.TOTOP, height=214, padBottom=12)
             Fill(bgParent=chart, color=(.025, .055, .069, .8))
             Frame(bgParent=chart, color=border)
             buckets = data.get('buckets') or []
@@ -1491,13 +1628,12 @@ def _nmb_make_window(owner):
             if buckets:
                 label(chart, time.strftime('%d %b %Y', time.gmtime(buckets[0]['at']/1000.0)), align=C.BOTTOMLEFT, left=150, top=7, fontsize=12, color=muted)
                 label(chart, time.strftime('%d %b %Y', time.gmtime(data['until']/1000.0)), align=C.BOTTOMRIGHT, left=16, top=7, fontsize=12, color=muted)
-            lower = Container(parent=scroll, align=C.TOTOP, height=390)
-            top = Container(parent=lower, align=C.TOLEFT_PROP, width=.60, padRight=20)
+            top = Container(parent=overview, align=C.TOALL, padding=(13,0,0,0))
             label(top, 'top_sellers', fontsize=17, bold=True, padBottom=8)
             items = data.get('topItems') or []
             largest = max([i.get('grossISK', 0) for i in items] + [1])
             for item in items:
-                row = Container(parent=top, align=C.TOTOP, height=56, padBottom=5)
+                row = Container(parent=top, align=C.TOTOP, height=48, padBottom=4)
                 icon = item_icon(row, item['typeID'], size=32)
                 icon.left, icon.top = 0, 2
                 text = Container(parent=row, align=C.TOALL, padding=(44, 0, 0, 0))
@@ -1509,20 +1645,22 @@ def _nmb_make_window(owner):
                 track = Container(parent=text, align=C.TOBOTTOM, height=4)
                 Fill(bgParent=track, color=(.12, .2, .23, 1))
                 Fill(parent=track, align=C.TOLEFT_PROP, width=item.get('grossISK', 0)/largest, color=teal)
-            right = Container(parent=lower, align=C.TOALL, padding=(16, 0, 0, 0))
+            right = Container(parent=scroll, align=C.TOTOP, height=130)
             label(right, 'sales_breakdown', fontsize=17, bold=True, padBottom=16)
+            amounts = Container(parent=right, align=C.TOTOP, height=76)
             for source in data.get('sources') or []:
-                line = Container(parent=right, align=C.TOTOP, height=70)
+                line = Container(parent=amounts, align=C.TOLEFT_PROP, width=.33)
                 label(line, 'offline_sales' if source.get('offline') else 'online_sales', fontsize=14, color=muted)
                 label(line, _nmb_isk(source.get('netISK', 0)), fontsize=17, bold=True, color=teal, padTop=3)
                 label(line, _nmb_readable_isk(source.get('netISK', 0)), fontsize=13, color=muted, padTop=3)
-            label(right, 'daily_net_average', fontsize=13, color=muted, padTop=12)
-            label(right, _nmb_isk(data.get('averageDailyNetISK', 0)), fontsize=18, color=white, padTop=4)
-            label(right, _nmb_readable_isk(data.get('averageDailyNetISK', 0)), fontsize=13, color=muted, padTop=3)
+            average = Container(parent=amounts, align=C.TOALL)
+            label(average, 'daily_net_average', fontsize=13, color=muted)
+            label(average, _nmb_isk(data.get('averageDailyNetISK', 0)), fontsize=18, color=white, padTop=4)
+            label(average, _nmb_readable_isk(data.get('averageDailyNetISK', 0)), fontsize=13, color=muted, padTop=3)
             if not totals.get('purchases'):
-                label(right, 'no_statistics', fontsize=14, color=muted, padTop=16)
+                label(scroll, 'no_statistics', fontsize=14, color=muted, padTop=16)
             if totals.get('unknownTax'):
-                label(right, 'unknown_historical_tax', fontsize=13, color=amber, padTop=12)
+                label(scroll, 'unknown_historical_tax', fontsize=13, color=amber, padTop=12)
 
         def RenderActivity(self, rows):
             self._activityData = list(rows)
@@ -1537,69 +1675,7 @@ def _nmb_make_window(owner):
             net = Container(parent=self.body, align=C.TOTOP, height=34)
             self.Help(net, 'net_received', _nmb_tr('help_net'), top=0)
             label(net, 'net_received', align=C.TOPLEFT, left=36, top=3, fontsize=13, color=muted)
-            if mode != 'details':
-                self.RenderCompactActivity(rows, mode)
-                return
-            scroll = ScrollContainer(parent=self.body, align=C.TOALL)
-            if not rows:
-                label(scroll, 'no_activity', padding=18, color=muted)
-            lastDate = None
-            for activity in rows[:200]:
-                details = dict(activity.get('details') or {})
-                details.update(activity)
-                kind = details.get('kind')
-                when = field(details, ('createdAt', 'at', 'timestamp'), '')
-                date, clock = '', unicode(when)
-                if isinstance(when, (int, long, float)):
-                    stamp = time.localtime(when / 1000.0)
-                    date, clock = time.strftime('%Y-%m-%d', stamp), time.strftime('%H:%M:%S', stamp)
-                if date != lastDate:
-                    label(scroll, date, fontsize=14, color=muted, padTop=12, padBottom=10)
-                    lastDate = date
-                purchase = kind == 'purchase'
-                resolved = kind == 'recovery' and details.get('resolution') == 'settled'
-                rejected = kind == 'rejected' or details.get('resolution') == 'rejected'
-                color = amber if (kind == 'recovery' and not resolved) or rejected else teal
-                panel = Container(parent=scroll, align=C.TOTOP, height=180 if purchase else 112, padBottom=5)
-                Fill(bgParent=panel, color=(0.045, 0.073, 0.089, .85))
-                Fill(parent=panel, align=C.TOBOTTOM, height=1, color=border, state=C.UI_DISABLED)
-                timeCell = Container(parent=panel, align=C.TOLEFT, width=105, padding=(8, 18, 4, 0))
-                timeLabel = label(timeCell, clock, fontsize=13, color=muted)
-                if details.get('offlinePurchase'):
-                    timeLabel.state = C.UI_NORMAL
-                    timeLabel.hint = _nmb_tr('offline_time_hint')
-                image = Container(parent=panel, align=C.TOLEFT, width=78)
-                if purchase:
-                    item_icon(image, details.get('typeID'))
-                else:
-                    event_icon(image, kind, resolved, rejected, color)
-                payment = Container(parent=panel, align=C.TORIGHT, width=265, padding=(12, 14, 10, 0))
-                content = Container(parent=panel, align=C.TOALL, padding=(6, 12, 12, 6))
-                title = _nmb_activity_title(details, type_name(details.get('typeID', 0)))
-                if resolved:
-                    title = _nmb_tr('confirmed_event')
-                elif rejected:
-                    title = _nmb_tr('rejected_event')
-                label(content, title, bold=True, fontsize=16, maxLines=2)
-                if purchase:
-                    quantity = _nmb_number(details.get('quantity'))
-                    gross, tax = details.get('grossISK'), details.get('taxISK')
-                    validGross = isinstance(gross, (int, long, float)) and not _nmb_math.isnan(gross) and not _nmb_math.isinf(gross) and gross >= 0
-                    validTax = isinstance(tax, (int, long, float)) and not _nmb_math.isnan(tax) and not _nmb_math.isinf(tax) and validGross and 0 <= tax <= gross
-                    if quantity > 0 and validGross:
-                        label(content, _nmb_tr('purchase_detail', quantity=units(quantity), price=_nmb_isk_explained(gross / quantity)), fontsize=14, padTop=5, maxLines=2)
-                    label(content, _nmb_tr('gross_tax', gross=_nmb_isk_explained(gross) if validGross else _nmb_tr('unknown'),
-                          tax=_nmb_isk_explained(tax) if validTax else _nmb_tr('unknown')), fontsize=13, color=muted, padTop=5, maxLines=3)
-                    label(content, _nmb_tr('order', order=field(details, ('orderID', 'orderId'), '?')), fontsize=13, color=muted, padTop=3)
-                    label(payment, 'offline_purchase' if details.get('offlinePurchase') else 'completed', fontsize=12, color=teal, padBottom=8)
-                    label(payment, '+' + _nmb_isk(round(gross - tax, 2)) if validTax else _nmb_tr('net_unknown'), fontsize=18, color=teal, bold=True, maxLines=2)
-                    if validTax:
-                        label(payment, _nmb_readable_isk(gross-tax), fontsize=13, color=muted, padTop=4, maxLines=2)
-                else:
-                    message = 'configuration_detail' if kind == 'configuration' else ('confirmed_detail' if resolved else ('rejected_detail' if rejected else 'pending_detail'))
-                    label(content, message, fontsize=14, color=muted, padTop=7, maxLines=3)
-                    label(payment, 'settings_badge' if kind == 'configuration' else ('confirmed' if resolved else ('rejected_badge' if rejected else 'pending')),
-                          fontsize=13, color=color)
+            self.RenderCompactActivity(rows, mode)
 
         def Poll(self):
             while self.Valid():
@@ -1609,6 +1685,8 @@ def _nmb_make_window(owner):
 
         def Close(self, *args, **kwargs):
             self._serial = getattr(self, '_serial', 0) + 1
+            if getattr(self, '_lyra', None):
+                self._lyra.close()
             try:
                 self.engineDot.StopAnimations()
                 self.offlineDot.StopAnimations()

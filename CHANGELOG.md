@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.40 — Lyra and the market dashboard
+
+- **Choose when Lyra appears.** The new Lyra tab offers silent alerts for sales, sold-out orders, blocked payments and resumed buying. Pop-ups start off. Use **Test pop-up** even when notifications are off, without placing an order.
+- **See what you earned.** Group sales over 15, 30 or 60 seconds. Each summary shows gross ISK, tax and net income. Click through to Activity for the individual sales.
+- **Set up each pilot.** Pick a uniform, change size and motion, and drag Lyra into place. With a compatible AutoMining installation, both mods share one position and can be muted separately.
+- **Find settings faster.** The refreshed dashboard groups buying rules, price sources and budgets. Personal sell pricing stays separate from the server’s buying policy.
+
+### Updating
+
+Use **EveJS Launcher 2.0.0 or newer**. Close EVE, stop Game and Market, then back up your save, Market and Buyers data together. Use **Mods → Check mod updates** to upgrade from 0.1.39 on Native or Managed Docker. Docker users should stop the whole project and review the Market image and helper changes before approving.
+
+Supported updates retain your orders, settings and payment history. If the launcher flags an interrupted payment, keep the receipts and resolve the warning before retrying. Restart Game and Market and log in again.
+
 ## 0.1.34 — automatic safe settlement recovery (2026-12-09)
 
 - Preserve unfinished NPC wallet receipts through history rollover and restarts.

@@ -1,206 +1,136 @@
 # NPC Market Buyers
 
-**0.1.39 — fixes purchases blocked by billion-ISK decimal balances.**
+Give your EveJS pilot someone to sell to. List ore, salvage or loot in **Sell Items** as usual. NPCs check eligible sell orders every 15 minutes and buy in batches. **My Orders** shows how much has sold, what’s left and why an item might be waiting.
 
-Some valid balances, such as 9,000,000,000.03 ISK, could be rejected because of
-binary rounding noise. The validator now checks their exact decimal cents while
-preserving existing cent values and saved owner anchors. Genuine precision
-errors, unsafe numbers and contradictory payment proof remain blocked.
+[Download the latest release](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/latest) · [Release notes](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases) · [EveJS Launcher](https://github.com/V0nCleef/evejs-launcher) · [Report an issue](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/issues)
 
-Existing sell orders, settings and settlement journals survive the update.
-Interrupted purchases recover automatically after restart when the saved records
-prove it is safe; no relisting or database reset is needed. An update cannot
-reconstruct an ambiguous older payment from a current balance alone.
+![My Orders in Details view with partially sold Tritanium, overpriced Mexallon and Nocxium without a quote](screenshots/my-orders.png)
 
-GridCheck purchase, receipt-recovery and repeat-restart checks passed on Windows
-Native, Ubuntu WSL2 Native and Debian Docker for EveJS 261130.2 / Node 26.13.1.
-This is headless server/backend coverage; see [qualification](VERIFICATION.md).
+**Already using Buyers?** Close EVE, stop Game and Market, then back up the save, Market database and Buyers data together. In **EveJS Launcher 2.0.0 or newer**, open **Mods → Check mod updates**. Review the update and choose **Update** if offered. Existing orders stay listed on supported upgrades.
 
-> **Installing the mod?** Get the [latest public release](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/latest).
+*Screenshots show the Windows EVE client with example orders, sales and alerts. Some views are cropped to the relevant panel.*
 
-**0.1.38 — wallet-mod compatibility and easier sell pricing.**
+## Get started
 
-The wallet source guard now recognizes compatible additive helpers and exports,
-including the reviewed PlayerBots extension. The original payment, receipt,
-routing and persistence contracts remain checked. Changed payment logic and
-ambiguous settlement evidence still fail closed; this does not approve arbitrary
-wallet rewrites. See [wallet compatibility](WALLET-COMPATIBILITY.md).
+1. Use [EveJS Launcher](https://github.com/V0nCleef/evejs-launcher/releases/latest) 2.0.0 or newer with a matching EveJS installation and client. These examples use EveJS **261130.2** and client **3724492**.
+2. Close EVE and stop Game and Market. Download the **NPC-Market-Buyers** ZIP under **Assets**. Skip the source archives and leave the `.update.json` file to the launcher.
+3. Choose **Mods → Add ZIP**, select the downloaded ZIP and enable Buyers. Start both services and log in.
+4. Open **Mods → NPC Market Buyers** in game. If you already have sell orders, start with **My Orders**. Otherwise, post a timed sell order using **Sell Items**.
 
-**Automatic pricing** is a personal, per-character tab. It is **off by default**.
-Choose **Recommended price**, **Below by X%**, or **Above by X%**. Recommended
-grays out and disables Adjustment (%); the other modes restore your saved value.
+![My Orders with no active listings, Lyra asleep and the six dashboard tabs](screenshots/first-look.png)
 
-In the normal **Sell Items** window, **left-click** the pricing icon to fill
-prices using that rule; **right-click** it to open Automatic pricing directly.
-Visible progress and results explain filled, already matching and skipped rows.
-Native price initialization is kept separate from manual edits. **Keep manually
-edited prices** defaults to on. Missing quotes, immediate sales, read-only rows
-and stale replies are skipped. You still review and click **Sell** yourself.
-Personal pricing preferences do not change server buying policy or budgets.
-The shortcut also keeps the dashboard's unsaved-policy protection.
+*Lyra can doze off when there are no listings. Check the status at the top right to see whether buying is active or paused.*
 
-**Updating:** stop the client and server stack, back up the paired save/market
-state, then update through the Launcher or install the release ZIP normally.
-Reviewed enabled updates from public 0.1.34/0.1.38 and the intermediate private builds
-retain orders, settings and settlement journals. No relisting or database reset
-is needed. An update cannot invent proof for an ambiguous older payment.
+<details>
+<summary>Windows, Linux and Docker</summary>
 
-Current purchase/restart and receipt-recovery evidence covers Windows Native,
-Ubuntu WSL2 Native and Debian Docker. The unchanged pricing UI retains the
-prior Windows local-client acceptance; no physical Linux client or Docker
-Desktop launcher GUI acceptance is claimed.
-See [qualification and limits](VERIFICATION.md).
+Native installations on Windows and Linux use a compatible Market server. Buyers checks the Market files before changing them. If a file is unfamiliar, keep a backup and investigate the change before retrying.
 
-**0.1.34 — automatic settlement recovery and protected payment receipts.**
+**Managed Docker can update from 0.1.39.** Stop the entire managed project first. Review the Market image and helper changes in the launcher. If ownership, image identity or pending settlements block the update, keep the current installation and resolve the warning first. See [Docker compatibility](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/blob/main/DOCKER-PORT.md).
 
-On the reviewed 261115.2, 261125.3, 261126.2 and 261130.2 wallet hosts, unfinished Buyers payment receipts are
-retained in the wallet owner's existing saved receipt ledger until settlement
-and history bookkeeping finish. Replays are checked by the actual wallet owner,
-including after restart when the game-process mirror is incomplete. Exact saved
-authority receipts deduplicate; a strictly matching personal legacy ISK receipt
-can restore a missing authority receipt without moving money again. A pending
-command can execute when the owner's unsaturated ledger proves it was never
-issued. Fresh payment intents also retain an immutable pre-dispatch fingerprint
-of the durable wallet owner. After a stop before dispatch, an exact unchanged
-owner fingerprint permits the original request; old intents are never given a
-retroactive fingerprint. At capacity, an additional strict proof is supported: the original zero-to-full
-funding for that exact untouched purchase remains newest in BOTH owner ledgers,
-predates its saga and is wholly unspent. Conflicting or ambiguous evidence and
-unknown schemas stay blocked. A bookkeeping acknowledgement or current balance
-alone is not payment proof.
+</details>
 
-The normal buying scheduler recovers pending work automatically after startup
-and before new purchases. Owners and GMs can also use **Check recovery** in the Buyers window. It retries
-existing settlement work, keeps settings and the buying schedule, and creates
-no new purchase draws. Ordinary players cannot invoke the global recovery action.
-The offline caption now says **Paused** while recovery is blocked.
+## Meet Lyra
 
-NPC fill and compensation retries retain their original numeric item label in
-wallet descriptions. A stock recovery job must not change the payment payload
-from a type ID to a display name and collide with its own receipt fingerprint.
-Completed stock compensation is handed back to Buyers before its last escrow
-anchor is cleared, so fully returned goods do not leave buying stuck behind an
-unfinished journal. New purchases exclude registered player-bot sell offers;
-existing bot purchase journals still finish through the same recovery guards.
+<img align="right" width="270" src="screenshots/sale-summary.png" alt="Lyra showing a sample of five sales with 20,000 ISK gross, 1,500 tax and 18,500 net">
 
-Existing orders and journals are retained. The reviewed 0.1.33 enabled-update
-path is included; an update cannot invent proof for an already unprovable debit.
-See [qualification and limits](VERIFICATION.md). The played installation and
-original supplied data were not modified during qualification.
+Lyra can tell you when the last unit sells, even with the Buyers window closed. Click **View activity** to see the individual sales behind the total.
 
+Pop-ups are silent and **off by default**. Open **Lyra → When to notify** for this pilot.
 
-**Version 0.1.33 fixes previews beyond the first 20 orders, exposes blocked settlement recovery and adds native sell-order cancellation.**
+- **Off** keeps the screen quiet. You can still keep her portrait in the menu.
+- **Important only** alerts you when a payment needs attention.
+- **Custom** lets you choose sale summaries, sold-out orders, blocked payments and buying resumed. Group sales over 15, 30 or 60 seconds.
 
-Existing sell orders, buy settings and financial journals survive the reviewed
-0.1.32 update. A GridCheck upgrade test retained 300 open orders and a blocked
-purchase; after its simulated transport fault cleared, all 300 original orders
-filled without relisting, missing goods or duplicate ISK. See [verification](VERIFICATION.md).
+<br clear="right">
 
-The dashboard displays up to 200 orders and prices every displayed order through
-a bounded queue. Buying continues to use the full active-order list. Cancellation
-uses the game's market service and its ownership/access checks. Unsold goods
-return at the original station after pending settlement clears; broker fees are
-not refunded.
+**Try it without selling anything.** With Lyra enabled for your pilot and Buyers and the mod unmuted, choose a **Sample event** and press **Test pop-up**. This works even with **When to notify** set to **Off**. Your orders, wallet and notification preferences stay unchanged.
 
-**Give your single-player EveJS market someone to sell to.**
+![Lyra tab with Buyers notification switches, shared appearance, positioning and a test pop-up](screenshots/lyra.png)
 
-[![Checks](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/actions/workflows/checks.yml/badge.svg)](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/actions/workflows/checks.yml)
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
-[![Backend: Native](https://img.shields.io/badge/backend-Native-42d9d1)](#requirements)
+<details>
+<summary>Move Lyra, change her uniform or mute just one mod</summary>
 
-NPC institutions buy your sell orders in sensible, randomised batches. Prices are checked against Tranquility trade hubs, with EVE average and local NPC buy offers available as fallbacks. Advice appears directly in the normal Sell Items window.
+Use **Move Lyra** and drag her to a clear spot. **Reset position** brings her back. Choose your pilot’s faction or pick an Amarr, Caldari, Gallente or Minmatar uniform. You can also change the size and message duration or turn off animation.
 
-[Releases](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases) · [Feature guide](docs/FEATURES.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/issues)
+Buyers works on its own. If you also use a compatible version of AutoMining, the two mods share Lyra’s appearance and position for that pilot. Right-click her during a pop-up to mute just one mod. To undo it, choose **Show pop-ups again** in that mod’s Lyra settings.
 
-**Reviewed upgrades preserve receipted purchases, settings and sales history.** Unknown financial sources remain blocked. Keep the game and Market stopped during updates; do not clear pending receipts or relabel packages to force an upgrade.
+![Right-click menu with separate Hide pop-ups controls for Buyers and AutoMining](screenshots/mute.png)
 
-![Statistics in the EVE client](docs/media/statistics-0.1.16.png)
+</details>
 
-*Archived in-game screenshot from 0.1.16 using synthetic test history.*
+## Price a stack of loot
 
-[![Watch the NPC Market Buyers showcase](docs/media/showcase-thumbnail.jpg)](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/download/v0.1.15/NPC-Market-Buyers-Showcase-0.1.15.mp4)
+In **Sell Items**, left-click the chart button to fill recommended prices. Right-click it to open **Automatic pricing**. Choose the recommended price or set a percentage above or below it. You still review the list and click **Sell**.
 
-[Watch the original 2-minute showcase](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/download/v0.1.15/NPC-Market-Buyers-Showcase-0.1.15.mp4) · [Download the latest release](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/latest)
+![Automatic pricing with manual prices protected and a 100,000 ISK example](screenshots/pricing.png)
 
-## What it does
+Automatic filling starts off. **Keep manually edited prices** starts on. Buyers skips immediate sales and items without a quote. Your pricing preferences only affect your pilot’s form.
 
-- **Sell advice where you need it.** See the reference price, fairness warnings, buying chance and possible batch size while placing an order.
-- **Randomised purchases.** Small batches are more common, with occasional larger purchases. A successful buying check does not automatically clear a huge order.
-- **A native in-game dashboard.** My Orders and Activity offer Icons, Details and List views. Original and remaining quantities stay visible. Bars start full and drain as stock sells.
-- **Active-order totals.** See actual NPC sales, remaining stock value and their combined total beside My Sell Orders.
-- **Sales statistics.** Graphs, sales tax, net earnings and top selling items cover all history or a custom number of days. Archived sales still count.
-- **Manageable history.** Recent Activity keeps up to 500 entries from the last 30 days; older entries stay in the Archive. Both load 100 entries per page.
-- **Wallet-style amounts.** Exact ISK values have readable thousand, million, billion and trillion descriptions using the client's language.
-- **Clear configuration.** Context-sensitive settings, help popups, hub/region dropdowns and a small reset button beside each field.
-- **Optional offline buying.** Resume missed checks after restarting the stack, with individual sales in Activity and bundled income in the Wallet.
-- **Readable Wallet descriptions.** New online sales identify the item, quantity, unit price, gross income, tax and net income.
-- **Eight languages.** English, German, French, Spanish, Russian, Chinese, Japanese and Korean follow the active client language.
+<details>
+<summary>Where do the prices come from?</summary>
 
-## Requirements
+The default reference is **TQ trade hub**, starting at Jita in The Forge. If a usable hub quote is missing, Buyers tries **EVE average**, then an eligible local NPC buy offer. You can select EVE average directly. The order shows which source supplied the quote.
 
-| Component | Tested setup |
-|---|---|
-| EveJS | **261130.2** has current Windows Native coverage. Earlier reviewed wallet routes: **261115.2**, **261125.3**, and **261126.2**. |
-| Launcher | **1.0.80** mod manifest minimum. For managed Docker, see [Docker compatibility](DOCKER-PORT.md). |
-| EVE client | Build **3724492**, locally accepted on Windows Native for 0.1.38. |
-| Backend | Existing Windows/Linux Native and Linux amd64 Docker packaging is retained. 0.1.38 has no new Linux/Docker purchase proof. |
+The server owner or a GM can change **Configure → Price source**. TQ and EVE average use public market data without an account login.
 
-On Native, the installer backs up your actual native market files and installs the included executable and matching source. A precompiled market executable is not required. Active installation changes are checked against the receipt and supported upstream source identities before any replacement. On Docker, the Launcher builds the declared Linux source contribution and owns the captured image transaction; persistent mod data lives in the selected data mount.
+![Price source settings with trade region, hub station, quote age and history](screenshots/price-source.png)
 
-After the official EveJS updater replaces native sources, start the Native stack normally in Launcher **1.0.79 or newer**. The Launcher calls the mod's declared `prepare_server_start` capability before spawning either native service. Healthy support is checked without writes, even when the market is already running. A recognized complete upstream replacement is repaired only while both services are stopped. Disabled or absent support is never automatically installed, and interrupted disable/removal requires manual recovery.
+</details>
 
-Repair saves the new upstream originals so later disable/removal cannot restore the previous EveJS version. A preserved executable from the old version is removed on disable; normal Native startup rebuilds it from the restored current source. Purchase settings and history remain under `_local/npc-market-buyers/state.sqlite`. Explicit **Actions → Install / Update** and **Recover** remain available; Verify and client launch preparation stay read-only.
+## Read the odds
 
-## Install
+The two Tritanium listings above show why the asking price matters. The first is priced at the 4.10 ISK reference and shows a 35% chance. At 4.51 ISK, the second shows 20%. These percentages apply to a **chance of buying a batch** on a check. A successful check can leave plenty of stock for later.
 
-1. Download the **NPC-Market-Buyers-{version}.zip** attached to the [latest release](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/releases/latest).
-2. Stop EveJS and the native market in the Launcher, and close EVE.
-3. Open **Launcher → Mods → Add ZIP**, select the package and install/enable it.
-4. Start the stack and reconnect EVE.
-5. Open **Mods → NPC Market Buyers** in game. Use the ordinary **Sell Items** window for price advice.
+| My Orders shows | What to check |
+| --- | --- |
+| **Fair price** | The order can be considered. A sale can take several checks. |
+| **Over limit** | Compare your asking price with the reference. The default ceiling is 125%. |
+| **No quote** | No usable reference was found. Increasing the buying chance won’t supply a missing price. |
+| **Settlement recovery blocked** | A prior payment needs verification. New purchases wait to prevent a duplicate payment. |
 
-Use the attached Launcher ZIP. GitHub's automatic **Source code** downloads are development archives and cannot be imported as this mod.
+<details>
+<summary>Buying limits and offline purchases</summary>
 
-**Updating from 0.1.16 or earlier:** these versions did not declare a Launcher update source, so one manual update is required. Disable/remove the old package, import the latest ZIP, and enable it. Keep only one version enabled. Settings and purchase history live outside the replaceable mod folder and are retained.
+In **Configure**, the server owner or a GM can choose **Unlimited** for no spending or volume caps, or **Limited** to apply budgets and volume limits. Both modes keep the price checks. The default chance at the reference price is 35%.
 
-Use **Launcher → Mods → Check mod updates**, then **Update** if offered for your installation. Managed Docker installation support does not guarantee in-Launcher updates for this mod’s custom Market image; see [Docker compatibility](DOCKER-PORT.md). Checking does not install anything. Stop the stack and close EVE before applying an update. The attached `.update.json` file is for the Launcher; import only the mod ZIP. Back up your server data before installing or updating mods.
+Offline buying starts off. Enable **Offline purchases** to catch up gradually on missed checks after restart using current prices and valid orders. Wallet income may be grouped. **Activity** keeps the individual sales without replaying them as pop-ups.
 
-**Updating an enabled 0.1.20, 0.1.21 or 0.1.22:** update the Launcher to **1.0.79+** first, leave NPC Market Buyers enabled, stop the Native stack and close EVE, then use its normal **Update** button. An interrupted purchase no longer requires disabling the mod before the update. Recognized official EveJS source replacements are supported too. Pending work resumes on the next server start using its existing payment, goods and fill keys. Disabling or removing the mod still requires pending settlements to finish; do not delete their receipts.
+![Price rules with the reference chance, maximum price and warning levels](screenshots/price-rules.png)
 
-The new historical recovery covers personal purchases with one intact delivered stack, exact Native payment and custody receipts, and a permanent terminal **zero-fill** receipt. It returns the goods to the seller's station hangar, refunds the tax and reverses the failed purchase once, retaining legitimate institutional funding. It records compensation in Activity without adding a sale to Statistics. Ambiguous receipts, modified goods and unsupported cases stay blocked for inspection. Pending Native expiry returns wait for settlement recovery and retry on a later poll or restart.
+</details>
 
-On the first start after updating, existing completed purchase receipts are added to Statistics once. This does not make new payments or change your orders. Archived sales remain included in totals.
+<details>
+<summary>Switch views or cancel an order</summary>
 
-## Pick your buying mode
+Use **Details**, **List** or **Icons** to compare listings. The dashboard shows up to 200 orders. Buyers still checks the full list.
 
-| Mode | What it means |
-|---|---|
-| **Unlimited** — default | NPCs can consider any eligible item at a fair price. No daily budgets or item-volume quotas. |
-| **Limited** | The same price checks and buying chances, with configurable spending caps and TQ volume quotas. Only relevant settings appear. |
+**Cancel order** uses the game’s normal ownership and access checks. Unsold items return at the original station once any pending settlement clears. Broker fees aren’t refunded.
 
-Unlimited does not guarantee a purchase. By default, an order at the reference price has a **35% chance per fixed 15-minute check**. Successful checks buy a random **0.01%–10% of the remaining grouped stock**, rounded to whole units, with at least one unit when eligible. Above the default **125% price ceiling**, NPCs do not buy.
+![Icons view with item quantities, price guidance and Cancel order controls](screenshots/icons.png)
 
-## Price references
+</details>
 
-The default is **TQ trade hub**, starting with Jita / The Forge. Region and station dropdowns select the other curated hubs. The reference uses the cheapest 5% of available station sell depth; one valid order is enough.
+## Follow the ISK
 
-If a hub price is missing or rejected as unrealistic, the mod tries CCP's EVE average price, then an eligible local seeded NPC buy offer using the native immediate-sell rules. EVE average can also be selected directly: it is EVE Online's overall average, rather than your local EveJS market. The UI names the source actually used. If all sources fail, the item pauses with a clear explanation rather than inventing a fair price.
+Open **Activity** for the quantity, price and net income on each sale. Use **Statistics** to compare net earnings, sales tax and your top sellers over time.
 
-Public ESI requests need no account login or API key. See the [feature guide](docs/FEATURES.md#tq-connection) for the endpoints, caching and fallback details.
+![Statistics over seven days with net earnings, sales tax and top selling items](screenshots/statistics.png)
 
-## Offline purchases
+<details>
+<summary>See individual sales and offline purchases</summary>
 
-Offline buying is **off by default**. Enable it in Configure, or click its status indicator to jump to that setting. Missed checks resume gradually against current prices and currently valid orders.
+Use **Recent activity** for the latest entries or switch to **Archive** for older transactions. Archived sales still count toward statistics.
 
-Wallet income is bundled per wallet/division instead of producing dozens of catch-up popups. Activity retains each item sale. Activity times are simulated within the missed intervals; actual settlement timestamps and native financial receipts remain authoritative. Historical market prices are not reconstructed.
+![Activity list with completed sales and offline purchases](screenshots/activity.png)
 
-## Development and validation
+</details>
 
-```sh
-npm test
-python tools/check_source.py
-```
+<details>
+<summary>What if a purchase was interrupted?</summary>
 
-Use Node.js 22+ and Python 3.12. These portable checks need no server or npm dependencies. Native and client contracts require your own local installation/reference files; see [Development](docs/DEVELOPMENT.md).
+Buyers checks unfinished payments after restart. When the saved receipts prove what happened, recovery proceeds automatically. An owner or GM can also select **Check recovery** in Buyers.
 
-[VERIFICATION.md](VERIFICATION.md) records the latest checks and their limits. Isolated checks are separate from live rendering and gameplay approval. The native market source and packaged executable are included; see [Attribution](NOTICE.md) and [LICENSE](LICENSE).
+If recovery stays blocked, keep the save, Market database and Buyers history together. Don’t delete receipts, reset the database or relist to force a retry. [Report the error](https://github.com/V0nCleef/EveJS-NPC-Market-Buyers/issues) with your versions and backend. Keep saves, wallet records and personal details out of public reports.
+
+</details>

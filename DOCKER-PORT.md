@@ -1,5 +1,11 @@
 # Docker compatibility
 
+## Managed Docker updates in 0.1.40
+
+Launcher 2.0 supports updating 0.1.39 on Windows and Linux. The update retains the existing Market source and native payload. Managed Docker checks the installed package, launcher-owned image, helper and stopped project before proceeding. Keep a paired backup of the save, Market and Buyers history. If settlement is pending, preserve the receipts and resolve it first.
+
+## 0.1.39
+
 0.1.39 retains the reviewed Linux amd64 captured-image contribution and exact
 source/image/peer/physical-database guards for 261130.2 and older reviewed
 targets. The Market source is unchanged; the Node service retains durable

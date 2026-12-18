@@ -1,4 +1,12 @@
-# NPC Market Buyers 0.1.39 qualification
+# NPC Market Buyers qualification
+
+## Release checks in 0.1.40
+
+Launcher 2.0 supports updating 0.1.39 on Windows and Linux. The update retains the existing Market source and native payload. Managed Docker checks the installed package, launcher-owned image, helper and stopped project before proceeding. Keep a paired backup of the save, Market and Buyers history. If settlement is pending, preserve the receipts and resolve it first.
+
+Isolated upgrade rehearsals covered enabled and disabled installations, interruption recovery and restart. The final client revision allows manual Lyra samples when automatic alerts are off. No new financial operation is required for a preview.
+
+## 0.1.39
 
 The decimal regression reproduces valid 9/10/20-billion-ISK balances being
 rejected by .38. The fix adds exact canonical-decimal validation only after the

@@ -1,0 +1,62 @@
+{
+  "Amarr-alert": [
+    47438,
+    "7580d9ad6eaf9279733e1ceef4a3cb9044da20be62ca0dd39b00bc5f82a74cb4"
+  ],
+  "Amarr-awake": [
+    45778,
+    "3d9fa8d28675703227ec225c99e2453f9c778905cf6dcca7e61832914f9a5170"
+  ],
+  "Amarr-snooze": [
+    44834,
+    "6e05b851f96d06f9245169308cadf90b9bdd08271888f798e81a27269d4fce5f"
+  ],
+  "Caldari-alert": [
+    45561,
+    "87277144bf30daed10224a9228a442558049ccd8d0a8ea1beb7798e9decb77a7"
+  ],
+  "Caldari-awake": [
+    43952,
+    "596ad675dcd8170370d0e6e0ee49814961a82433f0779ce95a8eff40051021e1"
+  ],
+  "Caldari-snooze": [
+    42980,
+    "51ad936b56f01ec5ab4d03bb02a1f0308401f051eaf4fa77a9e087345255688d"
+  ],
+  "Gallente-alert": [
+    46422,
+    "6a64ffa2f5ad03e6910825e189b2b12f5553696e31d6cfa6c750c273652e4e94"
+  ],
+  "Gallente-awake": [
+    44773,
+    "f6c654c0ed4f97f4608963f3ceff61789a40a9cd6583740e45ece7df8d0fd5af"
+  ],
+  "Gallente-snooze": [
+    43759,
+    "c58a4c2537f4ef06b2f723af5bef97f231ef490f7842ac8108e62ecd0757b80c"
+  ],
+  "Minmatar-alert": [
+    45029,
+    "35a85ca6220dfb84ae3611db3c5c724a0ca6621ca16728ea4381ea64c3989835"
+  ],
+  "Minmatar-awake": [
+    43314,
+    "e016640dd2628bef862aeeb3b6fbd0dd459effa512832772fc244855b694f741"
+  ],
+  "Minmatar-snooze": [
+    42549,
+    "634a10f1993ca8904475938ea9c7c7773613908579fa36cb6cc047bec93f50f0"
+  ],
+  "Neutral-alert": [
+    46994,
+    "777a20727352ffcdbb56bddcca40f4f547880a87f4170555204d37c7aa55b328"
+  ],
+  "Neutral-awake": [
+    45411,
+    "d38f2c12fd9ffaa68a108ab4f32ae1523db72e3f25dd89fcd18bf15a7e84f188"
+  ],
+  "Neutral-snooze": [
+    44444,
+    "3c61776ff3cf79d688608b14d87edb26ca91a0fe953a6740a317db455ad6c422"
+  ]
+}

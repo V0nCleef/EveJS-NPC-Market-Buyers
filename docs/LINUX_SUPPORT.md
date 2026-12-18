@@ -1,5 +1,11 @@
 # Native Linux support
 
+## Linux Native updates in 0.1.40
+
+Launcher 2.0 supports updating 0.1.39 on Windows and Linux. The update retains the existing Market source and native payload. Managed Docker checks the installed package, launcher-owned image, helper and stopped project before proceeding. Keep a paired backup of the save, Market and Buyers history. If settlement is pending, preserve the receipts and resolve it first.
+
+## 0.1.39
+
 0.1.39 retains the exact reviewed x86_64 Bookworm/glibc payload selectors for
 261125.3, 261126.2 and 261130.2, plus the separate 261115.2 payload. All stock
 compiler, source, executable, permission, ownership and installation bindings

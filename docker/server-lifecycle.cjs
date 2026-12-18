@@ -78,7 +78,10 @@ async function execute(request,{modRoot=path.resolve(__dirname,"..")}={}){
     const expected={transactionId:update.transactionId,installationIdentity:ctx.installationIdentity,fromVersion:update.fromVersion,toVersion:update.toVersion};
     const validateJournal=()=>{
       if(!journal||journal.schemaVersion!==1||JSON.stringify(journal.context)!==JSON.stringify(expected)||!["prepared","applied","committed","rolled_back"].includes(journal.state)||sha(Buffer.from(journal.beforeReceipt,"base64"))!==journal.beforeSHA||sha(Buffer.from(journal.afterReceipt,"base64"))!==journal.afterSHA)throw Error("Missing or incompatible Docker update journal");
-      checkReceipt(JSON.parse(Buffer.from(journal.beforeReceipt,"base64").toString()),ctx);
+      const before=JSON.parse(Buffer.from(journal.beforeReceipt,"base64").toString());
+      checkReceipt(before,ctx);
+      if(before.version!==update.fromVersion||before.state!=="enabled"||before.sourceSHA256!==identity.sourceSHA256)
+        throw Error("Docker predecessor receipt does not match the retained Market transaction");
       const after=JSON.parse(Buffer.from(journal.afterReceipt,"base64").toString());
       if(JSON.stringify(after)!==JSON.stringify(receiptFor(ctx,identity)))throw Error("Docker update planned receipt differs from package");
       if(stateFingerprint(ctx)!==journal.stateFingerprint)throw Error("NPC settlement data changed during stopped Docker update");
@@ -89,13 +92,16 @@ async function execute(request,{modRoot=path.resolve(__dirname,"..")}={}){
       if(!relative||relative.startsWith("..")||path.isAbsolute(relative)||relative.split(path.sep).length!==1)throw Error("Predecessor package is outside the captured direct mods root");
       const old=h.readJSON(path.join(oldRoot,"evejs-launcher.mod.json")),pkg=h.readJSON(path.join(oldRoot,"package.json"));
       if(old?.id!==ctx.descriptor.id||old.version!==update.fromVersion||pkg?.version!==old.version||old.kind!=="loader"||old.activation?.strategy!=="loader_rename"||!fs.existsSync(path.join(oldRoot,"loader.js"))||fs.existsSync(path.join(oldRoot,"loader.js.disabled")))throw Error("Previous enabled Docker package provenance differs from captured update");
+      const prior=sourceIdentity(oldRoot);
+      if(receipt?.sourceSHA256!==prior.sourceSHA256||prior.sourceSHA256!==identity.sourceSHA256)
+        throw Error("Docker predecessor receipt or Market build inputs changed");
       const predecessor=financial.identity(oldRoot,{version:update.fromVersion});
       if(receipt?.financialSourceSHA256!==predecessor)throw Error("Predecessor financial ABI differs from installed Docker receipt");
       if(journal&&["committed","rolled_back"].includes(journal.state)&&journal.context?.transactionId!==update.transactionId){
         if(journal.context?.installationIdentity!==ctx.installationIdentity)throw Error("Previous Docker update belongs to another installation");
         h.writeJSON(h.contained(ctx.stateRoot,"install/docker-update.previous.json"),journal);journal=null;
       }
-      if(journal){validateJournal();return h.result(request,"Existing Docker update intent retained; pending settlement data untouched.");}
+      if(journal){validateJournal();if(journal.state!=="prepared"||hashFile(receiptFile)!==journal.beforeSHA)throw Error("Prepared Docker receipt changed");return h.result(request,"Existing Docker update intent retained; pending settlement data untouched.");}
       if(!receipt||receipt.state!=="enabled"||receipt.version!==update.fromVersion)throw Error("Enabled source receipt does not match Docker update");
       const before=fs.readFileSync(receiptFile),after=Buffer.from(JSON.stringify(receiptFor(ctx,identity),null,2)+"\n");
       h.writeJSON(journalFile,{schemaVersion:1,context:expected,state:"prepared",beforeReceipt:before.toString("base64"),beforeSHA:sha(before),afterReceipt:after.toString("base64"),afterSHA:sha(after),stateFingerprint:stateFingerprint(ctx)});
@@ -106,6 +112,7 @@ async function execute(request,{modRoot=path.resolve(__dirname,"..")}={}){
     if(![journal.beforeSHA,journal.afterSHA].includes(current))throw Error("Docker receipt changed outside this update");
     if(request.action==="apply_update"){
       if(journal.state==="rolled_back")throw Error("Docker update was rolled back");
+      if(journal.state==="committed"&&current!==journal.afterSHA)throw Error("Committed Docker receipt changed");
       if(journal.state==="committed")return h.result(request,"Docker update already committed.");
       h.atomic(receiptFile,Buffer.from(journal.afterReceipt,"base64"));journal.state="applied";
     }else if(request.action==="commit_update"){
