@@ -21,7 +21,7 @@ function fixture(t,{seedPending=true,fromVersion='0.1.20'}={}){
     if(version==='0.1.20')delete manifest.launcherApi.enabledUpdate;
     write(path.join(mod,'evejs-launcher.mod.json'),JSON.stringify(manifest));write(path.join(mod,'package.json'),JSON.stringify({version}));
     write(path.join(mod,'loader.js'),'// enabled fixture');
-    for(const name of ['i18n.py','sell_advisor.py','hud.py','companion.py','wallet_summary.py'])write(path.join(mod,'client',name),'# fixture');
+    for(const name of ['i18n.py','sell_advisor.py','hud.py','companion.py','wallet_summary.py','lyra.py','lyra_shared.py','lyra_companion.py'])write(path.join(mod,'client',name),'# fixture');
     const predecessor=mod===old?require('../lib/financialAbiIdentities.json').predecessors.find(row=>row.versions.includes(fromVersion)):null;
     for(const name of predecessor?Object.keys(predecessor.files):FINANCIAL){
       const reviewed=mod===old&&['0.1.23','0.1.24'].includes(fromVersion);

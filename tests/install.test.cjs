@@ -9,7 +9,7 @@ function fixture(t){
   const write=(file,bytes)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes);};
   write(path.join(root,'server/package.json'),JSON.stringify({version:'newer-user-build'}));
   write(path.join(root,'server/src/network/tcp/handshake.js'),'// Different user build, not a whole-file hash target.\n');
-  for(const name of ['i18n.py','sell_advisor.py','hud.py','companion.py','wallet_summary.py'])write(path.join(mod,'client',name),'# fixture\n');
+  for(const name of ['i18n.py','sell_advisor.py','hud.py','companion.py','wallet_summary.py','lyra.py','lyra_shared.py','lyra_companion.py'])write(path.join(mod,'client',name),'# fixture\n');
   const files=ALLOWED.map((target,i)=>{
     const original=Buffer.from('original-'+i),replacement=Buffer.from('replacement-'+i),payload=`native/${i}.bin`;
     write(path.join(root,target),original);write(path.join(mod,'payload',payload),replacement);

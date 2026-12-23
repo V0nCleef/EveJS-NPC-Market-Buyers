@@ -13,7 +13,7 @@ import zipfile
 
 MOD = 'npc-market-buyers'
 REPOSITORY = 'V0nCleef/EveJS-NPC-Market-Buyers'
-PREVIOUS_SHA = 'ec2fa5df1eea7489ef1050cc96bb5882f6ceee059acff58257ef0dde215753f5'
+PREVIOUS_SHA = 'a16ed3e35acac4f42fd717f026532324e1f1778d22dcbbea942bd0a19874b702'
 SOURCE_SHA = 'baae572e516b5411bcdf6a2dca8c5849c50c5723f6ea6ca12617d36cfb2e5276'
 
 
@@ -68,11 +68,11 @@ def fingerprint(files):
 
 
 def build(previous, candidate, approved):
-    old, before = read(previous, '0.1.39', PREVIOUS_SHA)
-    new, after = read(candidate, '0.1.40', approved)
+    old, before = read(previous, '0.1.40', PREVIOUS_SHA)
+    new, after = read(candidate, '0.1.41', approved)
     meta = json.loads(candidate.with_suffix('.update.json').read_bytes())
-    check(meta == dict(schemaVersion=1,id=MOD,version='0.1.40',asset=candidate.name), 'Expected the standard release sidecar')
-    check('0.1.39' in after['launcherApi']['enabledUpdate']['fromVersions'], 'Previous version not supported')
+    check(meta == dict(schemaVersion=1,id=MOD,version='0.1.41',asset=candidate.name), 'Expected the standard release sidecar')
+    check('0.1.40' in after['launcherApi']['enabledUpdate']['fromVersions'], 'Previous version not supported')
     for doc in (before,after):
         doc.pop('version')
         doc['launcherApi']['enabledUpdate'].pop('fromVersions')
@@ -83,7 +83,7 @@ def build(previous, candidate, approved):
         inventory = sorted((name[len(prefix):],digest(b)) for name,b in files.items() if name.startswith(prefix))
         check(digest(json.dumps(inventory, separators=(',',':')).encode()) == SOURCE_SHA, 'Unreviewed Market build inputs')
         check(all(cap in files[prefix+'src/rpc.rs'] for cap in (b'"conditional-fill-v1"',b'"idempotent-fill-v1"')), 'Missing Market capabilities')
-    return dict(protocol='evejs-managed-market-update-v1',id=MOD,fromVersion='0.1.39',version='0.1.40',
+    return dict(protocol='evejs-managed-market-update-v1',id=MOD,fromVersion='0.1.40',version='0.1.41',
                 fromPackageFingerprint=fingerprint(old),zipSHA256=approved,imageSourceSHA256=SOURCE_SHA,
                 serverHelper=entry,serverHelperSHA256=digest(new[entry]))
 

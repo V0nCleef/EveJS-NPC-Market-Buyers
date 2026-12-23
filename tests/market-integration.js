@@ -47,9 +47,9 @@ async function runChild(phase,directory,rpcPort){return new Promise((resolve,rej
   const child=spawn(process.execPath,[__filename,phase,directory],{cwd:directory,windowsHide:true,
     env:{...process.env,EVEJS_DATA_ROOT:path.join(directory,'runtime'),EVEJS_GAMESTORE_DATA_DIR:path.join(directory,'store/data'),
       EVEJS_GAMESTORE_OWNER_ROLE:'world',EVEJS_MARKET_DAEMON_HOST:'127.0.0.1',EVEJS_MARKET_DAEMON_PORT:String(rpcPort),
-      EVEJS_GAMESTORE_PERSISTENCE_WORKER:require(path.join(root,'server/package.json')).version==='261130.2'?'1':'0',NPC_MARKET_INTEGRATION_FIXTURE:directory},stdio:['ignore','pipe','pipe']});
+      EVEJS_GAMESTORE_PERSISTENCE_WORKER:['261130.2','261223.2'].includes(require(path.join(root,'server/package.json')).version)?'1':'0',NPC_MARKET_INTEGRATION_FIXTURE:directory},stdio:['ignore','pipe','pipe']});
   child.stdout.pipe(output);child.stderr.pipe(output);
-  const timer=setTimeout(()=>{child.kill();reject(Error('Isolated integration phase timeout'));},require(path.join(root,'server/package.json')).version==='261130.2'?300000:60000);
+  const timer=setTimeout(()=>{child.kill();reject(Error('Isolated integration phase timeout'));},['261130.2','261223.2'].includes(require(path.join(root,'server/package.json')).version)?300000:60000);
   child.once('error',error=>{clearTimeout(timer);output.end();reject(error);});
   child.once('exit',code=>{clearTimeout(timer);output.end();if(code===0)resolve();else reject(Error(`Integration ${phase} exited ${code}; see ${phase}.log`));});
 });}
@@ -203,7 +203,7 @@ async function phase(name,directory){
       const corpResult=await adapter.buy(corpOrder,10,corpKey),corpAfter=corpWallet.getCorporationWalletBalance(corporationID,1000);
       assert.equal(Math.round((corpAfter-corpBefore)*100),Math.round((100-corpResult.taxISK)*100));
       assert.equal(corpWallet.getCorporationMarketTransactions(corporationID,1000).length,1);
-      if(['261126.2','261130.2'].includes(require(path.join(root,'server/package.json')).version)){
+      if(['261126.2','261130.2','261223.2'].includes(require(path.join(root,'server/package.json')).version)){
         const history=corpWallet.getCorporationMarketTransactions(corporationID,1000)[0];
         assert.equal(history.buyerID,corpResult.buyerID,'corporate history buyer is the pilot');
         assert.equal(history.sellerID,sellerID,'corporate history seller is the issuing pilot');

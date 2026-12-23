@@ -16,7 +16,7 @@ function fixture(t,{version='261115.2'}={}) {
   const binary = Buffer.alloc(64); binary.set([0x7f, 0x45, 0x4c, 0x46, 2, 1]); binary.writeUInt16LE(62, 18);
   write(path.join(root, "package.json"), JSON.stringify({version}));
   write(path.join(root, "server/package.json"), "{}");
-  for (const name of ["i18n.py", "sell_advisor.py", "hud.py", "companion.py", "wallet_summary.py"]) write(path.join(mod, "client", name), "# fixture\n");
+  for (const name of ["i18n.py", "sell_advisor.py", "hud.py", "companion.py", "wallet_summary.py", "lyra.py", "lyra_shared.py", "lyra_companion.py"]) write(path.join(mod, "client", name), "# fixture\n");
   const files = targets.map((target, i) => {
     const payload = i === 0 ? require('../lib/linuxNative').binaryPayload(require('../lib/linuxNative').manifestName(version)) : `native/${i}.bin`;
     write(path.join(mod, "payload", payload), i === 0 ? binary : "patched-" + i);

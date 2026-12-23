@@ -56,7 +56,7 @@ test('real terminal poll defers without acknowledging or failing boot, survives 
       flushCharacterWalletSagaBoundary:()=>{},getMarketCounterpartyOwnerID:()=>1000009,JOURNAL_ENTRY_TYPE:{MARKET_TRANSACTION:2,MARKET_ESCROW:42,TRANSACTION_TAX:54},
       resolveEscrowReturnDestination:(_record,ownerID,locationID)=>({ownerID,locationID,flagID:4}),
       listEscrowItemsForOrder:(id,owner)=>get('items').filter(item=>item.ownerID===owner&&item.locationID===9200000000+Number(id)),
-      marketItemCustody:{transferItem:nativeTransfer,getEscrowLocationID:id=>9200000000+Number(id)},
+      marketItemCustody:{sweepFinishedFillSagaReceipts:records=>assert.deepEqual(records,list()),transferItem:nativeTransfer,getEscrowLocationID:id=>9200000000+Number(id)},
       itemCustody:{CUSTODY_REASON:{MARKET_ESCROW_RETURN:'market-escrow-return',MARKET_FILL_COMPENSATE:'market-fill-compensate'}},
       ITEM_FLAGS:{HANGAR:4},throwWrappedUserError:(_code,info)=>{throw Error(info.info);},ensureArray:value=>Array.isArray(value)?value:[],
       buildCreatedPreviousState:()=>({}),requireDurableMarketSagaWrite:result=>assert.equal(result.success,true),
